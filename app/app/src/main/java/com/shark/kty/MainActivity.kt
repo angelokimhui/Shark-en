@@ -2774,6 +2774,7 @@ class MainActivity : ComponentActivity() {
                     ExploitKind.CVE66118_ANNIBALE -> arrayOf("$nativeDir/libk66118.so", "run")
                     ExploitKind.CVE61157 -> arrayOf("$nativeDir/libk61157.so", "ksu")
                     ExploitKind.CVE61157_ACE5 -> arrayOf("$nativeDir/libkace5.so", "ksu")
+                    ExploitKind.CVE61157_XIAOMI14TPRO -> arrayOf("$nativeDir/libxiaomi14tpro.so", "ksu")
                     ExploitKind.UNSUPPORTED -> null
                 } ?: run {
                     withContext(Dispatchers.Main) {
@@ -2885,7 +2886,7 @@ class MainActivity : ComponentActivity() {
             "PYB110_FILES_DIR=${filesDir.absolutePath}" +
             "PYB110_SUSFS_KO=$susfsKo" +
             "PYB110_VFS_KO=${applicationInfo.nativeLibraryDir}/libhybridmount.so" +
-            if (exploit == ExploitKind.CVE61157 || exploit == ExploitKind.CVE61157_ACE5) "PAYLOAD_CMD=sh /data/local/tmp/ksu_stage.sh" else ""
+            if (exploit == ExploitKind.CVE61157 || exploit == ExploitKind.CVE61157_ACE5 || exploit == ExploitKind.CVE61157_XIAOMI14TPRO) "PAYLOAD_CMD=sh /data/local/tmp/ksu_stage.sh" else ""
         val p = PrivService.newProcess(cmd, env, dir)
         val out = p.getInputStream()
         val err = p.getErrorStream()
@@ -2951,6 +2952,7 @@ class MainActivity : ComponentActivity() {
         CVE66118_ANNIBALE("CVE-2026-98260-6.6.118-Annibale"),
         CVE61157("CVE-2026-98260-6.1.157"),
         CVE61157_ACE5("CVE-2026-98260-6.1.157-Ace5/13R"),
+        CVE61157_XIAOMI14TPRO("CVE-2026-98260-6.1.157-Xiaomi14TPro"),
         UNSUPPORTED("Unsupported device")
     }
 
@@ -3038,6 +3040,8 @@ class MainActivity : ComponentActivity() {
             "6.1.157-android14-11-o-g3d5d51510424" to ExploitKind.CVE61157,
             "6.1.157-android14-11-o-g7cdd565ce1ed" to ExploitKind.CVE61157_ACE5,
             "6.1.157-android14-11-o-gaf313efe1149" to ExploitKind.CVE61157_ACE5,
+            "6.1.157-android14-11-g0baf70f2581d-ab15659624" to ExploitKind.CVE61157_XIAOMI14TPRO,
         )
     }
 }
+
