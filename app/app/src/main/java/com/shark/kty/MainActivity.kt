@@ -3071,7 +3071,9 @@ class MainActivity : ComponentActivity() {
             "6.1.157-android14-11-o-g7cdd565ce1ed" to ExploitKind.CVE61157_ACE5,
             "6.1.157-android14-11-o-gaf313efe1149" to ExploitKind.CVE61157_ACE5,
             "6.1.157-android14-11-g14047afecd8b-ab16012876" to ExploitKind.CVE61157_FLOURITE,
+            "6.1.157-android14-11-o-g00d81d97d759" to ExploitKind.CVE61157_OP12G00D,
         )
     }
 }
+
 
