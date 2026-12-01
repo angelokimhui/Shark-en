@@ -51,8 +51,8 @@ jobs:
         run: |
           set -euo pipefail
           chmod +x gradlew
-          export SHARK_VERSION_NAME="2.5.9-exp"
-          export SHARK_VERSION_CODE="9009"
+          export SHARK_VERSION_NAME="2.5.11-exp"
+          export SHARK_VERSION_CODE="9011"
           URLS=(
             "https://mirrors.cloud.tencent.com/gradle/gradle-9.7.0-bin.zip"
             "https://mirrors.huaweicloud.com/gradle/gradle-9.7.0-bin.zip"
@@ -73,6 +73,7 @@ jobs:
           name: shark-experimental-apk
           path: app/app/build/outputs/apk/release/*.apk
           retention-days: 7
+
 
 
 
