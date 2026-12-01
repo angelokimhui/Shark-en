@@ -19,7 +19,7 @@ only a status report while an item below is executable.
 - #42 REDMAGIC 12 Pro: retry structure unclear.
 - #51 vivo X300: fake_cred succeeded but selinux stage missed after 6 rounds; testing stopped. #62 closed as duplicate.
 - #54 OPPO A6 5G: test build caused a reboot; stopped.
-- #50 / #53: OTA or boot.img. #66 boot.img received (`AE91B66B...`); offsets recovered, profile built, test `46744865176` posted.
+- #50 / #53: OTA or boot.img. #66 boot.img received; corrected OP12 test `46764662296` posted after fixing the profile guard. 2.5.14 hotfix removes the shared g00d mapping from stable (#75).
 - #46 Redmi 15C 5G: provided patched boot is an old Android 8 image, not the
   current `g73d8` build; needs the current stock boot/OTA and full log.
 - #26 iQOO 15: exact OTA through AppShare.
@@ -36,6 +36,7 @@ only a status report while an item below is executable.
 - Stable requires 3/3 separate clean boots, one One-click per boot, no reboot.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
