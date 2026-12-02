@@ -2875,6 +2875,7 @@ class MainActivity : ComponentActivity() {
         val universal = dynamicSwitching && supportsUniversal()
         val initialManager = if (manager == ManagerKind.DYNAMIC) ManagerKind.KERNELSU else manager
         val env = shizukuEnv() + "PYB110_DIR=$dir" + "PYB110_MANAGER=${initialManager.manager}" +
+            "PYB110_MANAGER_PKG=${initialManager.pkg}" +
             "PYB110_LATE_LOAD=1" +
             "PYB110_UNLOAD_GUARD=${if (unloadGuard) "1" else "0"}" +
             "PYB110_GATE=${if (isGateKernel()) "1" else "0"}" +
@@ -3040,3 +3041,4 @@ class MainActivity : ComponentActivity() {
         )
     }
 }
+
