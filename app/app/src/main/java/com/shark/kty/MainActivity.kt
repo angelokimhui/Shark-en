@@ -500,6 +500,7 @@ class MainActivity : ComponentActivity() {
         kernelVersion = runCatching { android.system.Os.uname().release }.getOrDefault(getString(R.string.unknown))
         val mapped = PROFILE_BY_RELEASE[kernelVersion] ?: ExploitKind.UNSUPPORTED
         exploit = when (mapped) {
+            ExploitKind.V2562 -> resolveV2562Variant()
             ExploitKind.CVE66118_HYPEROS4 -> resolveHyperOs4Variant()
             ExploitKind.CVE66118 -> resolveOnePlus13Variant()
             else -> mapped
@@ -3020,6 +3021,23 @@ class MainActivity : ComponentActivity() {
         YUKISU("YukiSU", "org.rouyashiki.yukisu", "yukisu"),
         NOVA("SukiSU Nova", "com.sukisu.nova", "nova"),
         DYNAMIC("Dynamic Switching", "me.weishu.kernelsu", "kernelsu")
+    }
+
+    /**
+     * The V2562 kernel string is shared by other vivo/iqoo devices, including
+     * the iQOO 15 (PD2505). The V2562 chain must only run on the X300 Ultra
+     * identities it was validated against; a kernel string alone is not enough.
+     */
+    private fun resolveV2562Variant(): ExploitKind {
+        val identity = "${Build.MODEL} ${Build.DEVICE} ${Build.PRODUCT}".uppercase()
+        return if (identity.contains("V2562") ||
+            identity.contains("V2547") ||
+            identity.contains("PD2547")
+        ) {
+            ExploitKind.V2562
+        } else {
+            ExploitKind.UNSUPPORTED
+        }
     }
 
     private fun resolveOnePlus13Variant(): ExploitKind {
