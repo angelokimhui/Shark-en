@@ -504,10 +504,12 @@ class MainActivity : ComponentActivity() {
             ExploitKind.CVE66118 -> resolveOnePlus13Variant()
             else -> mapped
         }
+        // K80 was promoted to stable in 2.5.23 and must not be gated by the
+        // experimental-only build flag. Keep the remaining unverified profiles
+        // behind that flag.
         if (!BuildConfig.ALLOW_EXPERIMENTAL_PROFILES &&
             (exploit == ExploitKind.CVE66118_X8PROMAX ||
                 exploit == ExploitKind.CVE66118_PADMINI ||
-                exploit == ExploitKind.CVE61157_K80 ||
                 exploit == ExploitKind.CVE66118_HYPEROS4)
         ) {
             exploit = ExploitKind.UNSUPPORTED
