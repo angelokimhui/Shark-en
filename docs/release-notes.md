@@ -8,20 +8,40 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## Correction to 2.6.8 manager availability (pending next build)
+
+Shark-en 2.6.8 exposed untested manager options too broadly. Device-specific
+CVE61157 variants and CPH2841 showed choices that their native handoff does
+not consume. In particular, `libflourite.so` embeds a stage script with
+`PKG=me.weishu.kernelsu` hard-coded; selecting FinaSU on Redmi Turbo 3
+(`CVE61157_FLOURITE`) still loaded KernelSU's `ksud`. That run was not a
+FinaSU success and does not count toward manager verification ([#232](https://github.com/kpgc10kai/Shark-en/issues/232)).
+
+The correction keeps the untested-manager warning, confirmation and
+three-clean-boot promotion rule only for the generic OnePlus 12 `CVE61157`
+profile, whose helper consumes the selected package argument. It adds four
+untested choices there (KernelSU Next, SukiSU Ultra, SukiSU Nova, YukiSU)
+beyond the verified KernelSU/FinaSU/BakaSU set. Other CVE61157 variants are
+KernelSU-only again. CPH2841 returns to its verified KernelSU/KernelSU Next
+choices. The X300 Pro `CVE61258_X300PRO` chain remains bundled-Next only
+and Dynamic Switching remains restricted to supported kernels. A saved
+manager choice that is no longer allowed is reset to the first valid choice
+at startup. Use only the previously verified manager on affected profiles
+with 2.6.8.
+
 ## What's new in 2.6.8
 
-Shark-en 2.6.8 is the current stable release. It extends the profile-based
-self-risk policy to root managers: untested manager/profile combinations
-are selectable with a warning and explicit confirmation. The previously
-verified manager sets and all existing profiles, warnings and known risks
-remain unchanged.
+Shark-en 2.6.8 attempted to extend the profile-based self-risk policy to
+root managers. Its manager availability was too broad, as corrected above.
+All existing profiles, warnings and known risks remain.
 
 ### Untested root-manager choices
 
-- The Root manager list now exposes every real manager whose native handoff
-  consumes the selected package, including the CVE61157-family variants
-  (for example Redmi Turbo 3 / `CVE61157_FLOURITE`) and CPH2841. The
-  previously tested manager sets remain the verified sets.
+- The original 2.6.8 build incorrectly exposed additional choices on the
+  device-specific CVE61157 variants (for example Redmi Turbo 3 /
+  `CVE61157_FLOURITE`) and CPH2841. Do not rely on those choices; see the
+  correction above. The previously tested manager sets remain the verified
+  sets.
 - Selecting a manager not verified for the active profile shows
   **Untested manager** on Home, requires explicit risk confirmation before
   One-click root, and skips auto-root-on-boot. The user proceeds at their

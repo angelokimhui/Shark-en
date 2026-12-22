@@ -5333,3 +5333,41 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   diagnostics preview `2.6.9-diagnostics-preview`/20614 successfully
   (32812986 bytes, SHA F685A95036E7A9008E4F6EEEE7819851F4629EAA7AAC671B633E87C66D4A2B1C);
   not installed and not released.
+
+### 08:00 JST #232 invalid manager choices — partial rollback
+
+- Hoan-Lua reported two FinaSU runs on Redmi Turbo3 / CVE61157_FLOURITE
+  (kernel g14047...) after2.6.8: 05:46:37 SUCCESS17901ms and05:51:25
+  FAIL18622ms after disabling KernelSU via ADB. History screenshot also
+  showed05:49:57 FAIL0.0s. FinaSU screenshot showed "Not installed",
+  Manager v2.1.1, SELinux Enforcing. Four images saved in
+  `E:\rootsec_diag\shark-issue-reports\issue232-*.jpg`; full comment
+  body is comment7971002741.
+- Log analysis: first run had `ksud 3.3.2 (uapi7)` and the native
+  `ksu_stage.sh` embedded in **libflourite.so** includes the literal
+  `PKG=me.weishu.kernelsu`. It does not read `$1` or
+  `PYB110_MANAGER_PKG`. Therefore selected FinaSU was ignored and
+  SUCCESS was KernelSU handoff; second run also used that hardcoded
+  script and failed at init-stage/launch after KSU app was disabled.
+  Not a FinaSU validation; do not promote/remove warning.
+- Audited all CVE61157 variant JNI libs by extracting embedded scripts:
+  only generic **libk61157.so** reads package argument
+  `PKG=${1:-${PYB110_MANAGER_PKG:-me.weishu.kernelsu}}`. Hard-coded
+  `PKG=me.weishu.kernelsu` in libflourite.so, libflourite308.so,
+  libk61157k80.so, libkace5.so, liblapis.so, libnote14pro.so,
+  libpadgo2.so, libxiaomi14tpro.so, libop12g00d.so. The previous claim
+  that app passing PAYLOAD_CMD proved all variant selections work was
+  wrong. CPH2841 was also opened without proving all natives consume
+  selection; its previous verified set is safer.
+- Commented #232 (7971058356) with confirmed source evidence,
+  apology, pause FinaSU retries on2.6.8, no ETA; added **bug** label.
+  Not promoted; run does not count.
+- Code fix under main: `managerChoices()` now returns all7 real managers
+  only for generic CVE61157; all other profiles use
+  `verifiedManagerChoices()`. CPH2841 back to KSU/Next; device-specific
+  CVE61157 variants back to KSU; old X300PRO remainsNext; Dynamic rules
+  unchanged. Startup resets a saved manager not in managerChoices().
+  README has top warning for2.6.8 and corrected sections; Manual,
+  profile-policy, release-notes and manager-handoff updated with the
+  actual embedded-script evidence. No release yet; latest published
+  remains2.6.8.

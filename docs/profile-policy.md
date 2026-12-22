@@ -50,25 +50,36 @@ enable those.
 
 ## Root manager selection
 
-Every real manager whose package the native handoff consumes is selectable
-on that profile, even when that manager/profile combination has not been
-tested. Where the manager is not in the verified set for the active
-profile, Home shows **Untested manager**, One-click root requires an explicit
-risk confirmation, and auto-root-on-boot is skipped. The user proceeds at
-their own risk; no support is promised.
+Only a manager whose package the native handoff for that exact profile
+actually consumes may be offered. Where it is not in the verified set,
+Home shows **Untested manager**, One-click root requires an explicit risk
+confirmation, and auto-root-on-boot is skipped. The user proceeds at their
+own risk; no support is promised.
 
-Verified manager sets at this change:
+Selectable sets after the 2.6.8 correction:
 
-- generic OnePlus 12 `CVE61157`: KernelSU, FinaSU, BakaSU;
-- other CVE61157 variants: KernelSU only (the other six real managers are
-  selectable as untested);
-- CPH2841: KernelSU, KernelSU Next;
+- generic OnePlus 12 `CVE61157`: verified KernelSU, FinaSU, BakaSU; untested
+  selectable additions are KernelSU Next, SukiSU Ultra, SukiSU Nova, YukiSU;
+- other CVE61157 variants (including `CVE61157_FLOURITE`): KernelSU only.
+  Their embedded `ksu_stage.sh` hard-codes `PKG=me.weishu.kernelsu` and
+  ignores the selection. #232 showed that selecting FinaSU on FLOURITE
+  actually ran KernelSU's ksud;
+- CPH2841: KernelSU, KernelSU Next only;
 - `CVE61258_X300PRO`: KernelSU Next only because that chain still loads a
   bundled KernelSU-Next image only; no other manager option is exposed.
 
 `Dynamic Switching` is not a normal manager; it uses the universal KernelSU
 LKM and remains restricted to supported kernels. Profiles that already
 expose all managers keep their existing choices.
+
+**2.6.8 regression:** that release offered untested manager choices on
+device-specific CVE61157 variants and CPH2841 without confirming that
+their native handoff consumed the package. For FLOURITE, its embedded
+script sets `PKG=me.weishu.kernelsu` unconditionally. Those choices are
+withdrawn. The untested warning/confirmation and promotion rule remain
+for the generic OnePlus 12 CVE61157 additions. The runs reported in #232
+are KernelSU handoff results, not FinaSU validation, and do not count
+toward promotion.
 
 **Promotion rule:** an untested manager/profile combination becomes
 officially verified and loses its warning when a report supplies three

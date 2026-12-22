@@ -79,3 +79,21 @@ a live kernelsu module, and BakaSU Manager Working/LKM/Jailbreak mode.
 The option is in main for the next release; it is not part of the 2.6.4
 release.  Other 6.1.157 variants and older ReSukiSU-branded builds have
 not been validated with this option.
+
+**Do not infer support from the app passing `PAYLOAD_CMD`.** On
+2026-12-23, #232 showed that selecting FinaSU on Redmi Turbo 3
+(`CVE61157_FLOURITE`) still ran KernelSU's `ksud 3.3.2`. Inspection of
+the embedded scripts found:
+
+- Only generic `libk61157.so` reads its package argument
+  (`PKG=${1:-${PYB110_MANAGER_PKG:-me.weishu.kernelsu}}`).
+- `libflourite.so`, `libflourite308.so`, `libk61157k80.so`,
+  `libkace5.so`, `liblapis.so`, `libnote14pro.so`,
+  `libpadgo2.so`, `libxiaomi14tpro.so`, and `libop12g00d.so` embed
+  `PKG=me.weishu.kernelsu` and ignore the selection.
+
+The device-specific variants remain KernelSU-only. Before exposing a
+manager on any profile, verify that the native script reads the selected
+package (not merely that Kotlin puts it in the environment). Other
+profiles need the same audit before adding choices. The reported
+FLOURITE runs are KernelSU results, not FinaSU validation.

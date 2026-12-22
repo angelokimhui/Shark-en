@@ -524,9 +524,7 @@ class MainActivity : ComponentActivity() {
         ) {
             exploit = ExploitKind.UNSUPPORTED
         }
-        // Keep a saved manager choice for every profile whose native handoff
-        // consumes the selected package.  Untested choices remain selectable
-        // with the self-risk warning and confirmation.
+        // Keep a saved manager choice only when it is still selectable.
         // The X300 Ultra chain loads the LKM extracted from the selected
         // manager, so every manager is selectable; only the X300 Pro chain
         // still pairs its bundled KernelSU-Next image exclusively.  A fresh
@@ -546,6 +544,9 @@ class MainActivity : ComponentActivity() {
         }
         if (manager == ManagerKind.DYNAMIC && !supportsUniversal()) {
             manager = ManagerKind.KERNELSU
+        }
+        if (manager !in managerChoices()) {
+            manager = managerChoices().firstOrNull() ?: ManagerKind.KERNELSU
         }
         dynamicSwitching = manager == ManagerKind.DYNAMIC
         hotManager = if (dynamicSwitching) ManagerKind.KERNELSU else manager
@@ -3230,16 +3231,18 @@ class MainActivity : ComponentActivity() {
         }
 
     /**
-     * All manager choices whose native handoff consumes the selected
-     * package.  The old CVE61258_X300PRO chain still loads a bundled
-     * KernelSU-Next image only, so it is kept Next-only until its runner
-     * supports manager-specific LKMs.  Dynamic Switching is a universal-LKM
-     * feature, not a normal manager, and stays limited to supportsUniversal().
+     * Only the generic OnePlus 12 CVE61157 helper reads its package argument
+     * (`PKG=${1:-...}`), so it may offer four additional untested real
+     * managers.  The device-specific CVE61157 libraries embed a script with
+     * `PKG=me.weishu.kernelsu` hard-coded (#232) and must stay KernelSU-only.
+     * CPH2841, the bundled-Next X300 Pro chain and Dynamic Switching stay at
+     * their verified sets until their native handoff is shown to consume the
+     * selected manager.
      */
     private fun managerChoices(): List<ManagerKind> = when {
-        exploit == ExploitKind.CVE61258_X300PRO -> listOf(ManagerKind.NEXT)
-        supportsUniversal() -> ManagerKind.entries
-        else -> ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
+        exploit == ExploitKind.CVE61157 ->
+            ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
+        else -> verifiedManagerChoices()
     }
 
     private fun isUntestedManagerSelection(): Boolean =
