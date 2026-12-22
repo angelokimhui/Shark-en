@@ -5412,3 +5412,29 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   describe manager-aware runners. Manual/profile-policy/release-notes,
   manager-handoff updated. No stable release; prior release body text may
   need refresh to new correction wording. Owner asked for actual path.
+
+### 08:23 JST manager-aware path committed and experimental test build delivered
+
+- Manager-aware runner implementation committed/pushed to main as
+  **aa19b51**. Old verified runner binaries unchanged (diff zero for
+  libflourite.so and libk61157.so vs2.6.8). Workflow dispatch
+  `experimental-build` run **51196145176** from aa19b51 succeeded.
+  Pre-release created: **exp-20616-86**
+  https://github.com/kpgc10kai/Shark-en/releases/tag/exp-20616-86
+  prerelease=true, latest remains Shark-en_2.6.8.
+  Asset `Shark-en_2.6.9-manager-handoff-preview.apk`, **42060225** bytes,
+  SHA-256 **4C38E12C87C15B8F6927B26620633048CEDB98A8B8248983CE11C11BDBDC7119**,
+  versionCode20616/versionName2.6.9-manager-handoff-preview.  Verified
+  downloaded asset has9 `_mgr.so`, exact SHA prefixes of built libs,
+  correct new Manual, stable signing cert.
+- #232 comment **7971638904** gives test link/hash, explains untested
+  manager-aware path, tells user to look for `[ksu] pkg=me.yuki.fina`
+  and FinaSU ksud candidate; experimental/not verified; one attempt per
+  clean boot; stop on failure/reboot; 3 consecutive clean-boot successes
+  needed for promotion.  Awaiting reporter result.  No promotion, no
+  warning removal.  Old2.6.8 Release page updated to current correction
+  wording (manager-aware runners, not just withdrawal).
+- Local preview (same code, before GitHub build) also passed: final APK
+  33773797 bytes/SHA884093A4…; installed20616 on OP12, extracted9 mgr
+  libs at built sizes.  Target-device validation for the new libs is
+  still absent; only static/source audit and OP12 generic regression.
