@@ -60,10 +60,12 @@ Selectable sets after the 2.6.8 correction:
 
 - generic OnePlus 12 `CVE61157`: verified KernelSU, FinaSU, BakaSU; untested
   selectable additions are KernelSU Next, SukiSU Ultra, SukiSU Nova, YukiSU;
-- other CVE61157 variants (including `CVE61157_FLOURITE`): KernelSU only.
-  Their embedded `ksu_stage.sh` hard-codes `PKG=me.weishu.kernelsu` and
-  ignores the selection. #232 showed that selecting FinaSU on FLOURITE
-  actually ran KernelSU's ksud;
+- other CVE61157 variants (including `CVE61157_FLOURITE`): verified with
+  KernelSU only; the other six real managers are selectable as untested.
+  The verified KernelSU path keeps the original runner; non-KernelSU
+  choices use separate manager-aware runners. In 2.6.8 the old variant
+  libs hard-coded `PKG=me.weishu.kernelsu`: #232 showed that selecting
+  FinaSU on FLOURITE actually ran KernelSU's ksud;
 - CPH2841: KernelSU, KernelSU Next only;
 - `CVE61258_X300PRO`: KernelSU Next only because that chain still loads a
   bundled KernelSU-Next image only; no other manager option is exposed.
@@ -72,14 +74,16 @@ Selectable sets after the 2.6.8 correction:
 LKM and remains restricted to supported kernels. Profiles that already
 expose all managers keep their existing choices.
 
-**2.6.8 regression:** that release offered untested manager choices on
-device-specific CVE61157 variants and CPH2841 without confirming that
-their native handoff consumed the package. For FLOURITE, its embedded
-script sets `PKG=me.weishu.kernelsu` unconditionally. Those choices are
-withdrawn. The untested warning/confirmation and promotion rule remain
-for the generic OnePlus 12 CVE61157 additions. The runs reported in #232
-are KernelSU handoff results, not FinaSU validation, and do not count
-toward promotion.
+**2.6.8 regression and correction:** that release offered untested manager
+choices on device-specific CVE61157 variants and CPH2841 without
+confirming that their native handoff consumed the package. For FLOURITE,
+its old embedded script set `PKG=me.weishu.kernelsu` unconditionally.
+CPH2841 is back to its verified choices only. For the nine device-specific
+CVE61157 variants, the next build keeps the original verified KernelSU
+runner and uses separately rebuilt manager-aware runners only for
+non-KernelSU choices. The untested warning, confirmation and promotion
+rule apply to those choices. The runs reported in #232 are KernelSU
+handoff results, not FinaSU validation, and do not count toward promotion.
 
 **Promotion rule:** an untested manager/profile combination becomes
 officially verified and loses its warning when a report supplies three

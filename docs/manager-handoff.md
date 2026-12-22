@@ -92,8 +92,14 @@ the embedded scripts found:
   `libpadgo2.so`, `libxiaomi14tpro.so`, and `libop12g00d.so` embed
   `PKG=me.weishu.kernelsu` and ignore the selection.
 
-The device-specific variants remain KernelSU-only. Before exposing a
-manager on any profile, verify that the native script reads the selected
-package (not merely that Kotlin puts it in the environment). Other
-profiles need the same audit before adding choices. The reported
-FLOURITE runs are KernelSU results, not FinaSU validation.
+The correction keeps the original verified KernelSU runner on those nine
+variants and adds separate manager-aware runners for non-KernelSU choices.
+They are rebuilt from `experiments/ic-timer-lpe/core/timer98260.c` (HEAD
+`84b821e` plus the local profile definitions) with the package argument in
+`write_ksu_script()` and FinaSU `libsud.so` handling. Their JNI names end
+in `_mgr.so`; `managerAwareRunner()` selects them only when
+`manager != KERNELSU`. CPH2841 and other profiles without a manager-aware
+runner stay at their verified choices. Before exposing a manager on any
+profile, verify that the native script reads the selected package (not
+merely that Kotlin puts it in the environment). The reported FLOURITE
+2.6.8 runs are KernelSU results, not FinaSU validation.

@@ -8,7 +8,7 @@
 > **Future kernel updates and additional verification are limited to the original list: OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra**
 
 > [!WARNING]
-> **Known defect in Shark-en 2.6.8 — root-manager choices.** On the device-specific CVE61157 variants (including `CVE61157_FLOURITE`) and on CPH2841, 2.6.8 exposed untested manager options that their native runners do not honor. On `FLOURITE`, selecting FinaSU still ran KernelSU ([#232](https://github.com/kpgc10kai/Shark-en/issues/232)). Use the previously verified manager on those profiles with 2.6.8. A correction is pending.
+> **Known defect in Shark-en 2.6.8 — root-manager choices.** On the device-specific CVE61157 variants (including `CVE61157_FLOURITE`) and on CPH2841, 2.6.8 exposed untested manager options that their native runners do not honor. On `FLOURITE`, selecting FinaSU still ran KernelSU ([#232](https://github.com/kpgc10kai/Shark-en/issues/232)). Use the previously verified manager on those profiles with 2.6.8. The next test build adds separate manager-aware runners for the nine device-specific CVE61157 variants, keeping the verified KernelSU runner unchanged; CPH2841 stays at its verified choices. This correction is not yet a stable release.
 
 > [!IMPORTANT]
 > **Support is profile-based. New device families are not accepted.**
@@ -125,9 +125,11 @@ broadly (see the warning above).
 
 - The generic OnePlus 12 `CVE61157` helper consumes the selected package
   argument, so its verified KernelSU/FinaSU/BakaSU set is joined by four
-  untested real managers. Device-specific CVE61157 variants (including
-  `CVE61157_FLOURITE`) and CPH2841 must stay at their previously verified
-  choices only; the extra options shown by 2.6.8 are being withdrawn.
+  untested real managers. For the nine device-specific CVE61157 variants,
+  the 2.6.8 choices were not honored by their old native libs; the next
+  build uses separate manager-aware runners for non-KernelSU choices while
+  leaving the verified KernelSU runner unchanged. CPH2841 is back to its
+  verified KernelSU/KernelSU Next choices.
 - An untested manager/profile combination shows **Untested manager**,
   requires explicit confirmation before One-click root, and skips
   auto-root-on-boot. It is at your own risk, with no support promise.
@@ -311,12 +313,13 @@ handoff for that exact profile actually consumes the selected package.**
   Its package-aware helper also exposes KernelSU Next, SukiSU Ultra, SukiSU
   Nova and YukiSU as untested choices.
 - Other CVE61157 variants (including Redmi Turbo 3 / `CVE61157_FLOURITE`):
-  **KernelSU only.** Their embedded stage script hard-codes
-  `PKG=me.weishu.kernelsu`; the FinaSU/other selections exposed in 2.6.8 were
-  not honored and are withdrawn ([#232](https://github.com/kpgc10kai/Shark-en/issues/232)).
-- CPH2841: KernelSU and KernelSU Next only; extra choices exposed in 2.6.8
-  are withdrawn pending verification that their native handoff consumes the
-  selected manager.
+  verified with KernelSU only; the other six real managers are selectable as
+  untested through separate manager-aware runners. The original verified
+  KernelSU runner is left unchanged. The old 2.6.8 libs hard-coded
+  `PKG=me.weishu.kernelsu`, so those selections were not honored in that
+  release ([#232](https://github.com/kpgc10kai/Shark-en/issues/232)).
+- CPH2841: KernelSU and KernelSU Next only. The extra choices exposed in
+  2.6.8 are withdrawn pending a native handoff that consumes them.
 - `CVE61258_X300PRO` (older X300 Pro chain): keeps the bundled KernelSU-Next
   image only, so no other manager is offered there.
 - `Dynamic Switching` is a universal-LKM feature, not a normal manager, and

@@ -18,16 +18,18 @@ not consume. In particular, `libflourite.so` embeds a stage script with
 FinaSU success and does not count toward manager verification ([#232](https://github.com/kpgc10kai/Shark-en/issues/232)).
 
 The correction keeps the untested-manager warning, confirmation and
-three-clean-boot promotion rule only for the generic OnePlus 12 `CVE61157`
-profile, whose helper consumes the selected package argument. It adds four
-untested choices there (KernelSU Next, SukiSU Ultra, SukiSU Nova, YukiSU)
-beyond the verified KernelSU/FinaSU/BakaSU set. Other CVE61157 variants are
-KernelSU-only again. CPH2841 returns to its verified KernelSU/KernelSU Next
+three-clean-boot promotion rule for all CVE61157-family profiles. The
+generic OnePlus 12 helper already consumes the selected package; it adds
+four untested choices (KernelSU Next, SukiSU Ultra, SukiSU Nova, YukiSU)
+beyond the verified KernelSU/FinaSU/BakaSU set. For the nine device-specific
+CVE61157 variants, the original verified KernelSU runner is left unchanged
+and non-KernelSU choices use separate manager-aware runners rebuilt from the
+parameterised timer core. These rebuilt libs include other recent core
+changes and are untested on those devices, so they remain warning-only
+self-risk choices. CPH2841 returns to its verified KernelSU/KernelSU Next
 choices. The X300 Pro `CVE61258_X300PRO` chain remains bundled-Next only
-and Dynamic Switching remains restricted to supported kernels. A saved
-manager choice that is no longer allowed is reset to the first valid choice
-at startup. Use only the previously verified manager on affected profiles
-with 2.6.8.
+and Dynamic Switching remains restricted to supported kernels. Use only the
+previously verified manager on affected profiles with 2.6.8.
 
 ## What's new in 2.6.8
 

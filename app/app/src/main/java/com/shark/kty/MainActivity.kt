@@ -2824,6 +2824,14 @@ class MainActivity : ComponentActivity() {
             .onFailure { addLog("Failed to open manager: $it") }
     }
 
+    /**
+     * The verified KernelSU path keeps its original runner.  The separate
+     * manager-aware runner is used only for an untested manager choice, so
+     * rebuilding those CVE61157 variants cannot change the verified path.
+     */
+    private fun managerAwareRunner(nativeDir: String, verifiedLib: String, managerLib: String): String =
+        "$nativeDir/${if (manager == ManagerKind.KERNELSU) verifiedLib else managerLib}"
+
     private fun runFlow() {
         busy = true
         val softReboot = softRebootAfter
@@ -2897,15 +2905,15 @@ class MainActivity : ComponentActivity() {
                     ExploitKind.CVE66118_HYPEROS4 -> arrayOf("$nativeDir/libk66118.so", "run")
                     ExploitKind.CVE66118_ANNIBALE -> arrayOf("$nativeDir/libk66118.so", "run")
                     ExploitKind.CVE61157 -> arrayOf("$nativeDir/libk61157.so", "ksu")
-                    ExploitKind.CVE61157_K80 -> arrayOf("$nativeDir/libk61157k80.so", "ksu")
-                    ExploitKind.CVE61157_ACE5 -> arrayOf("$nativeDir/libkace5.so", "ksu")
-                    ExploitKind.CVE61157_FLOURITE -> arrayOf("$nativeDir/libflourite.so", "ksu")
-                    ExploitKind.CVE61157_FLOURITE_308 -> arrayOf("$nativeDir/libflourite308.so", "ksu")
-            ExploitKind.CVE61157_NOTE14PRO -> arrayOf("$nativeDir/libnote14pro.so", "ksu")
-            ExploitKind.CVE61157_LAPIS -> arrayOf("$nativeDir/liblapis.so", "ksu")
-            ExploitKind.CVE61157_PADGO2 -> arrayOf("$nativeDir/libpadgo2.so", "ksu")
-            ExploitKind.CVE61157_XIAOMI14TPRO -> arrayOf("$nativeDir/libxiaomi14tpro.so", "ksu")
-            ExploitKind.CVE61157_OP12G00D -> arrayOf("$nativeDir/libop12g00d.so", "ksu")
+                    ExploitKind.CVE61157_K80 -> arrayOf(managerAwareRunner(nativeDir, "libk61157k80.so", "libk61157k80_mgr.so"), "ksu")
+                    ExploitKind.CVE61157_ACE5 -> arrayOf(managerAwareRunner(nativeDir, "libkace5.so", "libkace5_mgr.so"), "ksu")
+                    ExploitKind.CVE61157_FLOURITE -> arrayOf(managerAwareRunner(nativeDir, "libflourite.so", "libflourite_mgr.so"), "ksu")
+                    ExploitKind.CVE61157_FLOURITE_308 -> arrayOf(managerAwareRunner(nativeDir, "libflourite308.so", "libflourite308_mgr.so"), "ksu")
+                    ExploitKind.CVE61157_NOTE14PRO -> arrayOf(managerAwareRunner(nativeDir, "libnote14pro.so", "libnote14pro_mgr.so"), "ksu")
+                    ExploitKind.CVE61157_LAPIS -> arrayOf(managerAwareRunner(nativeDir, "liblapis.so", "liblapis_mgr.so"), "ksu")
+                    ExploitKind.CVE61157_PADGO2 -> arrayOf(managerAwareRunner(nativeDir, "libpadgo2.so", "libpadgo2_mgr.so"), "ksu")
+                    ExploitKind.CVE61157_XIAOMI14TPRO -> arrayOf(managerAwareRunner(nativeDir, "libxiaomi14tpro.so", "libxiaomi14tpro_mgr.so"), "ksu")
+                    ExploitKind.CVE61157_OP12G00D -> arrayOf(managerAwareRunner(nativeDir, "libop12g00d.so", "libop12g00d_mgr.so"), "ksu")
                     ExploitKind.UNSUPPORTED -> null
                 } ?: run {
                     withContext(Dispatchers.Main) {
@@ -3231,16 +3239,16 @@ class MainActivity : ComponentActivity() {
         }
 
     /**
-     * Only the generic OnePlus 12 CVE61157 helper reads its package argument
-     * (`PKG=${1:-...}`), so it may offer four additional untested real
-     * managers.  The device-specific CVE61157 libraries embed a script with
-     * `PKG=me.weishu.kernelsu` hard-coded (#232) and must stay KernelSU-only.
+     * Every CVE61157-family profile can attempt any real manager.  The
+     * generic OnePlus 12 helper already consumes the selected package.  The
+     * nine device-specific variants use their unchanged verified runner for
+     * KernelSU, and a rebuilt manager-aware runner for any other manager.
      * CPH2841, the bundled-Next X300 Pro chain and Dynamic Switching stay at
      * their verified sets until their native handoff is shown to consume the
      * selected manager.
      */
     private fun managerChoices(): List<ManagerKind> = when {
-        exploit == ExploitKind.CVE61157 ->
+        isCve61157Family() ->
             ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
         else -> verifiedManagerChoices()
     }

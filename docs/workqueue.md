@@ -5371,3 +5371,44 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   profile-policy, release-notes and manager-handoff updated with the
   actual embedded-script evidence. No release yet; latest published
   remains2.6.8.
+
+### 08:20 JST CVE61157 manager-aware runner path implemented (supersedes rollback)
+
+- Owner asked to provide a real path for untested managers on profiles
+  other than generic OP12 instead of merely hiding options.  Found local
+  source checkout `experiments/ic-timer-lpe` (HEAD84b821e; local
+  uncommitted `profiles.h` adds the variant definitions).  Its current
+  `core/timer98260.c` already has `PKG=${1:-${PYB110_MANAGER_PKG:-...}}`
+  and FinaSU `libsud.so`/`libksud.so` handling, while shipped variant
+  libs embed older hard-coded scripts.
+- Built nine static arm64 ELF runners from that source using NDK
+  r27.0.12077973 / aarch64-linux-android29-clang: profiles flourite_61157,
+  flourite_308_61157, k80_61157, ace5_61157, lapis_61157,
+  note14pro_61157, padgo2_61157, xiaomi14tpro_61157, op12_g00d_61157.
+  Each output contains the package-arg line and exact target kernel
+  string, no unconditional `PKG=me.weishu.kernelsu`.  Build details,
+  SHA-256 hashes and limits are in `docs/cve61157-manager-aware-runners.md`.
+- Added nine new `jniLibs/arm64-v8a/lib*_mgr.so`; original verified
+  `lib*.so` files are unchanged. `managerAwareRunner()` selects old lib
+  when manager==KernelSU and new `_mgr.so` only for non-KernelSU on those
+  nine variants.  Generic `libk61157.so` already handles all managers.
+  `managerChoices()` again permits all seven real managers for
+  `isCve61157Family()`.  CPH2841 remains verified KSU/Next choices only;
+  old X300 Pro chain stays Next-only; Dynamic rules unchanged.
+  Untested warning + confirmation + auto-root skip remain; no promotion.
+- Rebuilt libs include additional newer timer-core changes (environment
+  inheritance, FinaSU path names, spray tuning etc.) and are untested on
+  those machines.  They are used only for non-KernelSU self-risk choices,
+  not the verified KernelSU path.  Added `**/*_mgr.so` to
+  keepDebugSymbols so packaged bytes match built artifacts.
+- Validation: local preview `2.6.9-manager-handoff-preview`/20616 builds
+  successfully; final APK **33773797** bytes, SHA-256
+  **884093A4318FFFFFAD03E6ACFFFF9C799FA3A6A89DDD347037E3DFEF19BEC976**,
+  includes all nine `_mgr.so` at built sizes and updated Manual. Installed
+  on OP12; all nine unpacked to nativeLibraryDir at built sizes (2454656–
+  2454696), app launches with genericCVE61157; earlier20615 smoke test
+  confirmed 7 choices/Untested warning/restore. No target-device test yet.
+- README top warning still describes2.6.8 defect; corrected sections now
+  describe manager-aware runners. Manual/profile-policy/release-notes,
+  manager-handoff updated. No stable release; prior release body text may
+  need refresh to new correction wording. Owner asked for actual path.
