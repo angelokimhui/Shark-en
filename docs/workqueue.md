@@ -5711,3 +5711,23 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   Locked #82 `off_topic` (first two reason spellings rejected; correct
   is off_topic). State closed/not_planned/locked=true.
 - After: open3 (#216,#233,#238), PR0, open comments12.
+
+### 15:30 JST new #239 Xiaomi15T (goya) device request closed
+
+- New #239 by JAE2103 at06:28:58Z (15:28 JST), c0; asks Xiaomi15T
+  Global support, offers to test.  Android17, HyperOS4.0.3.0.XOEMIXM.D02,
+  model25069PTEBG, kernel `6.6.118-android15-8-g0908354dac1b-ab16143355-4k`.
+- Screenshot downloaded to `E:\rootsec_diag\issue239\screenshot.jpg`:
+  Shark-enHome shows Xiaomi15T, Exploit **Unsupported device**, g090...
+  kernel and goya fingerprint, plus WirelessADB not authorized (setup
+  status only, not exploit trial).  Source maps that kernel to
+  CVE66118_HYPEROS4; resolveHyperOs4Variant cannot identify goya as a
+  listed variant and returns experimental-gated HYPEROS4, hidden in
+  stable by ALLOW_EXPERIMENTAL_PROFILES=false.  No verify entry or support
+  for goya exists.
+- Per new-device policy posted short English comment7982313882: new
+  device-family requests closed; Xiaomi15T not among original five
+  families, experimental path not verification/support; no test build
+  promised. Closed **not planned**. No file/code change.
+- After: open3 (#216,#233,#238), PR0, open comments12.  Latest2.6.9;
+  main d4676ef before this record.
