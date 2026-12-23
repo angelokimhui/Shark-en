@@ -5971,3 +5971,30 @@ No code change made pending a deliberate device-identity rule.
   screenshot. Still untested; stable2.6.9 unchanged.
 - Final state after comment: open1 (#233 c12), PR0, open comments12.
   #216 closednotplanned at22:35 after48h; #243 closednotplanned.
+
+## gbl_root_hawi upstream check added to periodic patrol — baseline 2026-12-23 22:52 JST
+
+- Owner requested the upstream gbl-root-hawi check be included in the
+  periodic patrol and new updates synced. Updated the hourly schedule
+  `schedule-fd1f375f-f905-4b63-a65e-80d3a6102a3c` prompt (updatedAt
+  2026-12-23T13:51:56Z) with a gbl_root_hawi section; the half-hour
+  Shark-en own-work schedule was not changed.
+- Identified upstream **cvhhji/gbl_root_hawi**, fork
+  **kpgc10kai/gbl_root_hawi**, both main, from the existing fork/remotes.
+  Local workspace clone `gbl_root_hawi` is on `sync/upstream-1.1.16` at
+  72a5293 with dirty edk2 submodule (line-ending/worktree changes); do not
+  reset/checkout it. GitHub fork is source of truth.
+- Baseline: upstream main **d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff**
+  (2026-12-14T11:29:05Z, "Read the default Hawi startup entry without
+  mounting the settings disk"); latest release **1.1.28**, tag -> same
+  SHA. Fork main **c135862b95d887492ba6b6fcb81ca51ea418195e**
+  (2026-12-15T23:20:35Z merge upstream/main) contains it: GitHub compare
+  ahead_by5, behind_by0. Last scheduled Sync upstream run
+  **51307462480** success at2026-12-23T10:17:34Z on c135862. No upstream
+  update pending.
+- New SOP `docs/gbl-root-hawi-upstream-watch.md`: each hourly patrol
+  checks upstream main/release/tags/PRs and fork main/recent Sync runs;
+  if behind, dispatch existing `.github/workflows/sync-upstream.yml`
+  (workflow_dispatch), wait/verify success and new SHA, record result
+  here. Conflicts/failures reported not hand-resolved. Never reset dirty
+  local clone or mix these changes into Shark-en builds/releases.
