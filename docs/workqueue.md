@@ -5905,4 +5905,14 @@ No code change made pending a deliberate device-identity rule.
   8F36A68BAD4E2EA39BFA8C21E87511997E59CAF7621F6A6D6022288E95AFC782.
   App code unchanged; stable defaults remain2.6.9/20609 and fixed lib is
   only reachable behind experimental gate. Candidate doc updated with
-  diagnostic/fix. Next commit/push and experimental build; offer to reporter.
+  diagnostic/fix. Commit **b231402** pushed; android-build51338791997 and
+  experimental-build51338788783 succeeded. Prerelease **exp-20619-88**
+  https://github.com/kpgc10kai/Shark-en/releases/tag/exp-20619-88
+  asset `Shark-en_2.6.9-op12-61118-buffix-preview.apk` 43087953B SHA
+  **A12A49619F95F02D8D06AB944A07BD1C28A4C7D2F7142F796946D177FC81E1C9**;
+  downloaded hash matches asset digest and sha.txt; versionCode20619,
+  same stable signer; packaged libk61118.so equals904131DD…FAB8 at
+  2454528B; DEX has61118 mapping. Posted #233 comment **7993687599**
+  explaining7KB buffer restore-before-read cause and20619 fix, link/hash,
+  one fresh-boot attempt KernelSU Next+Shizuku, accept warnings, full
+  History log+manager screenshot; still untested. Stable2.6.9 unchanged.
