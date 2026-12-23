@@ -5682,3 +5682,32 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - After: open3 (#216,#233,#238), PR0, open comments10.  #216 deadline
   today22:34:59 JST; #233 awaiting tracefs diagnostics; #238 48h clock
   from this comment.  Latest release2.6.9.
+
+### 13:30 JST #238 screenshots/log diagnosed as missing backend authorization
+
+- Downloaded4 screenshots from comment7979300386 (stored
+  `E:\rootsec_diag\issue238\report-0430\screenshot-{1..4}.jpg`).
+  About: Shark-en2.6.9(20609). Home (10:17): REDMI Turbo4, Android17
+  fingerprint OS4.0.5.0.XOJCNXM, kernel gf72..., Exploit
+  CVE-2026-98260-6.6.118, Root manager KernelSU, banner **Wireless ADB
+  not authorized - Not connected to Wireless ADB - grant access**.
+  KernelSU manager v3.3.0-52-g08a3b087(32653-4) says **Not installed**
+  (expected before temporary root). Logs at10:21:33:
+  `Auto root on boot: starting`, `Requested shell binder`,
+  `Pairing helper is not enabled`. No `Starting CVE...`/UAF attempted.
+- Replied comment7979418166 with diagnosis and README setup:
+  Not installed in KernelSU is not the blocker; Wireless ADB/pairing is.
+  Turn offAuto root on boot while setting up; enable Developer
+  options→Wireless debugging on Wi-Fi; tap WirelessADB, enable
+  Shark-en pairing helper if prompted; Settings→Pair device with
+  pairing code, helper reads code or expand Pairing service found and
+  enter code manually; wait for WirelessADB authorized. Alternatives:
+  Shizuku/Stellar grant or USB tools/wired-adb.sh. Then chooseKernelSU
+  and One-click once from clean boot. If still fails, fresh History log.
+  Mapping recognized but untested/3-of-3 pending/outside5 series; no
+  support/success promise. Removed needs-info label; open for follow-up.
+- Closed#82 got another unrelated comment from THORBHAIxTRUSTED at
+  04:20:20Z linking external IQOOSu build, after our earlier caution.
+  Locked #82 `off_topic` (first two reason spellings rejected; correct
+  is off_topic). State closed/not_planned/locked=true.
+- After: open3 (#216,#233,#238), PR0, open comments12.
