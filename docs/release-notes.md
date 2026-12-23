@@ -31,6 +31,17 @@ choices. The X300 Pro `CVE61258_X300PRO` chain remains bundled-Next only
 and Dynamic Switching remains restricted to supported kernels. Use only the
 previously verified manager on affected profiles with 2.6.8.
 
+The manager-aware path was then tested on Redmi Turbo 3
+(`CVE61157_FLOURITE`) with the 20616 test build. Three fresh-boot runs
+starting 06:49:59, 06:52:27 and 06:54:58 all returned SUCCESS (19559 /
+19535 / 22352 ms) using `pkg=me.yuki.fina`, ksud 2.1.1 (uapi 7),
+FinaSU v2.1.1 (33448-7) and a fresh late-load each time, reaching uid 0,
+Enforcing and a resident module; the FinaSU screen showed Working /
+Jailbreak mode / LKM. **FinaSU on CVE61157_FLOURITE is therefore adopted
+as verified and its warning is removed in the next build.** All other
+manager choices on that profile and the other eight variants remain
+untested with the warning in force.
+
 ## What's new in 2.6.8
 
 Shark-en 2.6.8 attempted to extend the profile-based self-risk policy to

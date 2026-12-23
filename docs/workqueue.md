@@ -5466,3 +5466,30 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   warning remains mandatory until answers.  Images saved as
   `E:\rootsec_diag\shark-issue-reports\issue232-mgr-test-{1,2,3}.jpg`,
   full comment as `...\issue232-manager-aware-test-1.txt`.
+
+### 09:05 JST FLOURITE + FinaSU promoted after 3 clean-boot successes
+
+- Found reporter's follow-up comment **7972642297** posted00:00:12Z
+  (before my question): second screenshot is FinaSU at06:55, showing
+  **Working / Jailbreak mode / LKM, version33448-7 Custom**, Superuser1,
+  Module1, hook Tracepoint Syscall Redirect, matching kernel
+  g14047afecd8b..., and Enforcing.  First image shows full History: the
+  three new successes06:49:59/06:52:27/06:54:58, then old2.6.8 failures.
+  Saved as `E:\rootsec_diag\shark-issue-reports\issue232-mgr-followup-{1,2}.jpg`.
+- Evidence for promotion: 3 consecutive logs allSUCCESS, new late-load
+  each and zero "already resident" lines (so not same-boot repeats),
+  durations19559/19535/22352ms, manager package/ksud/version correct,
+  uid0, Enforcing and resident module, History3Success plus FinaSU
+  Working screenshot.  The init-stage warning is non-fatal here.
+  This meets the owner's rule.  My earlier question about manager UI
+  evidence was already answered by the follow-up screenshot; no need to
+  ask again.
+- Promoted **only CVE61157_FLOURITE + FinaSU** into
+  `verifiedManagerChoices()` (KernelSU, FinaSU verified).  Other5
+  manager choices on FLOURITE and all non-KernelSU on other8 variants
+  remain untested/warning.  GenericOP12 verified set unchanged.
+- README, profile-policy, release-notes correction and
+  cve61157-manager-aware-runners.md updated with3/3 evidence and
+  promotion.  Next build removes warning/confirmation for this exact
+  combination.  Latest published2.6.8 still has old bug; promotion is
+  in main/next build only.  No stable release yet.

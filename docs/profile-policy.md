@@ -60,12 +60,16 @@ Selectable sets after the 2.6.8 correction:
 
 - generic OnePlus 12 `CVE61157`: verified KernelSU, FinaSU, BakaSU; untested
   selectable additions are KernelSU Next, SukiSU Ultra, SukiSU Nova, YukiSU;
-- other CVE61157 variants (including `CVE61157_FLOURITE`): verified with
-  KernelSU only; the other six real managers are selectable as untested.
-  The verified KernelSU path keeps the original runner; non-KernelSU
-  choices use separate manager-aware runners. In 2.6.8 the old variant
-  libs hard-coded `PKG=me.weishu.kernelsu`: #232 showed that selecting
-  FinaSU on FLOURITE actually ran KernelSU's ksud;
+- other CVE61157 variants: verified with KernelSU only, **except
+  `CVE61157_FLOURITE`, which is also verified with FinaSU** after three
+  consecutive fresh-boot successes on the manager-aware 20616 test build
+  (19559 / 19535 / 22352 ms; all used `pkg=me.yuki.fina`, ksud2.1.1,
+  uid0, Enforcing, module resident, fresh late-load; FinaSU screenshot
+  shows Working/Jailbreak mode/LKM). The other manager choices remain
+  untested. The verified KernelSU path keeps the original runner;
+  non-KernelSU choices use separate manager-aware runners. In 2.6.8 the
+  old variant libs hard-coded `PKG=me.weishu.kernelsu`: #232 showed that
+  selecting FinaSU on FLOURITE actually ran KernelSU's ksud;
 - CPH2841: KernelSU, KernelSU Next only;
 - `CVE61258_X300PRO`: KernelSU Next only because that chain still loads a
   bundled KernelSU-Next image only; no other manager option is exposed.
@@ -82,8 +86,10 @@ CPH2841 is back to its verified choices only. For the nine device-specific
 CVE61157 variants, the next build keeps the original verified KernelSU
 runner and uses separately rebuilt manager-aware runners only for
 non-KernelSU choices. The untested warning, confirmation and promotion
-rule apply to those choices. The runs reported in #232 are KernelSU
-handoff results, not FinaSU validation, and do not count toward promotion.
+rule apply to those other choices. The original 2.6.8 runs reported in
+#232 were KernelSU handoff results, not FinaSU validation, and did not
+count. The later 20616 runs did use FinaSU and met the promotion rule for
+`CVE61157_FLOURITE` + FinaSU only.
 
 **Promotion rule:** an untested manager/profile combination becomes
 officially verified and loses its warning when a report supplies three

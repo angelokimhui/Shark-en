@@ -3224,16 +3224,20 @@ class MainActivity : ComponentActivity() {
                 ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
             // The X300 Pro chain still pairs its bundled Next image only.
             exploit == ExploitKind.CVE61258_X300PRO -> listOf(ManagerKind.NEXT)
-            // The 6.1.157 runner can stage KernelSU, and the base OP12
-            // variant can also stage FinaSU. Other 6.1.157 variants use
-            // their own native libraries, which still hardcode KernelSU.
-            // BakaSU is exposed on the base OP12 variant to validate the
-            // generic ksu_stage.sh package handoff.
+            // Base OP12 was validated with KernelSU, FinaSU and BakaSU.
+            // FinaSU was also validated for FLOURITE through its separate
+            // manager-aware runner in 20616: three consecutive clean-boot
+            // successes (19559/19535/22352ms), uid0/Enforcing/module active,
+            // FinaSU Working/LKM.  Other manager combinations remain untested.
             isCve61157Family() ->
-                if (exploit == ExploitKind.CVE61157)
-                    listOf(ManagerKind.KERNELSU, ManagerKind.FINASU,
-                           ManagerKind.BAKASU)
-                else listOf(ManagerKind.KERNELSU)
+                when (exploit) {
+                    ExploitKind.CVE61157 ->
+                        listOf(ManagerKind.KERNELSU, ManagerKind.FINASU,
+                               ManagerKind.BAKASU)
+                    ExploitKind.CVE61157_FLOURITE ->
+                        listOf(ManagerKind.KERNELSU, ManagerKind.FINASU)
+                    else -> listOf(ManagerKind.KERNELSU)
+                }
             supportsUniversal() -> ManagerKind.entries
             else -> ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
         }

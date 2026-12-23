@@ -129,7 +129,9 @@ broadly (see the warning above).
   the 2.6.8 choices were not honored by their old native libs; the next
   build uses separate manager-aware runners for non-KernelSU choices while
   leaving the verified KernelSU runner unchanged. CPH2841 is back to its
-  verified KernelSU/KernelSU Next choices.
+  verified KernelSU/KernelSU Next choices. In the next build, FinaSU on
+  `CVE61157_FLOURITE` is promoted to verified after three clean-boot
+  successes (20616); its warning is removed.
 - An untested manager/profile combination shows **Untested manager**,
   requires explicit confirmation before One-click root, and skips
   auto-root-on-boot. It is at your own risk, with no support promise.
@@ -312,10 +314,13 @@ handoff for that exact profile actually consumes the selected package.**
 - Generic OnePlus 12 `CVE61157`: verified with KernelSU, FinaSU and BakaSU.
   Its package-aware helper also exposes KernelSU Next, SukiSU Ultra, SukiSU
   Nova and YukiSU as untested choices.
-- Other CVE61157 variants (including Redmi Turbo 3 / `CVE61157_FLOURITE`):
-  verified with KernelSU only; the other six real managers are selectable as
-  untested through separate manager-aware runners. The original verified
-  KernelSU runner is left unchanged. The old 2.6.8 libs hard-coded
+- Other CVE61157 variants: verified with KernelSU only, **except
+  `CVE61157_FLOURITE`, which is also verified with FinaSU after three
+  consecutive clean-boot successes on 20616** (19559 / 19535 / 22352 ms,
+  uid0, Enforcing, resident module, FinaSU Working/LKM). The remaining
+  manager choices are selectable as untested through separate
+  manager-aware runners. The original verified KernelSU runner is left
+  unchanged. The old 2.6.8 libs hard-coded
   `PKG=me.weishu.kernelsu`, so those selections were not honored in that
   release ([#232](https://github.com/kpgc10kai/Shark-en/issues/232)).
 - CPH2841: KernelSU and KernelSU Next only. The extra choices exposed in

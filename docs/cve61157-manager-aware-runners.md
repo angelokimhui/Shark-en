@@ -1,7 +1,10 @@
 # CVE61157 manager-aware runners
 
-Status: not device-validated; used only for untested manager choices.
-The verified KernelSU path keeps its original JNI libraries.
+Status: **FLOURITE + FinaSU** was validated with three consecutive
+fresh-boot successes on the 20616 test build and is promoted to the
+verified manager set. All other combinations using these rebuilt runners
+remain untested. The verified KernelSU path keeps its original JNI
+libraries.
 
 ## Why
 
@@ -56,14 +59,24 @@ the packaged bytes match the built files.
   `lib*.so`. A non-KernelSU selection runs the corresponding
   `lib*_mgr.so` via `managerAwareRunner()`.
 - These rebuilt libraries include other newer timer-core changes (for
-  example environment preservation and spray tuning). They are therefore
-  untested for these devices. The Home warning, One-click confirmation
-  and auto-root-on-boot skip remain in force. A successful run is not a
+  example environment preservation and spray tuning). Except for the
+  FLOURITE + FinaSU promotion below, they remain untested for these
+  devices. The Home warning, One-click confirmation and auto-root-on-boot
+  skip remain in force for those other choices. A successful run is not a
   promotion until the three-clean-boot rule in `docs/profile-policy.md`
   is met.
 - CPH2841 is not covered by these rebuilds and stays restricted to its
   verified KernelSU/KernelSU Next choices. `CVE61258_X300PRO` stays
   bundled-Next only and Dynamic Switching stays restricted.
-- Hardware validation is still required. Until then, do not remove the
-  **Untested manager** warning or claim a manager works from a code-only
-  check.
+- **FLOURITE + FinaSU promotion (20616):** three History entries at
+  06:49:59 / 06:52:27 / 06:54:58 all show `RESULT=SUCCESS`, durations
+  19559 / 19535 / 22352 ms. Every run used `pkg=me.yuki.fina`,
+  ksud2.1.1/uapi7, version33448/v2.1.1-19ab34b1@HEAD, uid0, Enforcing
+  and a resident module. Each log contains a fresh `late-load` and no
+  `already resident` line. The FinaSU screenshot at 06:55 shows
+  Working/Jailbreak mode/LKM, Superuser1, Module1, and the matching
+  kernel `6.1.157-android14-11-g14047afecd8b-ab16012876`. This combination
+  loses the warning in the next build.
+- For all other device/manager combinations, hardware validation is
+  still required. Do not remove the **Untested manager** warning or claim
+  a manager works from a code-only check.
