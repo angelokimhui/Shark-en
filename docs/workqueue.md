@@ -5854,3 +5854,26 @@ Open observation for review (not changed): `untestedProfile` conditions
 do not include `CVE61157_FLOURITE` unknown-device collisions, so
 POCO F7ProGlobal may not receive the Untested device profile warning.
 No code change made pending a deliberate device-identity rule.
+
+### 21:30 JST #241 third log confirms same SELinux race miss; reporter gave up, closed not planned
+
+- Reporter tabounatounsiya-commits at12:15:45Z posted third/final raw log
+  (comment7992178507, saved `E:\rootsec_diag\issue241\comment-7992178507.md`),
+  says tried for the last time with no settings changed and thanks/gives up.
+  2.6.9/20609, KernelSU, [core] builtNov29 original libflourite.so,
+  `[ids] page_alloc=263 page_free=261 pairs=516` (lower pairs fine),
+  timer site low21=0x192b38 matches, base count494, cred leak succeeded.
+  SELinux attempt1 zombie code1/status42 retry; attempt2 code2/status9
+  then `free_seen=0 burst hit=0 after30018ms`; held zombie and stopped.
+  Same race miss as second log; no new profile/offset evidence.
+- Reply comment7992617357 thanks reporter, says no need to apologize,
+  asks reboot to clear held zombie after run, no further attempts; no fix/
+  support promise.  Closed **#241 not planned** per reporter giving up on
+  out-of-scope POCO F7ProGlobal configuration.  Do not contact for more
+  attempts.
+- Workqueue prior note: model-mismatch warning is a separate product
+  decision (also previous POCOF6/peridot collision note); not changed.
+- After: open2 (#216 c1,#233 c8), PR0, open comments9.  #216 deadline
+  today22:34:59 JST; #233 awaiting tracefs diagnostics. Latest2.6.9;
+  main ae1c506 before this record.  main CI ae1c506 success
+  (run51327248058).
