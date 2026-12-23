@@ -5815,3 +5815,42 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - #216 unchanged; deadline today22:34:59 JST. #233 unchanged awaiting
   tracefs.  After: open3 (#216,#233,#241), PR0, open comments12;
   latest2.6.9; main0e3e775 before this record.
+
+### 21:00 JST #241 raw log analyzed; verified-device wording corrected; #242 closed
+
+- #241 reporter supplied at11:57:56Z (comment7991650419) full raw log:
+  2.6.9/20609, KernelSU +Shizuku, raw model24117RK2CG/devicezorn/product
+  zorn_global/fingerprint POCO/zorn_global/zorn..., both attempts on2.6.9
+  with no intentional settings change.  First discovery failed;
+  second succeeded.  Saved in `E:\rootsec_diag\issue241\comment-7991650419.md`.
+- Second raw log: `[ids] page_alloc=263 page_free=261 pairs=1029`,
+  `[site] timer call site low21=0x192b38 matches profile`, calibration
+  best0xffffff7f80000000 count481, cred leak succeeded. `[core] built
+  Nov29 2026 19:27:55` = original libflourite.so because manager is
+  KernelSU (not rebuilt `_mgr`). SELinux attempt1 zombie code1/status42
+  (CLD_EXITED, exec succeeded, retryable). Attempt2 zombie code2/status9
+  (SIGKILL), but after30047ms `free_seen=0 burst hit=0`; runner held
+  zombie and `selinux write held a zombie`; timeout120s exit-1. No
+  `[selinux]` success line/RESULT.
+- Comparison with20616 FinaSU/manager-aware successes (core built Dec23
+  08:15:01): each had5/5/6 successful plants code2/status9 hit1, and
+  `SELinux permissive set`. Failure is race miss in old KernelSU SELinux
+  plant, not evidence timer/cred offsets wrong; cannot call device-specific
+  mismatch from one log. Source comments say this plant is a pure race
+  and can miss. No fix/support promised. Reply comment7991758484 explains
+  findings; asks reboot because zombie held, optional one clean-boot log
+  at own risk; removed needs-info, open.
+- **Correction:** my earlier #241 comments said verified device was
+  RedmiTurbo3. README/ports show published verified device for kernel
+  g14047 is **POCO M8 Pro5G (flourite)**; #232 logs were RedmiTurbo3
+  peridot same kernel (user-validated FinaSU). Edited own comments
+  7989095474 and7990858253 to the accurate POCO M8Pro verified-device
+  wording. POCO F7ProGlobal remains untested.
+- New #242 (Redmi Note17ProMax5G, kernel `6.12.69-android16-6-g43b5ab7e247d-abogki558343 811-4K`,
+  no repo match) closed **not planned** with short new-device notice.
+- After: open3 (#216,#233,#241), PR0. #216 deadline today22:34:59 JST.
+
+Open observation for review (not changed): `untestedProfile` conditions
+do not include `CVE61157_FLOURITE` unknown-device collisions, so
+POCO F7ProGlobal may not receive the Untested device profile warning.
+No code change made pending a deliberate device-identity rule.
