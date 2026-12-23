@@ -76,7 +76,7 @@ the packaged bytes match the built files.
   `already resident` line. The FinaSU screenshot at 06:55 shows
   Working/Jailbreak mode/LKM, Superuser1, Module1, and the matching
   kernel `6.1.157-android14-11-g14047afecd8b-ab16012876`. This combination
-  loses the warning in the next build.
+  loses the warning in Shark-en 2.6.9.
 - For all other device/manager combinations, hardware validation is
   still required. Do not remove the **Untested manager** warning or claim
   a manager works from a code-only check.

@@ -8,39 +8,62 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
-## Correction to 2.6.8 manager availability (pending next build)
+## What's new in 2.6.9
 
-Shark-en 2.6.8 exposed untested manager options too broadly. Device-specific
-CVE61157 variants and CPH2841 showed choices that their native handoff does
-not consume. In particular, `libflourite.so` embeds a stage script with
-`PKG=me.weishu.kernelsu` hard-coded; selecting FinaSU on Redmi Turbo 3
-(`CVE61157_FLOURITE`) still loaded KernelSU's `ksud`. That run was not a
-FinaSU success and does not count toward manager verification ([#232](https://github.com/kpgc10kai/Shark-en/issues/232)).
+Shark-en 2.6.9 is the current stable release. It fixes the over-broad
+root-manager availability in 2.6.8 and delivers working manager-aware
+runners for the CVE61157 variants. The verified KernelSU runners are
+unchanged.
 
-The correction keeps the untested-manager warning, confirmation and
-three-clean-boot promotion rule for all CVE61157-family profiles. The
-generic OnePlus 12 helper already consumes the selected package; it adds
-four untested choices (KernelSU Next, SukiSU Ultra, SukiSU Nova, YukiSU)
-beyond the verified KernelSU/FinaSU/BakaSU set. For the nine device-specific
-CVE61157 variants, the original verified KernelSU runner is left unchanged
-and non-KernelSU choices use separate manager-aware runners rebuilt from the
-parameterised timer core. These rebuilt libs include other recent core
-changes and are untested on those devices, so they remain warning-only
-self-risk choices. CPH2841 returns to its verified KernelSU/KernelSU Next
-choices. The X300 Pro `CVE61258_X300PRO` chain remains bundled-Next only
-and Dynamic Switching remains restricted to supported kernels. Use only the
-previously verified manager on affected profiles with 2.6.8.
+### Manager-aware runners and FinaSU on FLOURITE
 
-The manager-aware path was then tested on Redmi Turbo 3
-(`CVE61157_FLOURITE`) with the 20616 test build. Three fresh-boot runs
-starting 06:49:59, 06:52:27 and 06:54:58 all returned SUCCESS (19559 /
-19535 / 22352 ms) using `pkg=me.yuki.fina`, ksud 2.1.1 (uapi 7),
-FinaSU v2.1.1 (33448-7) and a fresh late-load each time, reaching uid 0,
-Enforcing and a resident module; the FinaSU screen showed Working /
-Jailbreak mode / LKM. **FinaSU on CVE61157_FLOURITE is therefore adopted
-as verified and its warning is removed in the next build.** All other
-manager choices on that profile and the other eight variants remain
-untested with the warning in force.
+- Shark-en 2.6.8 exposed untested manager options too broadly. The
+  device-specific CVE61157 libs embedded a stage script with
+  `PKG=me.weishu.kernelsu` hard-coded; selecting FinaSU on Redmi Turbo 3
+  (`CVE61157_FLOURITE`) still loaded KernelSU's `ksud` ([#232](https://github.com/kpgc10kai/Shark-en/issues/232)).
+  That run was not a FinaSU success and did not count toward verification.
+- 2.6.9 rebuilds the timer core for the nine device-specific variants with
+  package-aware manager handoff. The original verified KernelSU runner is
+  left unchanged; non-KernelSU choices use the new `lib*_mgr.so`.
+  CPH2841 returns to its verified KernelSU/KernelSU Next choices only.
+- All CVE61157-family profiles can now attempt all seven real managers.
+  Untested choices show **Untested manager**, require explicit risk
+  confirmation before One-click root, and skip auto-root-on-boot.
+  The generic OnePlus 12 helper's verified set is KernelSU/FinaSU/BakaSU
+  with four untested additions; other variants are verified with KernelSU
+  only except as promoted below. The older X300 Pro `CVE61258_X300PRO`
+  chain stays bundled-KernelSU-Next only, and Dynamic Switching stays
+  limited to supported kernels.
+- **FinaSU on `CVE61157_FLOURITE` is promoted to verified; its warning and
+  confirmation are removed.** Three fresh-boot runs on the 20616 test
+  build starting 06:49:59, 06:52:27 and 06:54:58 all returned SUCCESS
+  (19559 / 19535 / 22352 ms), using `pkg=me.yuki.fina`, ksud 2.1.1 (uapi 7)
+  and FinaSU v2.1.1 (33448-7) with a fresh late-load each time. They
+  reached uid 0, Enforcing and a resident module; the FinaSU screen showed
+  Working / Jailbreak mode / LKM. The reporter confirmed each attempt was
+  a clean restart with no same-boot retry; a fourth success after
+  uninstalling KernelSU measured 19229 ms. All other manager choices on
+  that profile and the other eight variants remain untested with warnings.
+
+### Diagnostics and experimental status
+
+- History logs now record the raw `CLASSIFIER_MODEL`, `CLASSIFIER_DEVICE`
+  and `CLASSIFIER_PRODUCT` fields separately from the display `MODEL`.
+  This prevents market-name display values from being confused with
+  `Build.*` inputs used by the profile resolver.
+- The experimental OnePlus 12 6.1.118 candidate from #233 is kept behind
+  the experimental build flag and is not enabled or supported in stable
+  2.6.9. Its first candidate run stopped before any UAF attempt at page
+  event ID discovery; it is not verified.
+
+### Upgrade
+
+- Stable 2.6.9 uses versionCode **20609**. If a test build with versionCode
+  20609 or higher is installed (including the 20616 manager-handoff
+  preview and 20618 OP12 6.1.118 candidate), uninstall it before installing
+  2.6.9.
+- The policy details are in `docs/profile-policy.md` and the manager runner
+  provenance is in `docs/cve61157-manager-aware-runners.md`.
 
 ## What's new in 2.6.8
 

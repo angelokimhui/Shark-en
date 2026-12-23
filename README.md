@@ -7,9 +7,6 @@
 >
 > **Future kernel updates and additional verification are limited to the original list: OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra**
 
-> [!WARNING]
-> **Known defect in Shark-en 2.6.8 — root-manager choices.** On the device-specific CVE61157 variants (including `CVE61157_FLOURITE`) and on CPH2841, 2.6.8 exposed untested manager options that their native runners do not honor. On `FLOURITE`, selecting FinaSU still ran KernelSU ([#232](https://github.com/kpgc10kai/Shark-en/issues/232)). Use the previously verified manager on those profiles with 2.6.8. The next test build adds separate manager-aware runners for the nine device-specific CVE61157 variants, keeping the verified KernelSU runner unchanged; CPH2841 stays at its verified choices. This correction is not yet a stable release.
-
 > [!IMPORTANT]
 > **Support is profile-based. New device families are not accepted.**
 >
@@ -68,7 +65,7 @@
 > hardware you own and can lose.
 
 <p align="center">
-  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.8.svg" alt="Release"></a>
+  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.9.svg" alt="Release"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License"></a>
   <img src="docs/badges/android.svg" alt="Android">
   <img src="docs/badges/kotlin.svg" alt="Kotlin">
@@ -115,46 +112,47 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.6.8)
+## Current stable (2.6.9)
 
-`Shark-en_2.6.8` is the current stable release. Verified devices and exact
+`Shark-en_2.6.9` is the current stable release. Verified devices and exact
 kernel strings are in [Verified devices](#verified-devices); profiles marked
-3/3-verified or 4/4-verified are stable. Shark-en 2.6.8 attempted to extend
-the profile-based self-risk policy to root managers, but exposed choices too
-broadly (see the warning above).
+3/3-verified or 4/4-verified are stable. Shark-en 2.6.9 fixes the over-broad
+root-manager choices introduced in 2.6.8 and adds the real manager-aware
+runner path.
 
-- The generic OnePlus 12 `CVE61157` helper consumes the selected package
-  argument, so its verified KernelSU/FinaSU/BakaSU set is joined by four
-  untested real managers. For the nine device-specific CVE61157 variants,
-  the 2.6.8 choices were not honored by their old native libs; the next
-  build uses separate manager-aware runners for non-KernelSU choices while
-  leaving the verified KernelSU runner unchanged. CPH2841 is back to its
-  verified KernelSU/KernelSU Next choices. In the next build, FinaSU on
-  `CVE61157_FLOURITE` is promoted to verified after three clean-boot
-  successes (20616); its warning is removed.
-- An untested manager/profile combination shows **Untested manager**,
-  requires explicit confirmation before One-click root, and skips
-  auto-root-on-boot. It is at your own risk, with no support promise.
-- A manager/profile combination is officially adopted and its warning
-  removed only after **three consecutive clean-boot successes** with
-  per-boot logs, manager version/backend and Shark-en version/versionCode
-  are reported. Until then the warning stays.
-- The older `CVE61258_X300PRO` chain stays bundled-KernelSU-Next only;
-  Dynamic Switching remains limited to supported kernels. Unknown kernels
-  remain unsupported, and experimental profiles still require the
-  experimental build flag.
-- 2.6.7's device-profile self-risk policy and warnings remain. The OnePlus
-  13R profile has a first user-reported success (not 3/3); 2.6.6's OnePlus
-  12 17.0.2.300 support remains **KernelSU recommended** and BakaSU not
-  recommended for that kernel. Earlier profiles and known risks remain.
+- Every CVE61157-family profile can attempt all seven real managers. The
+  generic OnePlus 12 helper already consumes the selected package. For the
+  nine device-specific variants, the original verified KernelSU runner is
+  unchanged and non-KernelSU choices use separately rebuilt manager-aware
+  runners. Untested choices show **Untested manager**, require explicit
+  confirmation before One-click root, and skip auto-root-on-boot.
+- **FinaSU on `CVE61157_FLOURITE` is verified and its warning is removed.**
+  Three consecutive clean-boot successes on test build 20616 used FinaSU's
+  own `libksud.so` (2.1.1), reached uid0/Enforcing with a resident module,
+  and showed FinaSU Working/Jailbreak mode/LKM (19559/19535/22352ms).
+  Other manager choices on that profile and the other eight variants remain
+  untested with warnings.
+- CPH2841 returns to its verified KernelSU/KernelSU Next choices only.
+  The older `CVE61258_X300PRO` chain stays bundled-KernelSU-Next only;
+  Dynamic Switching remains limited to supported kernels.
+- A manager/profile combination is adopted only after three consecutive
+  clean-boot successes with logs (see [the policy](docs/profile-policy.md)).
+  History logs now also record raw classifier model/device/product fields
+  separately from the display name.
+- The experimental OnePlus 12 6.1.118 candidate from #233 is gated behind
+  the experimental build flag and is **not supported or validated in this
+  stable release**; its first test failed before the exploit stage.
+- CPH2841's over-broad manager choices from 2.6.8 are withdrawn;
+  the manager-aware path is limited to CVE61157 variants. 2.6.7's
+  device-profile self-risk policy, warnings and known risks remain.
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.8>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.9>
 
-If you have a test build with versionCode 20608 or higher, uninstall it
-before installing 2.6.8 (versionCode 20608). The 2.6.8 manager-policy
-preview was versionCode 20612.
+Stable 2.6.9 uses versionCode **20609**. If you have a test build with
+versionCode 20609 or higher (including the 20616 manager-handoff preview
+and the 20618 OP12 6.1.118 candidate), uninstall it before installing 2.6.9.
 
 Do not treat the following as stable: Xiaomi Pad 8, POCO X8 Pro Max, and
 OnePlus Pad Go 2. Do not reuse one device's runner or offsets for another

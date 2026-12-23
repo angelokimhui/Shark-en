@@ -1,7 +1,8 @@
 # Profile-based access and self-risk policy
 
 Updated: 2026-12-23. The device-profile policy is included since Shark-en
-2.6.7; the untested-manager expansion is included in Shark-en 2.6.8.
+2.6.7; the corrected manager-aware policy is included in Shark-en 2.6.9
+(2.6.8 exposed manager choices that its old variant libs did not honor).
 
 Shark-en matches the **exact full kernel release** (`uname -r`) to a known
 exploit profile. Device names are not an allowlist. The device table in the
@@ -56,7 +57,7 @@ Home shows **Untested manager**, One-click root requires an explicit risk
 confirmation, and auto-root-on-boot is skipped. The user proceeds at their
 own risk; no support is promised.
 
-Selectable sets after the 2.6.8 correction:
+Selectable sets in Shark-en 2.6.9:
 
 - generic OnePlus 12 `CVE61157`: verified KernelSU, FinaSU, BakaSU; untested
   selectable additions are KernelSU Next, SukiSU Ultra, SukiSU Nova, YukiSU;
@@ -83,7 +84,7 @@ choices on device-specific CVE61157 variants and CPH2841 without
 confirming that their native handoff consumed the package. For FLOURITE,
 its old embedded script set `PKG=me.weishu.kernelsu` unconditionally.
 CPH2841 is back to its verified choices only. For the nine device-specific
-CVE61157 variants, the next build keeps the original verified KernelSU
+CVE61157 variants, 2.6.9 keeps the original verified KernelSU
 runner and uses separately rebuilt manager-aware runners only for
 non-KernelSU choices. The untested warning, confirmation and promotion
 rule apply to those other choices. The original 2.6.8 runs reported in
