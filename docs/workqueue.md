@@ -5579,3 +5579,34 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   Issue closed/not planned, unlocked.  Replied comment7974307248:
   do not endorse/support unofficial modified APKs; concrete technical
   fix should share source changes/logs.  Left closed.
+
+### 10:20 JST Shark-en 2.6.9 stable released — manager-aware fix + FinaSU promotion live
+
+- Owner said "2番、本番適用して下さい" (apply #232 FinaSU promotion to
+  production).  Prepared release2.6.9 by promoting current-stable docs,
+  bumping default versionCode20609/versionName2.6.9, adding badge2.6.9,
+  rewriting release-notes heading `## What's new in 2.6.9` with
+  manager-aware fix/FinaSU promotion/diagnostics/experimental-gatedOP12
+  6.1.118 info, updating policy and removing now-resolved2.6.8 warning.
+  Release-prep commit **37809cb**.  main CI `51216727674` success.
+- Tag **Shark-en_2.6.9** ->37809cb; release workflow **51217059918**
+  success; published **2026-12-23T01:21:06Z** (10:21 JST):
+  https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.9
+  Latest=true,draft=false,prerelease=false.
+- Downloaded published APK: **43088001** bytes, SHA-256
+  **621A20D82BD39C6011EA91C3D61AC0F2ED6DE435F34A2F419C9056E15E65BE4D**;
+  sha256 txt/SHA256SUMS agree.  aapt2 versionCode20609/versionName2.6.9;
+  package com.shark.kty; apksigner v2 cert SHA256
+  6fdce1b179800cc1bd08149642913848b0c2f9db3f51e5daebdc9cd5fdaa9f36
+  (same stable cert).  APK has9 `_mgr.so` at built sizes and
+  libk61118.so; DEX has6.1.118 mapping/enum.  Local default build
+  BuildConfig had ALLOW_EXPERIMENTAL_PROFILES=false.  Asset downloaded to
+  `E:\rootsec_diag\op12-ota-300\release-2.6.9\`.
+- Release notes state FinaSU on CVE61157_FLOURITE is verified/warning
+  removed in2.6.9, other manager combos remain untested warnings,
+  CPH2841 restored to KSU/Next, old X300Pro Next-only, Dynamic limited,
+  OP126.1.118 experimental candidate is disabled/not supported in stable.
+- Updated docs/test-builds.md stable baseline to2.6.9 hash/20609.
+  Next: comment #232 and close completed after stable release; OP126.1.118
+  issue remains waiting report.  Device validation for2.6.9 on OP12 not
+  yet done after release (device was20616 preview); no release rollback.
