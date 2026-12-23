@@ -5752,3 +5752,14 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   comments14; after close: open2 (#216,#233), PR0, comments9.  #216
   deadline today22:34:59 JST; #233 awaiting tracefs reply. Latest2.6.9;
   main c26acbc before this record.
+
+### 17:00 JST new #240 A07 5G request closed
+
+- New #240 by BLANK-rgb-hash at07:46:13Z (16:46 JST), body empty, title
+  `Can you male for A07 5G 6.18.21 kernel version one ui 9`, c0.  New
+  device-family request for A07 5G /6.18.21 /OneUI9, outside original
+  five families; no body/attachment with other evidence.
+- Posted short English comment7984703070 per README new-device policy;
+  closed **not planned**, no support/test build promise. No code change.
+- After: open2 (#216 c1,#233 c8), PR0, open comments9.  Latest2.6.9;
+  main271e45a.  #216 deadline today22:34:59 JST; #233 awaiting tracefs.
