@@ -5493,3 +5493,43 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   promotion.  Next build removes warning/confirmation for this exact
   combination.  Latest published2.6.8 still has old bug; promotion is
   in main/next build only.  No stable release yet.
+
+### 09:35 JST #232 confirmation + #233 boot image derived, candidate20618 built
+
+- #232: Hoan-Lua confirmed at00:21:01Z (comment7973210417): all three
+  successes were clean restarts with no repeated attempts; previously
+  only disabled me.weishu.kernelsu via ADB.  Then **uninstalled KernelSU**
+  and made a fourth attempt at07:17:39: new manager-aware runner selected
+  FinaSU ksud2.1.1, __INIT_FAILED__ nonfatal, uid0, Enforcing, module
+  loaded, RESULT=SUCCESS EXIT=0 DURATION=19229ms.  The three
+  clean-boot confirmation supports the already-applied promotion.
+- #233: Blaycker provided00:25:35Z (comment7973339594):
+  ro.product.device=OP595DL1, buildCPH2581_16.0.3.500(EX01)(GLO),
+  root manager KernelSU Next, backendShizuku, and the public boot.zip.
+  Downloaded boot.zip14709979B SHA
+  A64EFF052BF5E40C0821C596244DE60ACE98125E015D70C6F60E73057F24E46E
+  (matches release asset digest). boot.img201326592B SHA
+  20A54D04F20CA2512F9ADA7A5424A70D7AF4AD5CB7AFF12798A8274921D4E078;
+  v4, kernel_size35625472 at0x1000, uncompressed arm64 Image SHA
+  8C981C76730974421D4DE7B4434B261FAED2BA8969C2B8E76362580D66B5CB7E.
+- Derived via local timer tools: BTF cred0x838/b0, k_itimer.it0x78,
+  tracepoint.funcs0x40; sites: do_timer_create kmem_cache_alloc return
+  0xffffffc0083e6958 low21 0x1e6958; copy_process kmem_cache_alloc_node
+  return0xffffffc0084144d0 low21 0x144d0; selinux_state0xa258e50;
+  panic_on_warn0xa00b2c8; root_user0xa030d40; init_user_ns0xa030ab0;
+  init_ucounts0xa0325c8; init_groups0xa032060;
+  __tracepoint_sys_exit0xa1b10a0 (first qword resolves to string
+  sys_exit).  Full evidence in docs/op12-16.0.3.500-61118-candidate.md.
+- Added local source profile IC_PROFILE_OP12_61118 in experiments
+  profiles.h; built libk61118.so2454664B SHA
+  48D607122030B6951193A7827471239734CE2278F714D35FA9BF06B2851C9788
+  (kernel string, package arg, no hardcoded PKG). Added app enum
+  CVE61118_OP12, exact PROFILE_BY_RELEASE, runFlow branch,
+  PAYLOAD_CMD inclusion, experimental gate, untestedProfile=true,
+  verifiedManagerChoices()=empty/all7 warning, supportsSusfs=false,
+  keepDebugSymbols for libk61118.so.
+- Local experimental APK20618 `2.6.9-op12-61118-preview`:34801513B SHA
+  5FCEA78B17A8FE9AC3887633AD1663A767CD9A1D511C5EAAA42E8BB6BA36B170,
+  contains libk61118.so at built size and mapping/enum. Built with
+  SHARK_ALLOW_EXPERIMENTAL=true. No device with this kernel tested yet;
+  must deliver to #233 reporter then wait for clean-boot logs.
