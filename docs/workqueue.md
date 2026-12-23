@@ -5626,3 +5626,21 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   KernelSU, no Untested manager warning. Shizuku not authorized after
   reinstall; no One-click/root attempt. Smoke only, not a full exploit
   re-run. Post-release docs commit e58e087 pushed.
+
+### 11:27 JST owner's 48-hour inactivity rule applied: #148/#185 closed
+
+- Owner: close any open issue once48h in JST have elapsed since its last
+  comment.  At11:26 JST:
+  - **#148** last comment2026-12-14T22:01:33Z =12-15 07:01 JST (our
+    response after reporter supplied boot slot/full Test3 log). >48h.
+    Comment7976399285: closing after >48h no further activity, no fix/
+    support promise; closed **not planned**.
+  - **#185** last comment2026-12-16T23:00:48Z =12-17 08:00 JST (our
+    response after raw device fields/version provided). >48h.
+    Comment7976400194 same short note; closed **not planned**.
+  - **#216** last comment2026-12-21T13:34:59Z =12-21 22:34:59 JST; at
+    check11:26 JST only36h51m -> left open (deadline22:34:59 JST).
+  - **#233** last comment2026-12-23T01:02:55Z =10:02:55 JST -> left open.
+- Added the48h inactivity rule explicitly to `docs/profile-policy.md`.
+  After closes: open2 (#216,#233), PR0, open comments9; both closed
+  issues should be auto-locked by workflow.  Latest release2.6.9.

@@ -125,3 +125,8 @@ three consecutive clean-boot successes with logs. Bug reports with the
 required details on verified configurations remain welcome; reports on
 unverified combinations are at the reporter's own risk and no fix is
 promised.
+
+An open issue with no new comment for **48 hours** since its last comment
+(regardless of author or label; use creation time if there are no comments)
+is closed as not planned with a short English note. This is measured in
+Japan Standard Time.
