@@ -5438,3 +5438,31 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   33773797 bytes/SHA884093A4…; installed20616 on OP12, extracted9 mgr
   libs at built sizes.  Target-device validation for the new libs is
   still absent; only static/source audit and OP12 generic regression.
+
+### 09:00 JST #232 new manager-aware test: three SUCCESS logs, promotion pending confirmation
+
+- Hoan-Lua posted comment7972619322 (31878 chars) with three full logs
+  and three History screenshots.  Runs started06:49:59,06:52:27,06:54:58;
+  all `RESULT=SUCCESS`, EXIT=0, durations **19559 / 19535 / 22352 ms**.
+  Logs show new diagnostic fields CLASSIFIER_MODEL=24069RA21C,
+  DEVICE=peridot, PRODUCT=peridot; core built Dec23 2026 08:15:01.
+  Each has `pkg=me.yuki.fina`, selected FinaSU's `libksud.so`, ksud
+  **2.1.1 (uapi7)**, version33448/full_version v2.1.1-19ab34b1@HEAD,
+  uid0, Enforcing, kernelsu module resident,3 KSU_LOADED.
+  No `already resident` lines; all3 show fresh late-load.  This is the
+  first genuine FinaSU manager path on FLOURITE (prior2.6.8 runs used
+  hard-coded KernelSU and do not count).
+- BUT all three also show `__INIT_FAILED__` with
+  `[ksu] ksud not executable or module not loaded; ksud=/data/adb/ksud`,
+  then stage incomplete: init stage failed.  App success is
+  `rc==0 && active` (`readDeviceState`), so History "Success" means module
+  active, not full init-stage success.  Screenshots are History only;
+  no FinaSU UI state or `su -c id` result.  Logs have no boot ID, so
+  cannot independently prove three separate clean boots.
+- Did NOT promote/remove warning. Comment7972665072 thanks reporter,
+  records the3 results and asks: (1) confirm each run followed a separate
+  clean boot/reboot, one attempt per boot; (2) what FinaSU shows
+  (Working/LKM/Jailbreak) or `su -c id`.  #232 remains open with `bug`;
+  warning remains mandatory until answers.  Images saved as
+  `E:\rootsec_diag\shark-issue-reports\issue232-mgr-test-{1,2,3}.jpg`,
+  full comment as `...\issue232-manager-aware-test-1.txt`.
