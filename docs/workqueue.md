@@ -5877,3 +5877,32 @@ No code change made pending a deliberate device-identity rule.
   today22:34:59 JST; #233 awaiting tracefs diagnostics. Latest2.6.9;
   main ae1c506 before this record.  main CI ae1c506 success
   (run51327248058).
+
+### 22:00 JST #233 tracefs diagnostics revealed buffer shrink-before-read; fix built20619
+
+- At12:59:32Z (21:59 JST) Blaycker supplied read-only ADB output
+  comment7993485286 (saved `E:\rootsec_diag\issue233\comment-7993485286.md`):
+  uid2000 groups include3012(readtracefs), context shell, Enforcing;
+  `buffer_size_kb=7`, `tracing_on=0`; buffer and rss_stat/trigger are
+  -rw-rw-rw- root readtracefs; trigger contains three entries:
+  enable_event:kmem:mm_page_alloc:unlimited, mm_page_free:unlimited,
+  kmem_cache_alloc:unlimited.  ls of event subdirs shows question marks
+  (no stat permission) but event writes via trigger demonstrably present.
+- Root cause candidate in `core/timer98260.c` discover_page_types:
+  wrote16384 KB buffer, traced, then restored prev_buf (7 KB) at lines553-554
+  BEFORE read_cpu at556. Restoring shrinks ring and discards most page
+  records → earlier reads8192/12288/12288 (failure) vs success6.1.157
+  reads81920-94208. This is a source-order defect on a7KB-default kernel,
+  not proven profile/offset mismatch. enable_events itself appears fine.
+- Fixed source by moving restore after read_cpu (comment explains 7KB
+  shrink). Rebuilt profileOP12_61118 NDK27.0.12077973: local
+  `E:\rootsec_diag\issue233\libk61118-tracebuf-fix.so` 2454528B SHA
+  904131DD12042C52904C98ED15ACB939EEB78B3FEC348F3921B19C1C2F2DFAB8;
+  exact kernel + pkg arg still present, no hardcoded PKG. Copied into
+  app/app/src/main/jniLibs/arm64-v8a/libk61118.so (old48D6..., now9041...).
+- Local SHARK_ALLOW_EXPERIMENTAL=true build versionCode20619/name
+  `2.6.9-op12-61118-buffix-preview`: APK34801473B SHA
+  8F36A68BAD4E2EA39BFA8C21E87511997E59CAF7621F6A6D6022288E95AFC782.
+  App code unchanged; stable defaults remain2.6.9/20609 and fixed lib is
+  only reachable behind experimental gate. Candidate doc updated with
+  diagnostic/fix. Next commit/push and experimental build; offer to reporter.
