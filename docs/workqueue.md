@@ -5787,3 +5787,31 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - After: open3 (#216,#233,#241), PR0, open comments10.  #216 deadline
   today22:34:59 JST; #233 awaiting tracefs.  Latest2.6.9; main f2ee455
   before this record.
+
+### 20:30 JST #241 changed symptom summary-only; new #242 Note17ProMax closed
+
+- #241 reporter tabounatounsiya-commits at11:05:03Z posted a913-char
+  follow-up claimed `complete log from Shark-en2.6.9(20609)`: model
+  POCO F7 Pro24117RK2CG, device zorn, product zorn_global, kernel
+  g14047..., build4.0.4.0.XOKMIXM, KernelSU, exploitFLOURITE.  Now says
+  page event discovery succeeds (page_alloc263/page_free261/pairs1029),
+  timer call site matches, calibration/cred address discovery proceeds,
+  then SELinux stage fails: Enforcing after plant, free_seen=0, burst
+  hit=0, plant1 holds a zombie, temp-root fail after120s; says not
+  repeated.  No actual raw log/attachments, no privileged backend,
+  no raw getprop output.  First report had discovery failed/no UAF.
+- Comment7990858253: summary insufficient; asks raw History/live log
+  (ids/calibration/cred/selinux/plant/result), whether first failure was
+  also2.6.9, what changed/clean-boot relation, backend, raw getprop
+  model/device/name/fingerprint.  No cause concluded; kernel only known
+  verified onRedmiTurbo3 notF7ProGlobal, no support/fix.  needs-info
+  retained and clock from this comment.
+- New #242 by hamidrezahm021 at11:09:03Z: requests support for Redmi
+  Note17ProMax5G / kernel `6.12.69-android16-6-g43b5ab7e247d-abogki558343 811-4K`
+  (as written; space anomaly), tested2.6.9/20609, offers log dump.
+  `git grep` found no such build/device string in repo; new device
+  family outside original five.  Comment7990858708 short English
+  new-device close notice; closed **not planned**.
+- #216 unchanged; deadline today22:34:59 JST. #233 unchanged awaiting
+  tracefs.  After: open3 (#216,#233,#241), PR0, open comments12;
+  latest2.6.9; main0e3e775 before this record.
