@@ -5950,3 +5950,24 @@ No code change made pending a deliberate device-identity rule.
   Not yet committed/published as of this entry.
 - After closes/ before next comment: open#233 only, PR0. #233 current c10;
   after20620 delivery expect c11.
+
+### 22:40 JST #233 20619 result +20620 published (keep buffer for whole exploit)
+
+- As above, reporter test of20619 at13:30:25Z showed discovery fixed
+  (`trace bytes77824`, ids265/263 pairs1029, timer site0x1e6958), then
+  buffer restored to7KB before calibration/plant gave c51/rn1 and
+  recs53/victim index missing. Fixed source to keep16384KB for whole
+  exploit and restore via owner-PID-checked atexit; rebuilt
+  libk61118.so2454960B SHA2F6353ACDDADD840D7F7795E63D3C401B7201AC144FF14C05FC69DF706945379.
+- Committed main **1d583f1**. android-build51345686726 and
+  experimental-build **51345687138** success. Prerelease **exp-20620-89**
+  https://github.com/kpgc10kai/Shark-en/releases/tag/exp-20620-89
+  `Shark-en_2.6.9-op12-61118-tracekeep-preview.apk` 43088309B SHA
+  **2BDFF9ECD8E3D829172574AC420279FD8D1BB1AF32CBFB150A923668B1CFC47F**.
+  Downloaded hash matches digest, version20620, same stable signer,
+  packaged lib matches2F63... at2454960B. #233 comment **7994747158**
+  explains later-stage buffer deprivation, gives link/hash, asks one
+  clean-boot attempt with KernelSU Next+Shizuku and full log/manager
+  screenshot. Still untested; stable2.6.9 unchanged.
+- Final state after comment: open1 (#233 c12), PR0, open comments12.
+  #216 closednotplanned at22:35 after48h; #243 closednotplanned.
