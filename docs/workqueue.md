@@ -5533,3 +5533,16 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   contains libk61118.so at built size and mapping/enum. Built with
   SHARK_ALLOW_EXPERIMENTAL=true. No device with this kernel tested yet;
   must deliver to #233 reporter then wait for clean-boot logs.
+- Committed/pushed main **eb40e62** with new runner/profile/docs. Local
+  rebuild after adding supportsSusfs=false: APK34801513B SHA5FCEA78…B170.
+  Dispatched experimental-build run **51209675029**, successful.
+  Prerelease **exp-20618-87**:
+  https://github.com/kpgc10kai/Shark-en/releases/tag/exp-20618-87
+  Asset API digest / downloaded SHA **DA08F23C03F891B9F5A8381247212C70ABD65D19DC23F123B0F89B4D47FDC1DF**,
+  43087993B; versionCode20618/versionName2.6.9-op12-61118-preview,
+  v2 signer same as stable, libk61118.so inside matches build
+  48D60712…C9788 at2454664B, DEX has new kernel mapping+enum.
+  Posted #233 comment **7973682175** with link/hash/instructions:
+  KernelSU Next +Shizuku, both untested warnings expected, one attempt
+  per clean boot, screenshot+full log,3 consecutive clean boots required.
+  Removed needs-info from #233; awaiting device test. Latest stays2.6.8.
