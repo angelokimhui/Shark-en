@@ -5644,3 +5644,23 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - Added the48h inactivity rule explicitly to `docs/profile-policy.md`.
   After closes: open2 (#216,#233), PR0, open comments9; both closed
   issues should be auto-locked by workflow.  Latest release2.6.9.
+
+### 12:30 JST #237 Redmi Turbo4 (rodin) request triaged/closed
+
+- New #237 by brutalflexo at03:13:30Z (12:13 JST), comments0, asks to
+  add Redmi Turbo4 (rodin) model24129RT7CC, HyperOS4.0.5.0.XOJCNXM,
+  Android17, kernel `6.6.118-android15-8-gf72a02f47f4b-abogki551678766-4k`.
+- Verified current source: exact kernel already maps to ExploitKind.CVE66118
+  in PROFILE_BY_RELEASE. `exploit/src/K66118_plant.c` already has a
+  dedicated entry `Redmi Turbo 4 (rodin), OS4.0.4.0.XOJCNXM (CN)` with
+  target-specific sites; no new kernel offset derivation requested from
+  the provided data. README verified table has no Turbo4 row (3/3 not
+  complete; docs/test-builds #73 2.5.13-exp waiting tester). Previous
+  #161 was a different, modified-DyperOS build and was closed.
+- Redmi Turbo4 is not one of the original five families eligible for
+  additional verification. Comment7977961980 explains the exact kernel is
+  already mapped/known, not verified, existing profile usable on stock
+  firmware at own risk, no new validation/support promise; closed
+  **not planned**. Not adding to verified table.
+- No changes to #216/#233.  After: open2 (#216,#233), PR0, open comments9;
+  main8a41aab before this record. Latest release2.6.9.
