@@ -6045,3 +6045,27 @@ No code change made pending a deliberate device-identity rule.
   at23:30 unchanged (up d9a0f4b4..., fork c135862..., compare behind0,
   latest sync run success); no sync needed.
 - Latest stable2.6.9; main d244f69 before this record.
+
+### 00:00 JST #233 follow-up: History has three Success entries, 10:15:40 raw log missing
+
+- At14:30:48Z (23:30 JST) Blaycker comment7996364459: says rebooted
+  OnePlus12 and performed procedure twice on separate clean boots, both
+  successful; one log file1798036190708.txt and2 screenshots.  Downloaded
+  `E:\rootsec_diag\issue233\result-20620-followup\`; log9409B SHA
+  BE06317F057F9EEF5F79D8ACC41D212FE48264CBBA5056F9B2804017B8D5F276.
+- History screenshot lists three Success entries for20620:
+  09:44:28(7.4s),10:15:40(7.2s),10:19:19(7.6s).  Manager screenshot
+  Working/LKM(GKI2)/Jailbreak mode/v3.4.2(33355-5), matching kernel.
+- Attached raw log contains only10:19:19 run: trace77824 ids265/263,
+  base c512/rn16/count486, SELinux Permissive, uid0, late-load rc0,
+  module resident, exit0, Restored ftrace state.  09:44:28 log was in
+  earlier comment.  Missing full raw log for10:15:40.  Also need explicit
+  confirmation first09:44:28 followed clean boot and no same-boot retries.
+- Comment7997332617 asks for missing log and confirmation; no promotion
+  yet because per-boot complete-log requirement not yet fully met.
+  Opened#245 (NGuyen170101) duplicate Xiaomi15T at14:27Z; comment+close
+  duplicate done at23:30.  No other open issues.
+- After reply: open1 (#233 c16), PR0, open comments16.  #244/#245 closed
+  duplicate/notplanned, #216 closed.  gbl_root_hawi00:00 unchanged:
+  upstreamd9a0f4b4 release1.1.28, forkc135862 behind0, latest sync
+ 51307462480 success.  main37a7db4 before this record.
