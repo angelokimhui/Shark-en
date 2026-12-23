@@ -5731,3 +5731,24 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   promised. Closed **not planned**. No file/code change.
 - After: open3 (#216,#233,#238), PR0, open comments12.  Latest2.6.9;
   main d4676ef before this record.
+
+### 16:00 JST #238 resolved after backend setup — one user success, closed completed
+
+- Reporter brutalflexo at06:37:14Z (15:37 JST) posted `Pairing not enabled`
+  with Settings/SecurityCenter screenshots; then at06:48:39Z (15:48 JST)
+  posted `Finally done, thanks sir` with two images. Downloaded to
+  `E:\rootsec_diag\issue238\report-0648\c...jpg`.
+- Final images show REDMI Turbo4 (model24129RT7CC), Android17, kernel
+  gf72..., fingerprint OS4.0.5.0.XOJCNXM, KernelSU **Working
+  [Jailbreak mode]**, Version32653-4 Custom, LKM; Root Checker Basic
+  `Congratulations! Root access is properly installed`.  This is after
+  our backend authorization guidance; the blocker was indeed backend
+  setup, not the mapped CVE66118 profile.
+- Comment7983108458 thanks reporter, states this is one user-reported
+  success on an untested out-of-policy configuration, not3/3 clean-boot
+  runs with complete logs; does not change verified table or scope.
+  Closed **#238 completed**. No code/profile/README change.
+- At16:00 live before this reply: open3 (#216 c1,#233 c8,#238 c5), PR0,
+  comments14; after close: open2 (#216,#233), PR0, comments9.  #216
+  deadline today22:34:59 JST; #233 awaiting tracefs reply. Latest2.6.9;
+  main c26acbc before this record.
