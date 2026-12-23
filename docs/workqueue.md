@@ -6029,3 +6029,19 @@ No code change made pending a deliberate device-identity rule.
   clean-boot runs with full logs/screens before promotion. Warning
   remains until3 consecutive clean boots. No change to stable2.6.9.
 - After: open1 (#233 c14), PR0. latest2.6.9; main e8c4414 plus this record.
+
+### 23:30 JST duplicate Xiaomi15T #245 closed; #233 awaits clean-boot confirmation
+
+- New #245 by NGuyen170101 at14:27:26Z (23:27 JST): Xiaomi15T (goya),
+  kernel g0908354dac1b..., HyperOS4.0.3.0.XOEMIXM, Shark-en2.6.9
+  Unsupported device.  Same device/kernel request as #239, which is closed
+  not_planned and locked, c1.  New device family remains outside original
+  five and no support/test build is promised.
+- Comment7996347582: `Duplicate of #239...new-device requests closed...`;
+  closed **duplicate**.  No reopen/unlock of #239 needed since no support
+  path is offered. Open back to1 (#233 c14), PR0.
+- #233 no new response after23:00 request: awaiting whether 20620 success
+  was after clean boot plus two more clean-boot logs/screens.  gbl_root_hawi
+  at23:30 unchanged (up d9a0f4b4..., fork c135862..., compare behind0,
+  latest sync run success); no sync needed.
+- Latest stable2.6.9; main d244f69 before this record.
