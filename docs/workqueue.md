@@ -5763,3 +5763,27 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   closed **not planned**, no support/test build promise. No code change.
 - After: open2 (#216 c1,#233 c8), PR0, open comments9.  Latest2.6.9;
   main271e45a.  #216 deadline today22:34:59 JST; #233 awaiting tracefs.
+
+### 19:30 JST new #241 POCO F7 Pro Global FLOURITE failure — needs-info
+
+- New #241 by tabounatounsiya-commits at10:05:27Z (19:05 JST), c0,
+  title `POCO F7 Pro Global`.  Body: model24117RK2CG, codenamezorn,
+  OS4.0.4.0.XOKMIXM, Android17, kernel
+  `6.1.157-android14-11-g14047afecd8b-ab16012876`,
+  fingerprint POCO/zorn_global/zorn..., Exploit attempted
+  CVE-2026-98260-6.1.157-flourite, failure **page event discovery failed;
+  no UAF was triggered**.  No attachments, no Shark-en/version or backend
+  given.
+- This is not a simple new-device request: exact kernel is verified for
+  Redmi Turbo3 FLOURITE, but POCO F7 Pro Global is not the verified
+  device and `zorn` collides with Redmi K80's codename (K80 has another
+  kernel). Matching release string does not establish this device/kernel
+  combination verified.  Treated as a failure report on an untested
+  combination, did not close as new device, no fix/support promise.
+- Comment7989095474 asks for Shark-en versionName/versionCode, manager+
+  backend, full clean-boot History/live log, raw getprop model/device/
+  fingerprint and ro.product.name.  Warned no repeated attempts/flash.
+  Added **needs-info**, left open.  48h clock from this comment.
+- After: open3 (#216,#233,#241), PR0, open comments10.  #216 deadline
+  today22:34:59 JST; #233 awaiting tracefs.  Latest2.6.9; main f2ee455
+  before this record.
