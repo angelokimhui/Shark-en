@@ -1,8 +1,9 @@
 # Profile-based access and self-risk policy
 
-Updated: 2026-12-23. The device-profile policy is included since Shark-en
+Updated: 2026-12-24. The device-profile policy is included since Shark-en
 2.6.7; the corrected manager-aware policy is included in Shark-en 2.6.9
 (2.6.8 exposed manager choices that its old variant libs did not honor).
+Shark-en 2.6.10 adds the verified OnePlus 12 CPH2581 6.1.118 profile.
 
 Shark-en matches the **exact full kernel release** (`uname -r`) to a known
 exploit profile. Device names are not an allowlist. The device table in the
@@ -57,7 +58,7 @@ Home shows **Untested manager**, One-click root requires an explicit risk
 confirmation, and auto-root-on-boot is skipped. The user proceeds at their
 own risk; no support is promised.
 
-Selectable sets in Shark-en 2.6.9:
+Selectable sets in Shark-en 2.6.10:
 
 - generic OnePlus 12 `CVE61157`: verified KernelSU, FinaSU, BakaSU; untested
   selectable additions are KernelSU Next, SukiSU Ultra, SukiSU Nova, YukiSU;
@@ -74,6 +75,13 @@ Selectable sets in Shark-en 2.6.9:
 - CPH2841: KernelSU, KernelSU Next only;
 - `CVE61258_X300PRO`: KernelSU Next only because that chain still loads a
   bundled KernelSU-Next image only; no other manager option is exposed.
+- OnePlus 12 CPH2581 GLO, kernel `6.1.118-android14-11-o-g64180ab070e5`
+  (`CVE61118_OP12`): **verified with KernelSU Next only** after three
+  consecutive clean-boot successes on test build 20620 (09:44:28 /
+  10:15:40 / 10:19:19; each run: fresh late-load rc=0, uid0, resident
+  module, exit0, Working manager). The other six real managers remain
+  selectable with the untested warning and confirmation. Fresh installs
+  default to KernelSU Next; SUSFS is disabled for this profile.
 
 `Dynamic Switching` is not a normal manager; it uses the universal KernelSU
 LKM and remains restricted to supported kernels. Profiles that already

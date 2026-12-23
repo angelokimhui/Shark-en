@@ -507,7 +507,6 @@ class MainActivity : ComponentActivity() {
         untestedProfile = mapped != ExploitKind.UNSUPPORTED &&
             (isUntestedKunziteVariant() ||
                 (mapped == ExploitKind.V2562 && !isV2562Device()) ||
-                mapped == ExploitKind.CVE61118_OP12 ||
                 (mapped == ExploitKind.CVE61157 &&
                     kernelVersion == "6.1.157-android14-11-o-gf068d80bf43b"))
         exploit = when (mapped) {
@@ -521,8 +520,7 @@ class MainActivity : ComponentActivity() {
         if (!BuildConfig.ALLOW_EXPERIMENTAL_PROFILES &&
             (exploit == ExploitKind.CVE66118_X8PROMAX ||
                 exploit == ExploitKind.CVE66118_PADMINI ||
-                exploit == ExploitKind.CVE66118_HYPEROS4 ||
-                exploit == ExploitKind.CVE61118_OP12)
+                exploit == ExploitKind.CVE66118_HYPEROS4)
         ) {
             exploit = ExploitKind.UNSUPPORTED
         }
@@ -539,6 +537,9 @@ class MainActivity : ComponentActivity() {
             manager = ManagerKind.KERNELSU
         }
         if (exploit == ExploitKind.CVE99491_X300PRO && savedManager == null) {
+            manager = ManagerKind.NEXT
+        }
+        if (exploit == ExploitKind.CVE61118_OP12 && savedManager == null) {
             manager = ManagerKind.NEXT
         }
         if (exploit == ExploitKind.CVE61258_X300PRO) {
@@ -3218,9 +3219,11 @@ class MainActivity : ComponentActivity() {
      */
     private fun verifiedManagerChoices(): List<ManagerKind> =
         when {
-            // OP12 6.1.118 is a new experimental profile. No manager has
-            // been validated on this kernel yet, so every choice warns.
-            exploit == ExploitKind.CVE61118_OP12 -> emptyList()
+            // OP12 6.1.118 was validated on 20620 with KernelSU Next in three
+            // consecutive clean-boot runs (09:44:28 / 10:15:40 / 10:19:19),
+            // each with fresh late-load and a Working manager. Other managers
+            // remain untested warning-only choices.
+            exploit == ExploitKind.CVE61118_OP12 -> listOf(ManagerKind.NEXT)
             // CPH2841: KernelSU is the default; Next has a successful
             // test record through the same stock late-load path.
             exploit == ExploitKind.CPH2841 ->
@@ -3257,9 +3260,9 @@ class MainActivity : ComponentActivity() {
      * KernelSU, and a rebuilt manager-aware runner for any other manager.
      * CPH2841, the bundled-Next X300 Pro chain and Dynamic Switching stay at
      * their verified sets until their native handoff is shown to consume the
-     * selected manager.  OP12 6.1.118 is a new untested profile with a
-     * package-aware runner; all its manager choices carry the warning
-     * until its first three-clean-boot validation.
+     * selected manager.  OP12 6.1.118 was promoted after three clean-boot
+     * successes with KernelSU Next; that is its verified manager, while
+     * the other real managers stay selectable with the untested warning.
      */
     private fun managerChoices(): List<ManagerKind> = when {
         isCve61157Family() || exploit == ExploitKind.CVE61118_OP12 ->

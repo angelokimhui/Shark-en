@@ -8,6 +8,44 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.6.10
+
+Shark-en 2.6.10 is the current stable release. It adds the verified OnePlus
+12 CPH2581 GLO profile for Android 16 and retains all 2.6.9 manager-aware
+fixes.
+
+### Verified: OnePlus 12 CPH2581 GLO, kernel 6.1.118
+
+- The exact kernel `6.1.118-android14-11-o-g64180ab070e5` is enabled in
+  stable builds and resolved as `CVE-2026-98260-6.1.118-OP12`.
+- Three consecutive clean-boot successes were reported on test build 20620
+  with KernelSU Next v3.4.2 (33355-5) + Shizuku: History entries at
+  09:44:28 (7.4s), 10:15:40 (7.2s) and 10:19:19 (7.6s) all show Success.
+  The reporter confirmed a separate clean boot before each run and no
+  same-boot retries.
+- Each of the three full logs contains one exploit start, no
+  `already resident` line, a fresh `late-load rc=0`, uid 0, resident module
+  and `exploit exit=0`. The manager screenshot shows Working / LKM (GKI2) /
+  Jailbreak mode / Custom.
+- **KernelSU Next is the only verified manager for this profile.** The
+  other six real managers remain selectable with the Untested manager
+  warning and confirmation. A fresh install defaults to KernelSU Next.
+  SUSFS remains disabled for this profile.
+- This closes the 20618/20619 failures: the 6.1.118 device has a 7 KB
+  default trace buffer. The runner now keeps its enlarged buffer through
+  discovery, calibration, timer capture and both plants, and restores the
+  original per-CPU value on normal process exit. The verified profile and
+  its logs are documented in `docs/op12-16.0.3.500-61118-candidate.md`.
+
+### Upgrade
+
+- Stable 2.6.10 uses versionCode **20610**. If a test build with versionCode
+  20610 or higher is installed (including 20616 and the 20618/20619/20620
+  OP12 previews), uninstall it before installing 2.6.10.
+- All 2.6.9 fixes remain: manager-aware CVE61157 runners, FinaSU on
+  `CVE61157_FLOURITE`, restored CPH2841 choices, and raw classifier-field
+  diagnostic logging.
+
 ## What's new in 2.6.9
 
 Shark-en 2.6.9 is the current stable release. It fixes the over-broad
