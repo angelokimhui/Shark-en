@@ -5610,3 +5610,19 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   Next: comment #232 and close completed after stable release; OP126.1.118
   issue remains waiting report.  Device validation for2.6.9 on OP12 not
   yet done after release (device was20616 preview); no release rollback.
+
+### 10:25 JST post-release: #232 closed completed; official2.6.9 smoke-tested on OP12
+
+- Comment7974783482 on #232 announces public stable2.6.9, its APK SHA,
+  FinaSU promotion/warning removal forFLOURITE, and other combos staying
+  untested. Closed **#232 completed**. #233 remains open awaiting tracefs
+  read-only diagnostics; stable2.6.9 contains its runner only behind the
+  disabled experimental flag and does not claim support.
+- On our OP12 test device: uninstalled20616 preview, installed downloaded
+  official2.6.9 APK (`E:\rootsec_diag\op12-ota-300\release-2.6.9\Shark-en_2.6.9.apk`,
+  SHA621A20D82BD39C6011EA91C3D61AC0F2ED6DE435F34A2F419C9056E15E65BE4D).
+  Verified installed versionName2.6.9/versionCode20609; launched Home:
+  kernel6.1.157-g8d..., ExploitCVE-2026-98260-6.1.157, Root manager
+  KernelSU, no Untested manager warning. Shizuku not authorized after
+  reinstall; no One-click/root attempt. Smoke only, not a full exploit
+  re-run. Post-release docs commit e58e087 pushed.
