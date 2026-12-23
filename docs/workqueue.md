@@ -5546,3 +5546,36 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   KernelSU Next +Shizuku, both untested warnings expected, one attempt
   per clean boot, screenshot+full log,3 consecutive clean boots required.
   Removed needs-info from #233; awaiting device test. Latest stays2.6.8.
+
+### 10:00 JST #233 first candidate run failed before UAF; tracefs diagnostics requested
+
+- Blaycker commented00:49:55Z (7973974958) with screenshot, live log and
+  KernelSU Next bugreport.  Captured in
+  `E:\rootsec_diag\issue233\report-20261223-0049\`.
+- Screenshot confirms new UI: OnePlus12, kernel g64180..., Exploit
+  `CVE-2026-98260-6.1.118-OP12`, Root manager KernelSU Next, Shizuku
+  authorized.  Bugreport basic: Android16/SDK36, CPH2581/OP595DL1,
+  fingerprint U.R4T3.248d671..., KernelSU Next v3.4.2(33355),
+  kernel built Dec12 2025.  The helper was selected correctly.
+- Live log: started20:43:34 `[main] ... argc2 a1=ksu`, core built
+  Dec23 09:32:06.  All3 discovery attempts failed:
+  trace bytes8192/12288/12288; `page event ids not found`
+  records8192 pairs196, records12288 pairs301, records12288 pairs177.
+  Ended `no UAF was triggered`, exploit exit1, module not loaded.
+  So failure is before page allocator UAF, not KernelSU Next stage.
+- Investigated: BTF `trace_event_raw_mm_page_alloc/free` layouts match
+  existing assumption (entry8,pfn8,order16). Kallsyms event order puts
+  page_free index262/page_alloc264 (minus one → likely261/263), so
+  suspected >1024 type cap not yet proven. Static trace_event.type=0
+  (runtime assigned); cannot read event id as shell. Need tracefs write
+  status/histogram. No change to runner yet.
+- Posted #233 comment **7974302554**: accurately reports early failure;
+  asks read-only ADB commands for `id`, getenforce, buffer_size_kb,
+  tracing_on, permissions/SELinux context of rss_stat trigger/buffer/
+  page events, and `cat .../rss_stat/trigger`; no retry yet. No success
+  or warning removal. Issue remains open, labels none.
+- Out-of-band closed #82 (`IQOO NEO 10`) updated00:49:36Z by
+  windowsclean: one-line claim of modified app, no links or data.
+  Issue closed/not planned, unlocked.  Replied comment7974307248:
+  do not endorse/support unofficial modified APKs; concrete technical
+  fix should share source changes/logs.  Left closed.
