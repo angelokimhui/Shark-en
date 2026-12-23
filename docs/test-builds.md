@@ -1,6 +1,6 @@
 # Active test builds
 
-Stable baseline: **2.6.9** (`621a20d82bd39c6011ea91c3d61ac0f2ed6de435f34a2f419c9056e15e65be4d`, versionCode 20609). The stable source also contains the Pad Go 2 (`g0d62917f9b14`) profile and the experimental-gated OP12 6.1.118 candidate; neither is verified and neither may be treated as stable support.
+Stable baseline: **2.6.10** (`ca823a983524d80b9f621022fd385aba7250f8ba75cc5650baccbad71354d800`, versionCode 20610). The stable source also contains the Pad Go 2 (`g0d62917f9b14`) profile; it is not verified and must not be treated as stable support. OP12 6.1.118 is verified for KernelSU Next only in this release.
 
 Experimental test builds are pre-release APK assets and Actions artifacts;
 stable support is published separately and is never represented by these
@@ -42,7 +42,6 @@ verified identical; never infer it from the model name or kernel string alone.
   it to #66's OP12 profile.
 - #74 BTF also uses `k_itimer.it=0x78`.
 - #35 is stopped until the tester restores a clean SELinux policy and cold boots. Its APK was verified to contain `oppo-reno16f-6.1.157`, `PYB110_MANAGER_PKG`, and the manager-launch fallback.
-
 
 
 

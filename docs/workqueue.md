@@ -6068,4 +6068,39 @@ No code change made pending a deliberate device-identity rule.
 - After reply: open1 (#233 c16), PR0, open comments16.  #244/#245 closed
   duplicate/notplanned, #216 closed.  gbl_root_hawi00:00 unchanged:
   upstreamd9a0f4b4 release1.1.28, forkc135862 behind0, latest sync
- 51307462480 success.  main37a7db4 before this record.
+51307462480 success.  main37a7db4 before this record.
+
+### 00:30 JST #233 third clean-boot log supplied and accepted; OP12 6.1.118 promoted in2.6.10
+
+- Poll at00:30 found comment7997668544 (Blaycker,15:10:38Z): attached
+  missing `20261223-101540.log` 9525B SHA
+  69BE383A77D7BAF3AC1C404FD1F41C2DEF904024560C4D1BB166989FCB94C4EB and
+  explicitly stated: run1 09:44:28 initial success, full clean reboot,
+  run2 10:15:40 success, another full clean reboot, run3 10:19:19
+  success; all three each after separate clean boot, no same-boot retries.
+- Cross-check all3 logs (paths under E:\rootsec_diag\issue233):
+  each has1 Starting, no `already resident`, core builtDec23 22:36:12,
+  trace77824/81920/77824, page IDs265/263 pairs1029, timer site match,
+  uid0, KernelSU Next libksud3.4.2 late-load rc0, module loaded, exit0.
+  Log2 bottom: RESULT=SUCCESS EXIT=0 DURATION=7223ms. History image shows
+  Success7.4s/7.2s/7.6s; manager screenshot Working/LKM(GKI2)/Jailbreak
+  mode/v3.4.2(33355-5).
+- Accepted as3/3 for CVE61118_OP12 + KernelSU Next +Shizuku. Implemented:
+  removed CVE61118_OP12 from experimental gate and untestedProfile;
+  verifiedManagerChoices -> listOf(NEXT); other6 still selectable warning;
+  fresh install default NEXT; supportsSusfs remainsfalse. Updated README
+  current stable and verified CPH2581GLO row, policy, release notes,
+  candidate status, version default2.6.10/20610, badge2.6.10.
+- Commit3bc8bbe main, CI51369958074 success, tag Shark-en_2.6.10,
+  release workflow51370419976 success, published2026-12-23T15:38:15Z
+  (00:38 JST):
+  https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.10
+  APK43088305B SHA
+  CA823A983524D80B9F621022FD385ABA7250F8BA75CC5650BACCBAD71354D800;
+  versionCode20610, stable cert same, libs9, libk61118.so2F6353... exact.
+  Latest=true/prerelease=false.
+- Posted #233 comment7998627423: accepted3/3, promotion details, stable
+  link/hash, uninstall20620 before20610; closed **completed**.
+  Local OP12 (CPH2573) installed official2.6.10 over2.6.9; verified
+  version20610, existing6.1.157 profile, no root run. test-builds baseline
+  updated to2.6.10 hash. Open0/PR0 after closure.
