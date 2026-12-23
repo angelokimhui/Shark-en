@@ -5916,3 +5916,37 @@ No code change made pending a deliberate device-identity rule.
   explaining7KB buffer restore-before-read cause and20619 fix, link/hash,
   one fresh-boot attempt KernelSU Next+Shizuku, accept warnings, full
   History log+manager screenshot; still untested. Stable2.6.9 unchanged.
+
+### 22:30 JST #216 expired; #243 new-device request; #233 20619 result reaches later buffer starvation
+
+- #216: waited until22:35:00 JST (after deadline22:34:59); no new
+  comment since our2026-12-21 13:34:59Z request. Comment7994580000
+  short English closure notice, closed **not planned**. Then open2.
+- #243 new at13:34:49Z (`Xiaomi Pad 7 Pro`, kernel
+  `6.1.138-android14-11-g0c3d559bcd85-ab14529422`), body requests add
+  kernel. New device family outside original5. Comment7994598374 short
+  English policy notice, closed **not planned**, c1.
+- #233 reporter posted at13:30:25Z (comment7994436225) screenshot + live
+  log of20619:
+  https://github.com/user-attachments/assets/a566432c-26d0-4ccb-8052-8318e36046a8
+  log downloaded to `E:\rootsec_diag\issue233\result-20619\` (2515B SHA
+  AA4664433FE087F5134D9DF6726C4583588948885BD0DE8FA9928927A683E015).
+  Result: Shizuku authorized, KernelSU Next selected, core built Dec23
+  22:00:58. `trace bytes=77824`, `page_alloc=265 page_free=263
+  pairs=1029`, timer site low21=0x1e6958 matches; discovery fixed.
+  But `[base] made=512 c=51 rn=1 count=24`, cred attempt0 failed then
+  attempt1 succeeded, `plant1 base=... slabs=3 pfns=1 recs=53 kept=53`,
+  `victim index missing (kept=53)`, selinux held zombie exiting,
+  exploit exit1, KernelSU not loaded.
+- Analysis:20619 restored7KB immediately after discovery; calibration
+  and plant captures also need enlarged buffer. New fix keeps16384KB
+  through exploration, registers owner-PID-checked atexit to restore
+  prior value on parent normal exit (fork children use _exit). Source
+  comment explains. Rebuilt lib sha2F6353ACDDADD840D7F7795E63D3C401B7201AC144FF14C05FC69DF706945379
+  2454960B; copied to libk61118.so. Local20620
+  `2.6.9-op12-61118-tracekeep-preview` APK34801829B SHA
+  5A9593169176FBFE7E1772F8008E3C0683B538D78792D07C308ADA0B250CCEF8.
+  Candidate doc updated with20619 result and20620 rationale/hash.
+  Not yet committed/published as of this entry.
+- After closes/ before next comment: open#233 only, PR0. #233 current c10;
+  after20620 delivery expect c11.
