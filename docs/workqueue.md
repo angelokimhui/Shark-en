@@ -5664,3 +5664,21 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   **not planned**. Not adding to verified table.
 - No changes to #216/#233.  After: open2 (#216,#233), PR0, open comments9;
   main8a41aab before this record. Latest release2.6.9.
+
+### 13:00 JST #238 follow-up from Redmi Turbo4 requester; missing failure details
+
+- New #238 (brutalflexo,03:40:11Z, title `Reply`, comments0).  He says he
+  installed Shark-en but cannot get it working, repeats that Turbo4 Pro's
+  kernel differs from his exact gf72... string, asks whether mapping is
+  right and how to get verified.  No app version, manager/backend, actual
+  screen state, or logs supplied in this issue.
+- Replied comment7978665563: exact gf72 string is mapped to CVE66118 and
+  native rodin entry exists; different from Pro string is expected;
+  mapped does not mean verified (3/3 pending); Turbo4 is outside five
+  families eligible for additional verification, no support/fix promise.
+  Asked for Shark-en versionName/versionCode, manager/backend, Exploit
+  display/Unsupported/Untested state, complete clean-boot History log.
+  Warned not to retry repeatedly/flash. Added **needs-info**; left open.
+- After: open3 (#216,#233,#238), PR0, open comments10.  #216 deadline
+  today22:34:59 JST; #233 awaiting tracefs diagnostics; #238 48h clock
+  from this comment.  Latest release2.6.9.
