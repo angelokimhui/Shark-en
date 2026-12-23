@@ -5998,3 +5998,34 @@ No code change made pending a deliberate device-identity rule.
   (workflow_dispatch), wait/verify success and new SHA, record result
   here. Conflicts/failures reported not hand-resolved. Never reset dirty
   local clone or mix these changes into Shark-en builds/releases.
+
+### 23:00 JST gbl_root_hawi check clean; #233 20620 first success; #244 closed
+
+- gbl_root_hawi added to hourly schedule as requested: schedule prompt
+  updated at22:51; baseline and SOP in
+  docs/gbl-root-hawi-upstream-watch.md. 23:00 recheck: upstream main
+  d9a0f4b4... release1.1.28 openPR0; fork main c135862...; compare
+  ahead5/behind0; last Sync run51307462480 success. No update to sync.
+- New #244 by NoniR4men at13:46:18Z (22:46 JST), c1 with2 screenshots:
+  Xiaomi13 Ultra (ishtar), HyperOS4.4.0.2.0.XMACNXM.D02, kernel
+  `5.15.197-android13-8-00017-g6a42d5ffa908-ab159 36251` (as title/body),
+  Shark-en2.6.9(20609), Exploit Unsupported device, Shizuku authorized.
+  New device family outside original five; comment7995392272 short
+  English new-device notice; closed **not planned**.
+- #233 at13:51:33Z (22:51 JST) reporter comment7995100155 posted3 imgs
+  + live log1798033500582.txt for20620: **success**.
+  Evidence downloaded E:\rootsec_diag\issue233\result-20620\; log9890B
+  SHA418B64F106247DD04F1F444B9C1D2010524217A263142A554D1879CFC8AC4224.
+  Log: core builtDec23 22:36:12; trace77824B, ids265/263 pairs1029,
+  timer site0x1e6958 matched; calibration c512/rn11 count31;
+  six plants all code2/status9 hit1; SELinux Permissive; vr neutralized;
+  fake cred/uid; childuid0; KSU Next libksud3.4.2 late-load rc0; module
+  resident; exit0; Restored ftrace state.
+  UI: History Success7.4s; KernelSU Next Working LKM(GKI2) Jailbreak
+  mode v3.4.2(33355-5) Custom. Init-log permission warning was present
+  but payload-verified handoff and Working manager; no blocker.
+- Posted comment7995391662: thank reporter, identify one successful
+  candidate run, ask whether it followed clean boot, ask for two more
+  clean-boot runs with full logs/screens before promotion. Warning
+  remains until3 consecutive clean boots. No change to stable2.6.9.
+- After: open1 (#233 c14), PR0. latest2.6.9; main e8c4414 plus this record.
