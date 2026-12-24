@@ -6175,3 +6175,33 @@ No code change made pending a deliberate device-identity rule.
   No code change yet pending clean-boot report.
 - AwesomeHyper rotation at14:30 was CVE-2026-97935: unchanged
   f648b144aeff..., open0/PR0, fork identical.  Shark-en prior to#246 open0.
+
+### 15:30 JST K61269 trace-buffer fix candidate built (20625)
+
+- 15:30 #246 still only ourneeds-info comment; no reply. Yet source
+  evidence allowed a narrow candidate fix:
+  `plant_core.inc` has `grow_trace_buffer`/`restore_trace_buffer` gated by
+  `PLANT_RELIABILITY()` default0 (only K66118 defines it). K61269 legacy
+  Rust wrapper compiles K61269_plant.c via build.rs; old libk61269.so
+  lacked buffer_size strings.
+- Added `PLANT_TRACE_BUFFER_FIX` default0 in plant_core.inc; defined1 only
+  in K61269_plant.c. Gate changed only at grow (2 sites: probe_main, main)
+  and restore (2 sites: park_forever, fail_exit), leaving all other
+  PLANT_RELIABILITY branches untouched for K61269. grow reads back actual
+  size, tries8192 then4096, no-ops if current>=8192, restores original on
+  atexit/normal and explicit failure/park paths. No broad reliability
+  behavior enabled. Files exploit/src/plant_core.inc (15-line diff),
+  K61269_plant.c (+1 define).
+- Rebuilt legacy via cargo release aarch64-linux-android NDK r27 API31:
+  target kplant 448336B SHA
+  5283F6964399ADF575F8BD8B655804209800856837A8F3D4C2BF5D5D5488B9D1,
+  contains buffer_size_kb/grow/restored strings (old447240B had none),
+  ELF machine183. Copied to app/.../libk61269.so; keepDebugSymbols rule
+  already existed for libk61269.so.
+- Local experimental `2.6.10-op15-k61269-tracebuf-preview` code20625:
+  APK34802285B SHA
+  95733B7DD4D7EFBB5550995F848F2644ED7670B2A94387CFDA11673850433649;
+  APK libk61269.so hash matches build. New docs/k61269-trace-buffer-fix.md.
+  Candidate is untested; stable2.6.10 unchanged. Next commit/publish
+  experimental prerelease and offer it to #246 reporter, while still
+  asking for requested version/backend/clean-boot details.
