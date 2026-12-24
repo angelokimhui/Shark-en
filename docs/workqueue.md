@@ -6253,3 +6253,18 @@ No code change made pending a deliberate device-identity rule.
 - #247 locked after duplicate close. After actions open1 (#246 c2 needs-info),
   PR0. Lateststable2.6.10. Next input: #246 20625 clean-boot result / version,
   backend and raw getprop.
+
+### 00:00 JST Dec25 #249 Realme14Pro5G new-device request closed
+
+- New #249 buhvalgerman-sys at14:38:48Z (23:38 Dec24 JST), c0:
+  "[Device Request] Realme 14 Pro 5G (RMX5056) - 6.1.157-android14-11-o-gc4eab710a21f",
+  Android16/realmeUI7.0, build RMX5056_16.0.5.1310(EX01), screenshot present.
+  Asks to add kernel profile and offers device testing.
+- Outside original five verification families. Comment8037103571: New device
+  support requests are closed (see README); no additional profile, support
+  or test build planned/promised; closed **not planned**. No test promise.
+- At00:00 Dec25 open1 (#246 c2 needs-info); #249 c1 closed not_planned, lock
+  pending. #246 deadline remains12/26 15:36 JST. Main e96a2f7, stable2.6.10.
+- gbl_root_hawi unchanged upstream d9a0f4b4... fork c135862b... behind0,
+  latest sync run51566536487 success. AwesomeHyper rotation CVE-2026-80521
+  unchanged769eb8d..., fork identical, no open issues/PRs.
