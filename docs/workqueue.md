@@ -6342,6 +6342,43 @@ No code change made pending a deliberate device-identity rule.
   caveats. No exploit/flash/reboot/device tests, no Shark code change.
   Local review clones E:\rootsec_diag\unlock-research\ (not integrated).
 
+### 2026-12-25 08:40+ JST Owner asks: EFISP-independent X9U unlock feasibility using local resources
+
+- New assumption: entire unlock chain avoids EFISP/GBL, static/offline only.
+  Surveyed pma110-in17.0.2.300 root dump, CN17.0.1.200/17.0.2.300 payloads,
+  early16.0.6.103ROM, efisp-analysis, OP16 keymaster/unlock research, public
+  SM8975 customloader patchers, AVB PoCs, EDL/firehose inventory.
+- Extracted/unwrapped latest X9U India-dump abl_a: raw1MiB SHA
+  7c2698b0...39e0cb, PE770048B sha cd1fc949...0b4c75. CN stock200/300 ABLs
+  unwrapped782336B no GBL/efisp strings. Dump ABL has GBL loader strings;
+  region/provenance uncertain (root capture), not proof stock India behavior.
+- Ghidra latest ABL: FUN_0003cf00 called before Launching fastboot; nonzero
+  -> fastboot_unlock_verify error and reboot. RSA hash verify via
+  FUN_0003c7d0 -> FUN_00032d60 SecRSAVerifySig; reads oplusreserve1 and
+  serial/model/RPMB. Has legacy whitelist but not X9U prj25021. FRP
+  IsAllowUnlock is separate byte, insufficient. VBRwDeviceState FUN_268cc
+  calls VB protocol FUN_17858; RPMB boot info read/hash check FUN_34010.
+  Raw devinfo/FRP edit no credible direct unlock path.
+- Strongest no-EFISP concept from OP16: TZ fail-open patched keymaster TA
+  writing RPMB is_unlocked/critical, or patched uefisecapp BootNext→qmcs
+  custom EFI. Public qc-hawi-customloader upstream supports SM8975 not
+  SM8850; test matrix all units were ALREADY unlocked; locked RPMB path
+  unverified. Tried public release patcher v0.2.0 offline on copies:
+  keymaster (3.35MB .200/.300, 3.141MB16.0.6.103) all error signed ELF
+  header digest mismatch; uefisecapp all error expected one executable/TA
+  metadata/hash/dynamic segment. No drop-in X9U support, no open PR/issue
+  for SM8850. X9U keyMaster is Rust KeyMint ELF (Boot state must be set
+  through UEFI), no legacy READ/WRITE_KM_DEVICE_STATE strings. Even TA state
+  success leaves separate X9U fastboot_unlock_verify gate.
+- AVB vbmeta-rename/NO_AVB milestone bypass requires old Keymaster, GPT
+  write, TWRP/qseecomd; likely compile-time-fixed modern ABL, no X9U TWRP/
+  legacy interface evidence. EDL no signed SM8850 firehose found; public
+  issue2 got no exploit method. No device write/test. Assessment saved
+  docs/x9u-efisp-independent-unlock-assessment.md.
+- Offline artifacts in default-workspace/unlock-research-work/ (not Shark).
+  No source/firmware/dump modified. Next: only new TA/TZ static research
+  could move this forward; not safe to test on a locked device.
+
 ### 06:30 JST Dec25 #83 deleted at original author's request
 
 - During own-side check, search for updated issues found previously closed
