@@ -6104,3 +6104,42 @@ No code change made pending a deliberate device-identity rule.
   Local OP12 (CPH2573) installed official2.6.10 over2.6.9; verified
   version20610, existing6.1.157 profile, no root run. test-builds baseline
   updated to2.6.10 hash. Open0/PR0 after closure.
+
+### 12:20 JST AwesomeHyper五件のCVE forkレビュー（端末実行なし）
+
+- Owner linked https://www.coolapk1s.com/feed/75760683 and said all are forked;
+  review opportunities for future projects. Five repos:
+  AwesomeHyper/CVE-2026-97935, -80770, -64366, -90329, -80521. All forks under
+  kpgc10kai/<same>, main matches AwesomeHyper main exactly (compare
+  identical, ahead0/behind0). No releases/open issues/PRs. Clones in
+  E:\rootsec_diag\awesomehyper-review\.
+- Baseline SHAs: 97935 f648b144aeff2c335e3cbf90e075899f5bb90fad;
+  80770 3723b01d73310740cb4fc3b071fbeb082f5b72be;
+  64366 8e31de08c716c565e64bd33e8e963a8070aaa073;
+  90329 2df5cd3dca13972c99a0c626d9faf0b8417527c6;
+  80521 769eb8d16f2ca02220d78a65644235ff46f591ec.
+- 97935 hist UAF→arbitrary64 add, target PD2618 6.12.58 gdf8d34, GPL2 only,
+  no Shark overlap. 80770 hid-nintendo UAF, target OP16 PYB110 g5489049
+  (same Shark-verified build) + source adds g805aa6/gc3cd730 undocumented
+  validation; exactly3 live hits in one boot, no clean-boot3; MPL2.
+  64366 Wacom kfifo OOB, same OP16 target + source adds g805aa6/gc3cd730;
+  docs:3 consecutive live successes same boot_id and clean-boot first load;
+  strongest fallback candidate; MPL2. 90329 HIDraw UAF, profiles g5489049
+  (cred verified), g52d15, g142; probabilistic repeated attempts; MPL2.
+  80521 AF_UNIX SCC GC race, g142 shipped target, source newly has g5489049
+  static adaptation from mergedPR1 not in README;2–3% partial,~0.5% crash;
+  GPL2 only+MIT component.
+- Static build validation from exact upstream commits (no device execution):
+  C cross compile succeeded for97935 (2327624B SHA A23E09EE...B7C0),
+  64366 (2297920B SHA5F4B3552...3BFA), 80521 poc (388552B, PAGE_SIZE macro
+  warning) & module_patch (109808B), emitted ELF e_machine183. Cargo
+  release aarch64-linux-android succeeded for80770 (cve80770 471168B,
+  helper277744B) &90329 (cve90329 441824B, helper277744B), warnings only.
+  Build dirs are temp only. No tracked upstream modification;80770 clone
+  Cargo.lock generated untracked.
+- Assessment saved docs/awesomehyper-cve-review.md. Priority:64366 top future
+  OP16 independent fallback (not integrated; needs3 clean boots);90329
+  multi-device HID research;80770 needs clean-boot proof;97935 future if a
+  supported-family device exposes it;80521 high-risk reference only.
+  License caution: GPL2-only vs Shark GPL3 needs permission/legal review;
+  MPL2 file obligations if reused. No code integrated.
