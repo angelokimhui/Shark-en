@@ -6290,3 +6290,21 @@ No code change made pending a deliberate device-identity rule.
   GPL2-only. Not integrated or synced. Updated
   docs/awesomehyper-cve-review.md with dated watch update.
 - #246 still c2 needs-info awaiting reporter reply; no other new events at04:00.
+
+### 06:30 JST Dec25 #83 deleted at original author's request
+
+- During own-side check, search for updated issues found previously closed
+  **#83 "[Device] Samsung A56 5G SM-A556B / a56x"** updated
+  2026-12-24T21:15:07Z. GET showed stateclosed/not_planned, unlocked,
+  comments9, body already "_(removed by author)_". New comment8046545221
+  by **enderrust** at21:14:32Z (06:14 JST Dec25): "hey, could you delete this
+  issue when you get a sec? the root attempt failed in the end so theres no
+  point keeping it around. thanks!"
+- Verified issue user is enderrust (same author, association NONE on the
+  new comment), no conflicting request; searched docs, no policy against
+  deletion. Executed GraphQL deleteIssue on node id, success; subsequent
+  REST GET gives HTTP410 "This issue was deleted". This was an explicit
+  author request on a closed issue, not a routine moderation deletion.
+- #246 remains open c2 needs-info; CVE-2026-97935 PR #1 stillOPEN
+  mergeable,0 reviews/comments/checks (checked06:30 JST), main upstream
+  f648b144. Shark-en mainfe181f6, CI success. No code/release change.
