@@ -6268,3 +6268,25 @@ No code change made pending a deliberate device-identity rule.
 - gbl_root_hawi unchanged upstream d9a0f4b4... fork c135862b... behind0,
   latest sync run51566536487 success. AwesomeHyper rotation CVE-2026-80521
   unchanged769eb8d..., fork identical, no open issues/PRs.
+
+### 04:00 JST Dec25 CVE-2026-97935 upstream open PR #1 found
+
+- AwesomeHyper rotation detected open issues1/open PRs1 where both were0.
+  The "issue" is PR #1 itself; no separate issue. Main still
+  f648b144aeff2c335e3cbf90e075899f5bb90fad; fork compare identical.
+  PR https://github.com/AwesomeHyper/CVE-2026-97935/pull/1 by Aoki-Shinshi,
+  created2026-12-24T17:54:02Z, head8d37c53059a05c64f48dce557ace5cf29f928707,
+  base f648..., 17 files +431428/-11, open, mergeable CLEAN, no CI checks,
+  reviews0/comments0, not draft.
+- Summary: adds6.18.21 OP16 PYB110 `g5489049a8442` profile+ksyms with
+  one clean-boot single-attempt full chain live-verified (shell2000,
+  Enforcing, noKSU -> SELINUX0/CAP_EFF full/CRED_ALL_OK uid0, FinaSU LKO
+  late-load live, enforcing restored; kernel-live/uid0 proof not su).
+  Adds Xiaomi18ProMax kernels madrid_g805aa6 and madrid_gc3cd73 static only.
+  Fixes 6.18 kmem record offset trace.cred_req_off, skips vivo gates,
+  dry-run cleanup. One clean boot only, no3/3.
+- Assessment: same OP16 g548 is Shark-verified base; potential independent
+  fallback raises97935 value to P2 research/watch. Unmerged, no review/CI,
+  GPL2-only. Not integrated or synced. Updated
+  docs/awesomehyper-cve-review.md with dated watch update.
+- #246 still c2 needs-info awaiting reporter reply; no other new events at04:00.
