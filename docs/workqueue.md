@@ -6205,3 +6205,20 @@ No code change made pending a deliberate device-identity rule.
   Candidate is untested; stable2.6.10 unchanged. Next commit/publish
   experimental prerelease and offer it to #246 reporter, while still
   asking for requested version/backend/clean-boot details.
+
+### 15:36 JST K61269 buffer candidate20625 published for #246
+
+- Committed main **7ce1d59** with the narrow K61269-only trace buffer fix
+  (source flag + rebuilt lib); experimental workflow run51527453982 success.
+  Repo **exp-20625-90**:
+  https://github.com/kpgc10kai/Shark-en/releases/tag/exp-20625-90
+  `Shark-en_2.6.10-op15-k61269-tracebuf-preview.apk` 43088765B SHA
+  6177CB9FBB230D2A68C63868BB019A3590196152ABC80F157941A2A0CE59B193
+  versionCode20625. Downloaded hash matches digest, stable cert, packaged
+  libk61269.so448336B matches5283F696...B9D1 and includes buffer_size_kb.
+- Comment8023700270 on#246 explains missing grow path due PLANT_RELIABILITY=0,
+  gives test link/hash, asks still for Shark-en version/backend/raw getprop,
+  clean power cycle one attempt and full History log; says expected
+  `[trace] buffer_size_kb=...`, untested, no promise, reboot if held.
+  needs-info remains on #246 because requested facts missing. Stable2.6.10
+  unchanged; current candidates remain pending tester response.

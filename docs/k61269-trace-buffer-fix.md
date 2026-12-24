@@ -51,6 +51,13 @@ contain `buffer_size_kb` or restore strings.
   SHA-256 `95733B7DD4D7EFBB5550995F848F2644ED7670B2A94387CFDA11673850433649`;
   packaged libk61269.so matches the rebuilt binary. Stable defaults stay
   2.6.10/20610 until validation.
+- Published prerelease (experimental-build run51527453982 from main
+  `7ce1d59`): https://github.com/kpgc10kai/Shark-en/releases/tag/exp-20625-90
+  `Shark-en_2.6.10-op15-k61269-tracebuf-preview.apk`: 43,088,765 bytes,
+  SHA-256 `6177CB9FBB230D2A68C63868BB019A3590196152ABC80F157941A2A0CE59B193`;
+  versionCode20625, stable signing cert, packaged libk61269.so matches
+  `5283F696...B9D1`. Delivered to #246 in comment8023700270. Still
+  untested; no stable release yet.
 - This is a source-derived candidate, not proof of a fix. The reporter's
   clean-boot log, Shark-en version, backend and raw fingerprint are still
   requested in #246; the configuration remains 3/3 pending and no support
