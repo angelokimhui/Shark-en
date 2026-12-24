@@ -6291,6 +6291,57 @@ No code change made pending a deliberate device-identity rule.
   docs/awesomehyper-cve-review.md with dated watch update.
 - #246 still c2 needs-info awaiting reporter reply; no other new events at04:00.
 
+### 2026-12-25 07:41 JST Owner request: X9 Ultra/DeepTest bootloader-unlock exploit OSINT and code analysis
+
+- Owner supplied four Telegram screenshots; speaker Hurt Copain claims
+  unlocking X9U without EFISP, via a "mi vuln driver in the kernel", exploit
+  existed before launch. Asked broad web research and code-level vulnerability
+  identification. No device execution.
+- Main confirmed public route: CVE-2026-43499 (GhostLock), generic
+  rtmutex/futex-PI stack UAF. Root cause remove_waiter() clears
+  current->pi_blocked_on instead of waiter->task on requeue-PI proxy
+  rollback (-EDEADLK), leaving waiter task with dangling pi_blocked_on to a
+  popped kernel-stack rt_mutex_waiter; later sched_setattr/PI walk follows
+  attacker-reclaimed pselect fd_set data. Introduced8161239a8bcc (2011),
+  upstream fix3bfdc63936dd4773109b7b8c280c0f3b5ae7d349 (tip). NebuSec
+  disclosure2026-07-07, buglist+deepdive ionstack-part-2.
+- GhostLock Android port JoinChang/ghostlock-oneplus explicitly says X9U
+ 6.12.58 NOT FEASIBLE with original pselect input fd_set SHIFT (waiter
+  word14/PGO). Issue6 (63 comments) records July failures/panics, then
+  koaaN/x9u-preload-builder (head18808341a788c2ccb5fb3f071d37d6009c959199)
+  succeeded Aug19. Builder README reports uid0, SELinux1->0, embedded su on
+  PMA110 CN16.0.9.402/16.0.7.211, CPH2841 16.0.9.403, kernel
+  6.12.58-android16-6-g7704a1ae279b-ab15213644-4k. Source fops.c uses
+  pselect result fd_sets/ready FDs to materialize waiter words beyond
+  input area; pipe.c direct_pselect_write_once does fork target/value/
+  shape→forged waiter/task/lock, pselect+sched_setattr. README log direct-
+  w64 installs init_cred and zeros selinux_enforcing. This is a generic
+  locking bug, NOT a vendor driver; no device driver ioctl.
+- Public unlock chain koaaN/x9u-gbl-chainload-app v0.4.2 head
+  ef9bc34286cfe235d4837a73b65fc2763788c244 (published2026-12-05) packages
+  temp-root backend + ABL both slots + efisp EFI write/readback. App does
+  not itself unlock; human GBL fastboot oem oem-unlock-toggle and flashing
+  unlock. Backends: g7704 CVE43499 preload; g242e1a CVE98260 via Shizuku;
+  g5fd396 pinned Shark-en commitda3b via restricted broker. Project IDs
+  25021/25022/25211. v0.3.4 full verify ong242, v0.4.2 root handoff ong5fd.
+  This route DOES use EFISP and avoids DeepTest via boot-chain exploit.
+  Independent field note kizaki-R/oppo... claims actual unlock on CN
+  PMA11017.0.0.106→CPH2841 17.0.1.200; cancelledbit/x9u-501-unlock-kit
+  targets16.0.10.501. XDA guide4798835 bot-blocked, use repo primaries.
+- DeepTest2.0 is GUI for official HeyTap login/eligibility/application/
+  unlockcode and oplusreserve1 auth install via helper; NOT server bypass.
+- Alternative lead OEMPocalypse Part1 calif.io/research/oempocalypse
+  (2026-08-31): Oppo-family X9U root via page UAF in OEM-specific kernel
+  driver + vendor sandbox escape; demo on locked X9U (6.12.58). It's root
+  while locked, not bootloader unlock. Part2 only SamsungDualDAR; official
+  index only part1/2, no public Oppo driver/CVE/code, califio/publications
+  none. “mi vuln driver” claim cannot be attributed. No non-EFISP
+  bootloader-unlock public evidence found. Bad Epoll alternative attempts in
+  issue6 failed; curated list says Android complete chain not public then.
+- Report saved docs/x9u-bootloader-exploit-research.md with links and
+  caveats. No exploit/flash/reboot/device tests, no Shark code change.
+  Local review clones E:\rootsec_diag\unlock-research\ (not integrated).
+
 ### 06:30 JST Dec25 #83 deleted at original author's request
 
 - During own-side check, search for updated issues found previously closed
