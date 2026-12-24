@@ -6239,3 +6239,17 @@ No code change made pending a deliberate device-identity rule.
 - After:#246 c2 needs-info remains open; #247 c1 closed; open1/PR0.
   48h deadline for#246 remains12/26 15:36 JST. Latest2.6.10; main5755118
   before this record.
+
+### 23:00 JST #248 Xiaomi15T scope question closed not planned
+
+- New #248 MO-cellj at13:40:44Z (22:40 JST), c0, explicitly "Short question
+  (no duplicate support request)": Xiaomi15T(goya_global), Android17,
+  HyperOS4.0.3.0.XOEMIXM, same g6.6.118 kernel, asks whether temporary root
+  is planned for future releases or completely out of scope.
+- Replied English comment8035368969: Xiaomi15T outside original5 families
+  eligible for additional verification; temporary root/support not planned
+  and out of scope for future releases; kernel-string overlap does not make
+  goya verified. Closed **not planned**, no support/test build promise.
+- #247 locked after duplicate close. After actions open1 (#246 c2 needs-info),
+  PR0. Lateststable2.6.10. Next input: #246 20625 clean-boot result / version,
+  backend and raw getprop.
