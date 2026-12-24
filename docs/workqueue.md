@@ -6308,3 +6308,27 @@ No code change made pending a deliberate device-identity rule.
 - #246 remains open c2 needs-info; CVE-2026-97935 PR #1 stillOPEN
   mergeable,0 reviews/comments/checks (checked06:30 JST), main upstream
   f648b144. Shark-en mainfe181f6, CI success. No code/release change.
+
+### 07:30 JST Dec25 CVE-2026-97935 PR#1 merged; fork synced to e42795d
+
+- 07:30 check found PR#1 state MERGED at2026-12-24T21:56:54Z, mergedBy
+  Yunnijian, mergeCommit a9f78a776c1b9faeb326040d48916182e7cede23.
+  Upstream main advanced to e42795d4682428426a4003445f7d36231026a26d
+  (2026-12-24T22:01:16Z docs/profile-comment corrections) after merge.
+  Commits since f648:8d37c53 adaptations, a9f78a7 merge, e42795d docs.
+- Fork main was f648 and behind3/ahead0. Attempted GitHub merge-upstream
+  API; raw response HTTP404 at22:30:24Z, fork unchanged. Then in temp
+  review clone E:\rootsec_diag\awesomehyper-review\CVE-2026-97935 fetched
+  upstream main, confirmed f648 is ancestor of e427, and non-force pushed
+  e427 to https fork main. Push success; fork main=e427, GitHub compare
+  identical/ahead0/behind0. No user/workspace repo or dirty tree touched.
+- Updated README: four runtime profiles (PD2618 ref; OP16 PYB110
+  g5489049 device-verified dry-runs+one clean-boot full chain; Xiaomi
+  madrid g805aa6,gc3cd73 static-only). Limits: one attempt per boot; PYB110
+  late-load only loads kernelsu.ko and does not install su; madrid no
+  hardware validation; profiles build-specific; GPL2-only.
+  Upstream open issues0/PR0 after merge.
+- Assessment remains P2 research/possible independent OP16 fallback;
+  only single clean-boot validation, no3/3; not imported into Shark-en.
+  Updated docs/awesomehyper-cve-review.md with07:30 status. #246 unchanged
+  c2 needs-info, Shark main7d5a1f1 CI success, stable2.6.10.
