@@ -6222,3 +6222,20 @@ No code change made pending a deliberate device-identity rule.
   `[trace] buffer_size_kb=...`, untested, no promise, reboot if held.
   needs-info remains on #246 because requested facts missing. Stable2.6.10
   unchanged; current candidates remain pending tester response.
+
+### 22:30 JST new #247 Xiaomi15T (goya_global) duplicate closed
+
+- New #247 by MO-cellj at13:20:45Z (22:20 JST) c0: Xiaomi15T(goya_global),
+  Android17, HyperOS4.0.3.0.XOEMIXM, kernel
+  `6.6.118-android15-8-g0908354dac1b-ab16143355-4k`, asks why Unsupported
+  despite README kernel match (mentions #186) and whether Global/EEA
+  support is planned.
+- #239 and #245 already closed not_planned/duplicate for same device;
+  Xiaomi15T is not among original5 verification families. Kernel string is
+  shared with existing profiles for other devices but goya identity falls
+  into experimental-gated HyperOS4 fallback in stable2.6.10 -> Unsupported.
+  Comment8034516212 explains no Global/EEA support planned, no support or
+  test build promised; closed **duplicate**.
+- After:#246 c2 needs-info remains open; #247 c1 closed; open1/PR0.
+  48h deadline for#246 remains12/26 15:36 JST. Latest2.6.10; main5755118
+  before this record.
