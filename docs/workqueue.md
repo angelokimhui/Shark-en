@@ -6143,3 +6143,35 @@ No code change made pending a deliberate device-identity rule.
   supported-family device exposes it;80521 high-risk reference only.
   License caution: GPL2-only vs Shark GPL3 needs permission/legal review;
   MPL2 file obligations if reused. No code integrated.
+
+### 14:30 JST new #246 OnePlus15 g5fd trace IDs not found — needs-info, possible unfrozen build bug
+
+- New #246 Solar-cmd at05:06:00Z (14:06 JST), OnePlus15 CPH2749,
+  OxygenOS17.0.1.203(EX01), Android17, kernel
+  `6.12.69-android16-6-g5fd39602326e-ab16372235-4k`, managerKernelSU.
+  Reports temp root stopped working after update. Pasted live log:
+  EXPLOIT=CVE-2026-98260-6.12.69, PROBE_OK, twice
+  `[-] page event ids not found (records=8192 pairs=192 votes=0)`,
+  PLANT_FAIL enforce=Enforcing, exploit exit13, KernelSU not loaded,
+  RESULT=FAIL.  Log `BOOT_REASON=kernel_panic,bug` -> not a clean power-on
+  boot.  No screenshot, no Shark-en versionName/code, no backend.
+  README lists g5fd profile as3/3 pending on existing OnePlus15 family.
+- Comment8022062418: acknowledges existing OnePlus15 mapping (not a
+  new-device request), asks Shark-en versionName/code, backend, raw getprop
+  model/device/fingerprint, cold-clean-boot one-attempt full History log,
+  and prior attempts. Added needs-info. No fix/support claimed.
+- Source investigation: packaged libk61269.so (447240B; binary has the
+  `page event ids not found` string but no `buffer_size_kb` string) is built
+  from exploit/rust-kplant-legacy (frozen v2.6.1 wrapper) via build.rs;
+  that wrapper compiles current K61269_plant.c which includes plant_core.inc.
+  In plant_core grow_trace_buffer and restore are gated by
+  PLANT_RELIABILITY(), which defaults to0; only K66118_plant.c defines it.
+  So K61269 build eliminates grow/restore; no buffer enlargement happens.
+  This matches the oldOP126.1.118 discovery failure due tiny7KB ring, but
+  K61269 needs confirmation of its trace buffer state and a targeted fix.
+  Do NOT enable all PLANT_RELIABILITY branches blindly for K61269; it
+  changes other spray/free logic. Candidate approach is a narrow
+  K61269-only trace-buffer macro on grow/restore, then experimental test.
+  No code change yet pending clean-boot report.
+- AwesomeHyper rotation at14:30 was CVE-2026-97935: unchanged
+  f648b144aeff..., open0/PR0, fork identical.  Shark-en prior to#246 open0.
