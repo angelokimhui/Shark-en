@@ -6397,6 +6397,34 @@ No code change made pending a deliberate device-identity rule.
   AwesomeHyper rotation CVE-2026-80521 unchanged769eb8d...; mainc319c60 CI
   success. EFISP-independent assessment completed and saved earlier today.
 
+### 2026-12-25 13:25+ JST Owner asks: OnePlus16 unit2 brick EDL recovery feasibility
+
+- Read-only assessment, no device action. Context from Dec22: after local
+  update to302 (PYB110_17.0.2.302 CN01), before reboot, gbl-root-hawi1.1.28
+  Patch Other Slot targeting302 + Update qmcs enabled, temporary root via
+  Shark-en+KernelSU, success displayed; optional firststage/vendor_boot not
+  selected. Reboot -> black/no ADB/no fastboot, earlier900E -> owner EDL
+  9008. Direct cause unproven; best hypothesis TZ rejects modified
+  UefiSecApp on302; ARB0 unchanged.
+- Inspected older local OP16 OFP17.0.0.152 rawprogram XML (not302-matched).
+  Normal: UefiSecApp_a/keymaster_a/boot_a/init_boot_a/vendor_boot_a/tz_a/
+  uefi_a/vbmeta_a stock written; B entries empty. WIPE XML zeros qmcs,
+  uefivarstore, devinfo, modemst1/2,fsg,fsc,etc. Normal leaves qmcs and
+  uefivarstore/devinfo/frp/misc untouched. Normal writes persist.img and
+  oplusreserve1<-emmc_fw.bin,oplusreserve2. OFP persist differs from Dec7
+  unit2 dump by33707624B; emmc_fw hash f334a8b5... equals early16.0.6 CN
+  oplusreserve1 asset (4MiB), not unit2's8MiB dump. Potential device-state/
+  calibration/unlock-record loss, not proven boot failure cause.
+- EDL promising conditional recovery if authorized matching302 full non-WIPE
+  stock flash restores stock UefiSecApp(s)/boot chain; cannot count9008 alone
+  as write permission. No verified302 signed firehose/authorized session.
+  Unknown causes (fuse/RPMB/hardware/other TZ) remain possible; fuses/RPMB
+  not shown damaged. Local OFP older152 not proven safe/matched. Advise
+  service official302 flow, no WIPE, no arbitrary qmcs/devinfo/modem image,
+  no relock/exploit patch during recovery. No boot guarantee.
+- Assessment saved docs/op16-unit2-edl-recovery-assessment.md. No device
+  change, no flash, no code change.
+
 ### 06:30 JST Dec25 #83 deleted at original author's request
 
 - During own-side check, search for updated issues found previously closed
