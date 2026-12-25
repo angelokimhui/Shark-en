@@ -6585,3 +6585,19 @@ No code change made pending a deliberate device-identity rule.
   comment8061063819, closed2026-12-25T08:30:47Z state not_planned,c1.
   No labels. Open issue back to1 (#246 only). Not new-device family request
   label; same out-of-scope duplicate of#241. No device/code change.
+
+### 18:00 JST Dec25 #251 POCO M7 Pro5G(citrine) new-device request closed
+
+- New issue#251 by wanelarp333 created08:45:47Z: "[Device Request] POCO M7
+  Pro5G (citrine) - PLANT_FAIL on CVE-2026-98260-6.12.69-Note15". Model
+  2409FPCC4G, productcitrine_p_eea_global, EEA, HyperOS4.0.1.0.XOQEUXM.D02,
+  Android17, kernel6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k,
+  Shark2.6.10, KernelSU3.3.2, CVE-98260-6.12.69-Note15; log PROBE_OK but
+  page event ids not found(records12288 pairs301 votes0), PLANT_FAIL,
+  exit13,KSU not loaded. No prior citrine issue, not in README supported list.
+- New-device family request policy: posted only short English notice (new
+  device requests closed per README; citrine not supported/verified; no
+  support/fix promised), no labels, closed not_planned at09:00:23Z.
+  comment8061685384. Open issues back to1 (#246); open PR0, open comments8.
+  gbl_root_hawi d9a0f4b4 unchanged/behind0; Awesome rotation90329 unchanged.
+  No device/code action.
