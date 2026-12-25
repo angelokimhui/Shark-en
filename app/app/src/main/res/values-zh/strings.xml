@@ -71,6 +71,7 @@
 
     <!-- Home / settings -->
     <string name="root_manager">ROOT管理器</string>
+    <string name="manager_custom_label">自定义</string>
     <string name="manager_package">管理器包名</string>
     <string name="manager_package_default_summary">默认：%1$s · 点击覆盖</string>
     <string name="manager_package_custom_summary">自定义：%1$s · 点击修改</string>

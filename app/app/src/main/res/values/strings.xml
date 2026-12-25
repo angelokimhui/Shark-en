@@ -71,6 +71,7 @@
 
     <!-- Home / settings -->
     <string name="root_manager">Root manager</string>
+    <string name="manager_custom_label">Custom</string>
     <string name="manager_package">Manager package</string>
     <string name="manager_package_default_summary">Default: %1$s · tap to override</string>
     <string name="manager_package_custom_summary">Custom: %1$s · tap to change</string>

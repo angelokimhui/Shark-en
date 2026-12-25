@@ -2737,7 +2737,7 @@ class MainActivity : ComponentActivity() {
     private fun managerDisplayLabel(kind: ManagerKind): String {
         val custom = customManagerPkgFor(kind)
         return if (custom.isNotBlank() && isValidPackageName(custom)) {
-            "${kind.fullLabel} ($custom)"
+            getString(R.string.manager_custom_label)
         } else {
             kind.fullLabel
         }
