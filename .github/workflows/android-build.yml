@@ -69,10 +69,13 @@ jobs:
       - name: Assemble release APK
         working-directory: app
         run: |
+          set -euo pipefail
           chmod +x gradlew
           # services.gradle.org currently answers 504 for these distributions,
           # and the wrapper pins gradle-9.7.1 whose CDN object is missing.
-          # CI-only: swap in a mirror of 9.7.0, trying several hosts.
+          # CI-only: swap in a mirror of 9.7.0, trying several hosts. Resolve
+          # the wrapper first so a build/dependency failure is not retried
+          # across every Gradle mirror.
           URLS=(
             "https://mirrors.cloud.tencent.com/gradle/gradle-9.7.0-bin.zip"
             "https://mirrors.huaweicloud.com/gradle/gradle-9.7.0-bin.zip"
@@ -80,22 +83,25 @@ jobs:
             "https://services.gradle.org/distributions/gradle-9.7.0-bin.zip"
             "https://services.gradle.org/distributions/gradle-9.7.1-bin.zip"
           )
+          ready=0
           for url in "${URLS[@]}"; do
-            for attempt in 1 2; do
-              echo "::group::try $url (attempt $attempt)"
-              sed -i -E "s|^distributionUrl=.*|distributionUrl=${url}|" gradle/wrapper/gradle-wrapper.properties
-              if ./gradlew :app:assembleRelease --no-daemon --stacktrace \
-                   -Dorg.gradle.internal.http.socketTimeout=180000 \
-                   -Dorg.gradle.internal.http.connectionTimeout=180000; then
-                echo "::endgroup::"
-                exit 0
-              fi
+            echo "::group::try Gradle distribution $url"
+            sed -i -E "s|^distributionUrl=.*|distributionUrl=${url}|" gradle/wrapper/gradle-wrapper.properties
+            if ./gradlew --version --no-daemon; then
               echo "::endgroup::"
-              sleep 15
-            done
+              ready=1
+              break
+            fi
+            echo "::endgroup::"
+            sleep 10
           done
-          echo "all Gradle distributions failed"
-          exit 1
+          if [ "$ready" != 1 ]; then
+            echo "all Gradle distributions failed" >&2
+            exit 1
+          fi
+          ./gradlew :app:assembleRelease --no-daemon --stacktrace \
+            -Dorg.gradle.internal.http.socketTimeout=180000 \
+            -Dorg.gradle.internal.http.connectionTimeout=180000
 
       - name: Checksum release APK
         if: success()
