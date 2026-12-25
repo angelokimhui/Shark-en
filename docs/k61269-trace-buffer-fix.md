@@ -1,6 +1,10 @@
 # K61269 trace-buffer fix candidate (OnePlus 15 g5fd report)
 
-Status: **untested experimental candidate**, built after issue #246.
+Status: **experimental candidate with a reported on-device failure**.
+The 2026-12-25 log from the original #246 reporter confirms the trace-buffer
+change is active (the original page-discovery blocker moves), but the
+20625 preview still exits 13 with KernelSU not loaded at later stages.
+Do not present it as a working fix or stable support.
 
 ## Report and finding
 
@@ -62,3 +66,38 @@ contain `buffer_size_kb` or restore strings.
   clean-boot log, Shark-en version, backend and raw fingerprint are still
   requested in #246; the configuration remains 3/3 pending and no support
   is promised.
+
+## First on-device report against 20625 (2026-12-25 JST)
+
+- Original reporter `Solar-cmd` posted
+  [comment 8057089199](https://github.com/kpgc10kai/Shark-en/issues/246#issuecomment-8057089199)
+  with `shark-en-live-log-1798176189879.txt` (9,953 bytes, 159 lines,
+  SHA-256 `b6cb291d06876cbb8ea4f09c0951e60185ed1542258c92ef039448b8725644e6`).
+  They report running `2.6.10-op-15-k61269-tracebuf-preview` right after a
+  reboot and say they cannot confirm the new build works.
+- **The trace-buffer change is active:** first attempt logs
+  `[trace] buffer_size_kb=8195 (was 1410)`. Page discovery changes from the
+  original `records=8192 pairs=192 votes=0` failure to
+  `page_alloc=334 page_free=332 pairs=1029 votes=1026`. The original
+  page-event-id discovery blocker is therefore no longer limiting this log.
+- **Attempt 1** (21:19:48, `BOOT_REASON=reboot,userrequested`):
+  fake_cred succeeds; `stage selinux` reports `free_seen=1`, then
+  `burst hit=0 after 3006ms`, `stage selinux failed`, `FAIL=selinux`,
+  `PLANT_FAIL (enforce=Enforcing)`, `exploit exit=13`,
+  `KernelSU module not loaded`. Trace buffer is restored to 1410.
+- **Attempt 2** (21:20:06, same boot, after failed zombies were held):
+  selinux succeeds, then `stage fake_uid` fails with
+  `burst hit=0 after 3015ms`, `FAIL=fake-uid`,
+  `PLANT_FAIL (enforce=Permissive)`, `exploit exit=13`, KernelSU not loaded.
+  This retry is not an independent clean-boot sample and should not be
+  counted as another clean attempt. The user was asked not to retry again
+  in the same boot.
+- The log says `reboot,userrequested`, not the requested full power-off/on.
+  The missing exact fingerprint/versionCode/clean-boot evidence still keeps
+  `needs-info` on #246. No EDL/flash/device action was performed by us.
+- Replied in English with the triage at
+  [comment 8057194906](https://github.com/kpgc10kai/Shark-en/issues/246#issuecomment-8057194906).
+  The K61269 configuration remains **3/3 pending** and 20625 remains
+  experimental; no fix, support, or stable promotion is promised. An earlier
+  one-line “test build is working” comment from another user had no
+  versionCode/device/log evidence and cannot outweigh this detailed failure.

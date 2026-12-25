@@ -6463,6 +6463,28 @@ No code change made pending a deliberate device-identity rule.
   recommend not running. Full note docs/sakura-edl-tool-analysis-20261225.md.
   No device/code changes.
 
+### 14:30 JST Dec25 #246 original reporter: 20625 trace fix active but exploit still fails
+
+- New comment8057089199 from Solar-cmd at05:25:33Z: cannot confirm new build
+  works; tested right after reboot with2.6.10-op-15-k61269-tracebuf-preview.
+  Attached log saved E:\rootsec_diag\issue246\shark-en-live-log-1798176189879.txt
+  (9953B,159lines,sha b6cb291d...5644e6).
+- Log verification: trace fix works, buffer_size_kb=8195 was1410, page
+  discovery improved from pairs192/votes0 to pairs1029 votes1026. First
+  attempt fake_cred succeeds, stage selinux burst hit0 after3006ms,
+  FAIL=selinux, exit13, KSU not loaded. Second attempt same boot gets past
+  selinux then stage fake_uid burst hit0 after3015ms, exit13, PLANT_FAIL
+  enforcePermissive. Both BOOT_REASON=reboot,userrequested (not full poweroff
+  clean boot); second same-boot contaminated by held zombie. User told do
+  not retry same boot.
+- Replied English comment8057194906: trace change active but20625 not working;
+  configuration remains3/3 pending; needs-info retained for exact fingerprint/
+  versionCode and full poweroff/on clean boot; no new build/fix promised.
+  Earlier pikatchu working one-liner still no details and cannot outweigh log.
+  c6; last comment by us05:30:43Z ->48h to approx2026-12-27 14:30JST.
+- Updated docs/k61269-trace-buffer-fix.md status/report. No code change,
+  unstable build not promoted. No device action.
+
 ### 06:30 JST Dec25 #83 deleted at original author's request
 
 - During own-side check, search for updated issues found previously closed
