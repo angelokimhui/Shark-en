@@ -91,6 +91,21 @@
 > The upstream project remains [Yunnijian/Shark](https://github.com/Yunnijian/Shark);
 > Shark-en is an independent derivative, not an official upstream build.**
 
+### Fork additions
+
+- **Xiaomi 15 (`dada`) on HyperOS 4 / Android 17** is supported in stable
+  builds for kernel `6.6.118-android15-8-g0908354dac1b-ab16143355-4k`. It uses
+  the dedicated `CVE66118_XIAOMI15` profile and `libk66118.so`; HyperOS 3 /
+  Android 16 remains verified as before.
+- **Custom root-manager package**: if a manager APK is renamed or spoofed (for
+  example a YukiSU build with a different package name), keep the matching
+  manager type selected and set **Manager package** on Home. The manager row
+  shows **Custom** when an override is active.
+- **Direct release builds**: pushes to `main` publish the release APK and
+  checksum to the `v<versionName>-dada` GitHub Release. A version bump creates
+  a new release tag; repeated builds of the same version update that release's
+  assets.
+
 Shark-en supports OnePlus, OPPO, Realme, and other devices, with no BL unlock
 required; all you need to begin is adb shell. Through Stellar or Shizuku, the app
 drives the on-device exploit, gains temporary kernel privileges, then loads the LKM
@@ -119,6 +134,17 @@ kernel strings are in [Verified devices](#verified-devices); profiles marked
 3/3-verified or 4/4-verified are stable. Shark-en 2.6.10 adds the verified
 OnePlus 12 CPH2581 6.1.118 profile and retains the 2.6.9 manager-aware fixes.
 
+Fork additions in the `v2.6.10-dada` release:
+
+- **Xiaomi 15 (`dada`) HyperOS 4 / Android 17** is enabled in stable builds
+  for kernel `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` as
+  `CVE66118_XIAOMI15`.
+- **Custom manager package override** is available under Home → **Manager
+  package**; the root-manager row shows **Custom** when an override is active.
+- Pushing to `main` publishes the APK directly to the fork's
+  `v<versionName>-dada` GitHub Release. Changing `versionName` creates a new
+  release tag; same-version rebuilds update the existing release assets.
+
 - **New verified profile — OnePlus 12 CPH2581 GLO on Android 16 /
   `CPH2581_16.0.3.500(EX01)`**, kernel
   `6.1.118-android14-11-o-g64180ab070e5`. Three consecutive clean-boot runs
@@ -142,6 +168,10 @@ OnePlus 12 CPH2581 6.1.118 profile and retains the 2.6.9 manager-aware fixes.
 Stable download:
 
 <https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.10>
+
+Fork download (Xiaomi 15 HyperOS 4 + custom manager package):
+
+<https://github.com/angelokimhui/Shark-en/releases/tag/v2.6.10-dada>
 
 Stable 2.6.10 uses versionCode **20610**. If you have a test build with
 versionCode 20610 or higher (including the 20616 manager-handoff preview,
@@ -222,7 +252,7 @@ kernel releases remain unsupported.
 | Redmi | Redmi Turbo 5 Max (dash) | HyperOS 4 | `6.6.118-android15-8-gb9cc6ec16bc8-abogki536571621-4k` — **verified 3/3, stable** (OS4.0.4.0.XPLCNXM) |
 | Xiaomi | Xiaomi 14T Pro (rothko) | HyperOS 4 / Android 17 | `6.1.157-android14-11-g0baf70f2581d-ab15659624` — **verified 3/3, stable** |
 | Xiaomi | Xiaomi 15 (dada) | HyperOS 3 / Android 16 | `6.6.118-android15-8-ge56cf6b09cca-ab15511674-4k` — same kernel string as POCO C75, **separate device; verified 3/3, stable** ([notes](ports/xiaomi15-66118/README.md)) |
-| Xiaomi | Xiaomi 15 (dada) | HyperOS 4 / Android 17 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — same kernel and profile as POCO X7 Pro/F7, **separate device; supported, stable** ([notes](ports/xiaomi15-66118/README.md)) |
+| Xiaomi | Xiaomi 15 (dada) | HyperOS 4 / Android 17 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — same kernel and profile as POCO X7 Pro/F7, **separate device; supported, stable in fork builds** (`CVE66118_XIAOMI15`) ([notes](ports/xiaomi15-66118/README.md)) |
 | Xiaomi | Xiaomi 17T (chagall) | HyperOS 4 / Android 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — same kernel string as OnePlus 13, **separate device; user-reported 3/3 clean-boot logs, stable on OS4.0.6.0.XPTCNXM.D02** (Shark-en 2.6.1, KernelSU 3.3.2, Shizuku; [#162](https://github.com/kpgc10kai/Shark-en/issues/162)). The report also notes one earlier kernel-panic reboot and one in-boot retry; use one attempt per clean boot. |
 | Xiaomi | Xiaomi 18 Fold (lhasa) | HyperOS 4 / Android 17 | `6.18.21-android17-5-g805aa6adea19-abogki576585092-4k` |
 | Xiaomi | Xiaomi 18 Pro (M610BB) | HyperOS 4 / Android 17 | `6.18.21-android17-5-g1d099fcb35e0-abogki540753930-4k` |

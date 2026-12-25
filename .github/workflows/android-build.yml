@@ -139,6 +139,8 @@ jobs:
           set -euo pipefail
           VERSION_NAME="${SHARK_VERSION_NAME:-$(sed -n 's/.*?: "\([^"]*\)".*/\1/p' app/app/build.gradle.kts | head -n 1)}"
           test -n "$VERSION_NAME"
+          # Tag follows versionName: a version bump creates a new release tag,
+          # while same-version rebuilds update that release's assets.
           TAG="v${VERSION_NAME}-dada"
           APK=$(find app/app/build/outputs/apk/release -name '*.apk' | head -n 1)
           test -n "$APK"
@@ -148,8 +150,11 @@ jobs:
           APK_SHA=$(awk '{print $1}' "${ASSET}.sha256.txt")
           NOTES="$RUNNER_TEMP/release-notes.md"
           {
-            echo "Automated Shark-en build for Xiaomi 15 (dada)."
+            echo "Automated Shark-en fork build for Xiaomi 15 (dada) HyperOS 4 / Android 17 and custom root-manager packages."
             echo
+            echo "- **Xiaomi 15 (dada) HyperOS 4**: kernel \`6.6.118-android15-8-g0908354dac1b-ab16143355-4k\` runs as \`CVE66118_XIAOMI15\` in stable builds."
+            echo "- **Custom root-manager package**: set Home → **Manager package** for a renamed or spoofed manager APK; the root-manager row shows **Custom** when active."
+            echo "- **Release tag**: derived from \`versionName\` (\`v${VERSION_NAME}-dada\`); a version bump creates a new release tag, while same-version rebuilds update this release's assets."
             echo "- Commit: \`${GITHUB_SHA}\`"
             echo "- Workflow run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
             echo "- APK SHA-256: \`${APK_SHA}\`"

@@ -8,20 +8,17 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
-## Unreleased
+## Fork changes (v2.6.10-dada)
 
-- **Xiaomi 15 (dada) HyperOS 4 is enabled in stable builds.** The
-  `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` kernel already uses the
-  same exact profile constants as the verified POCO X7 Pro/F7 HyperOS 4
-  port (`ports/xiaomi-hyperos4-66118/README.md`), but Xiaomi 15 fell through
-  to the experimental generic `CVE66118_HYPEROS4` route and was converted to
-  `UNSUPPORTED` when `ALLOW_EXPERIMENTAL_PROFILES=false`.
-- `resolveHyperOs4Variant()` now recognizes `dada` as its own
-  `CVE66118_XIAOMI15` variant, which runs `libk66118.so` without the
-  experimental gate. Generic HyperOS 4 remains experimental.
+- **Xiaomi 15 (dada) on HyperOS 4 / Android 17 is supported in stable builds.**
+  Kernel `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` is resolved as
+  `CVE66118_XIAOMI15` and runs `libk66118.so` without the experimental gate;
+  HyperOS 3 / Android 16 support is unchanged.
 - **Custom manager package override.** Home → Root manager now has a
   **Manager package** row for renamed or spoofed manager APKs (for example a
-  YukiSU build with a non-default package name). The selected manager type
+  YukiSU build with a non-default package name). When an override is active,
+  the root-manager row shows **Custom** so long package names do not squeeze
+  the row layout. The selected manager type
   stays the flavor used for native behavior, while the package override is
   persisted per manager flavor and passed as `PYB110_MANAGER_PKG`
   (`PYB110_MANAGER` keeps the flavor). The value is validated, used by
@@ -33,6 +30,19 @@ one of the versions below **exactly**; anything else is rejected.
   `libv2502.so`, `libv2502w.so`, `libv2562.so`, `libcph2841.so`, and the
   `libk61821*.so` runners) were rebuilt from the updated source; the
   `libk66118.so` build is the one used by Xiaomi 15.
+- **Direct release publishing.** Pushes to `main` (and manual workflow
+  dispatches on `main`) publish the non-debug APK and checksum to the
+  `v<versionName>-dada` GitHub Release. The tag follows `versionName`: a
+  version bump creates a new release tag, while rebuilding the same version
+  updates that release's assets.
+- **Xiaomi 15 profile routing.** The `6.6.118-android15-8-g0908354dac1b-ab16143355-4k`
+  kernel already uses the same exact profile constants as the verified POCO
+  X7 Pro/F7 HyperOS 4 port (`ports/xiaomi-hyperos4-66118/README.md`), but
+  Xiaomi 15 previously fell through to the experimental generic
+  `CVE66118_HYPEROS4` route and was converted to `UNSUPPORTED` when
+  `ALLOW_EXPERIMENTAL_PROFILES=false`. `resolveHyperOs4Variant()` now
+  recognizes `dada` as its own `CVE66118_XIAOMI15` variant. Generic HyperOS 4
+  remains experimental.
 
 ## What's new in 2.6.10
 
