@@ -6563,3 +6563,25 @@ No code change made pending a deliberate device-identity rule.
   only single clean-boot validation, no3/3; not imported into Shark-en.
   Updated docs/awesomehyper-cve-review.md with07:30 status. #246 unchanged
   c2 needs-info, Shark main7d5a1f1 CI success, stable2.6.10.
+
+### 17:30 JST Dec25 new #250 POCO F7 Pro zorn success follow-up closed not planned
+
+- New issue#250 by tabounatounsiya-commits at08:06:37Z: "Shark-en
+  2.6.1.0: Successful Root on POCO F7 Pro (zorn_global) - KernelSU
+  Initialization Issue". Same reporter/config as closed-not-planned#241.
+  Open issues2 before triage; comments total8, #250 c0.
+- Body reports app updated to2.6.1.0 (not current stable2.6.10; no versionCode
+  in log), KernelSU + Shizuku, kernel6.1.157...g14047..., POCO F7Pro
+  zorn_global. Hybrid FLOURITE log: RESULT=SUCCESS/EXIT0,uid=0 euid0,
+  SELinux permissive, late-loadrc0,KSU_LOADED,kernelsu resident, exit0.
+  However KernelSU init stage failed: cannot create /data/local/tmp/
+  ksud-init.log Permission denied, stage incomplete init stage failed.
+- Prior#241 had3 failed runs, closed not planned. New fact: one transient
+  success on this unsupported zorn_global unit; does not validate/add device,
+  does not make init stage complete. Verified device for CVE61157_FLOURITE
+  remains POCO M8Pro5G(flourite). No support/fix promised; do not flash/
+  unlock/wipe to persist an unsupported install.
+- Replied#250 in English with technical answers and closed as not planned.
+  comment8061063819, closed2026-12-25T08:30:47Z state not_planned,c1.
+  No labels. Open issue back to1 (#246 only). Not new-device family request
+  label; same out-of-scope duplicate of#241. No device/code change.
