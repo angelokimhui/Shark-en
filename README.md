@@ -392,6 +392,13 @@ uploads and re-uploaded APKs are not accepted. See
   FinaSU directly from the Root manager dropdown. The app is not tied to a single
   manager; the manager APK must be installed separately, and normal mode uses the
   `ksud` and LKM from that APK.
+- **Custom manager package**: Renamed or spoofed manager APKs can use the
+  **Manager package** row on Home to override the package for the selected
+  manager type (for example, a YukiSU build with a custom package). The
+  selected type stays the manager flavor (`PYB110_MANAGER`) while the
+  package override is passed as `PYB110_MANAGER_PKG`. A custom package is
+  always treated as untested and requires confirmation. See
+  [docs/manager-handoff.md](docs/manager-handoff.md).
 - **Manager hot-switch**: Supported on 6.18 and 6.12 (not on the vivo X300 Pro or X300 Ultra chains). On the first clean boot,
   select `Dynamic Switching` to load the universal KSU LKM (initially KernelSU);
   afterward, choose the target manager under “Manager hot-switch” in Extras.

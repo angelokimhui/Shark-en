@@ -91,5 +91,8 @@ KernelSU module loaded
 - Release: `Shark-en_2.5.18`, APK SHA-256
   `14E82D5875268F93DE4D1E1197F99119F6D0AA8C6FEFDB6827698CF575667E76`.
 
-Custom manager requests need verifiable provenance; BakaSU is already
-supported and does not need a custom addition.
+Custom manager package overrides are supported on Home → **Manager package**:
+keep the matching manager type selected and enter the spoofed APK's package
+name (for example a renamed YukiSU build). Custom package choices remain
+untested and require confirmation. New manager flavors still require
+verifiable provenance.

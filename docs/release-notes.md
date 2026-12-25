@@ -19,6 +19,17 @@ one of the versions below **exactly**; anything else is rejected.
 - `resolveHyperOs4Variant()` now recognizes `dada` as its own
   `CVE66118_XIAOMI15` variant, which runs `libk66118.so` without the
   experimental gate. Generic HyperOS 4 remains experimental.
+- **Custom manager package override.** Home → Root manager now has a
+  **Manager package** row for renamed or spoofed manager APKs (for example a
+  YukiSU build with a non-default package name). The selected manager type
+  stays the flavor used for native behavior, while the package override is
+  persisted per manager flavor and passed as `PYB110_MANAGER_PKG`
+  (`PYB110_MANAGER` keeps the flavor). The value is validated, used by
+  preflight, launch, hot-switch, the CVE61157 stage script, and the Rust
+  runner handoff, and triggers the **Untested manager** warning and
+  confirmation. `QUERY_ALL_PACKAGES` was added so Android package visibility
+  does not hide the custom package from the app. `libk66118.so` was rebuilt
+  from the updated wrapper; the other Rust wrappers were updated in source.
 
 ## What's new in 2.6.10
 

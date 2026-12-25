@@ -69,6 +69,7 @@ import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Copyright
 import androidx.compose.material.icons.filled.DeveloperBoard
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Fingerprint
@@ -270,6 +271,7 @@ class MainActivity : ComponentActivity() {
     private var exploit by mutableStateOf(ExploitKind.UNSUPPORTED)
     private var untestedProfile by mutableStateOf(false)
     private var manager by mutableStateOf(ManagerKind.KERNELSU)
+    private var customManagerPkg by mutableStateOf("")
     private var kernelVersion by mutableStateOf("")
     private var deviceModel by mutableStateOf("")
     private var selinuxText by mutableStateOf("")
@@ -551,6 +553,7 @@ class MainActivity : ComponentActivity() {
         if (manager !in managerChoices()) {
             manager = managerChoices().firstOrNull() ?: ManagerKind.KERNELSU
         }
+        loadCustomManagerPkg(manager)
         dynamicSwitching = manager == ManagerKind.DYNAMIC
         hotManager = if (dynamicSwitching) ManagerKind.KERNELSU else manager
         deviceModel = resolveDeviceName()
@@ -1442,8 +1445,20 @@ class MainActivity : ComponentActivity() {
                 title = stringResource(R.string.root_manager),
                 values = managerChoices(),
                 selected = manager,
-                label = { it.fullLabel }
+                label = { managerDisplayLabel(it) }
             ) { selectManager(it) }
+            Divider(startIndent = itemDividerIndent())
+            SettingItem(
+                icon = Icons.Filled.Edit,
+                title = stringResource(R.string.manager_package),
+                summary = stringResource(
+                    if (customManagerPkgFor(manager).isNotBlank()) R.string.manager_package_custom_summary
+                    else R.string.manager_package_default_summary,
+                    effectiveManagerPkg()
+                ),
+                onClick = { openCustomManagerDialog() },
+                trailing = { Chevron() }
+            )
             Divider(startIndent = itemDividerIndent())
             SettingItem(
                 icon = Icons.Filled.Tune,
@@ -1700,7 +1715,7 @@ class MainActivity : ComponentActivity() {
                             title = stringResource(R.string.manager_hot_switch),
                             values = hotManagerChoices(),
                             selected = hotManager,
-                            label = { it.fullLabel }
+                            label = { managerDisplayLabel(it) }
                         ) { target ->
                             hotManager = target
                             switchHotManager(target)
@@ -2666,6 +2681,7 @@ class MainActivity : ComponentActivity() {
 
     private fun selectManager(kind: ManagerKind) {
         manager = kind
+        loadCustomManagerPkg(kind)
         dynamicSwitching = kind == ManagerKind.DYNAMIC
         if (dynamicSwitching) {
             hotManager = ManagerKind.KERNELSU
@@ -2678,9 +2694,129 @@ class MainActivity : ComponentActivity() {
             if (dynamicSwitching) "ROOT manager selected: Dynamic Switching (universal LKM, initial KernelSU)"
             else "ROOT manager selected: ${kind.fullLabel}"
         )
+        if (customManagerPkgFor(kind).isNotBlank()) {
+            addLog("Manager package override active: ${effectiveManagerPkg(kind)}")
+        }
         if (isUntestedManagerSelection()) {
             addLog("Manager ${kind.fullLabel} is untested for this kernel profile; confirmation is required")
         }
+    }
+
+    private fun activeManagerFlavor(): ManagerKind =
+        if (manager == ManagerKind.DYNAMIC) ManagerKind.KERNELSU else manager
+
+    private fun customManagerPkgFor(kind: ManagerKind): String {
+        val flavor = if (kind == ManagerKind.DYNAMIC) ManagerKind.KERNELSU else kind
+        return if (flavor == activeManagerFlavor()) customManagerPkg
+        else getSharedPreferences("pyb110", MODE_PRIVATE)
+            .getString("custom_pkg_${flavor.name}", "").orEmpty()
+    }
+
+    private fun loadCustomManagerPkg(kind: ManagerKind = manager) {
+        val flavor = if (kind == ManagerKind.DYNAMIC) ManagerKind.KERNELSU else kind
+        customManagerPkg = getSharedPreferences("pyb110", MODE_PRIVATE)
+            .getString("custom_pkg_${flavor.name}", "").orEmpty()
+    }
+
+    private fun isValidPackageName(pkg: String): Boolean {
+        if (pkg.isEmpty() || pkg.length > 255) return false
+        val segments = pkg.split('.')
+        return segments.all { part ->
+            part.isNotEmpty() &&
+                part.first().let { it in 'A'..'Z' || it in 'a'..'z' } &&
+                part.all { it in 'A'..'Z' || it in 'a'..'z' || it in '0'..'9' || it == '_' }
+        }
+    }
+
+    private fun effectiveManagerPkg(kind: ManagerKind = manager): String {
+        val flavor = if (kind == ManagerKind.DYNAMIC) ManagerKind.KERNELSU else kind
+        val custom = customManagerPkgFor(flavor)
+        return if (custom.isNotBlank() && isValidPackageName(custom)) custom else flavor.pkg
+    }
+
+    private fun managerDisplayLabel(kind: ManagerKind): String {
+        val custom = customManagerPkgFor(kind)
+        return if (custom.isNotBlank() && isValidPackageName(custom)) {
+            "${kind.fullLabel} ($custom)"
+        } else {
+            kind.fullLabel
+        }
+    }
+
+    private fun saveCustomManagerPkg(raw: String) {
+        val pkg = raw.trim()
+        val flavor = activeManagerFlavor()
+        if (pkg.isNotEmpty() && !isValidPackageName(pkg)) {
+            addLog("Invalid manager package name: $pkg")
+            return
+        }
+        customManagerPkg = pkg
+        val editor = getSharedPreferences("pyb110", MODE_PRIVATE).edit()
+        if (pkg.isEmpty()) {
+            editor.remove("custom_pkg_${flavor.name}")
+        } else {
+            editor.putString("custom_pkg_${flavor.name}", pkg)
+        }
+        editor.apply()
+        if (pkg.isEmpty()) {
+            addLog("Manager package reset to default: ${flavor.pkg}")
+        } else {
+            addLog("Manager package override: ${flavor.fullLabel} -> $pkg")
+            if (isUntestedManagerSelection()) {
+                addLog("Custom manager package is untested; confirmation is required")
+            }
+        }
+    }
+
+    private fun openCustomManagerDialog() {
+        val flavor = activeManagerFlavor()
+        val current = customManagerPkgFor(flavor)
+        val density = resources.displayMetrics.density
+        val edit = android.widget.EditText(this).apply {
+            hint = flavor.pkg
+            setText(current)
+            isSingleLine = true
+            setSelection(text.length)
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or
+                android.text.InputType.TYPE_TEXT_VARIATION_URI or
+                android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+        }
+        val layout = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            val pad = (20 * density).toInt()
+            setPadding(pad, (8 * density).toInt(), pad, 0)
+            addView(
+                edit,
+                android.widget.LinearLayout.LayoutParams(
+                    android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
+                    android.widget.LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+            )
+        }
+        val dialog = android.app.AlertDialog.Builder(this)
+            .setTitle(R.string.custom_manager_pkg_title)
+            .setMessage(R.string.custom_manager_pkg_help)
+            .setView(layout)
+            .setPositiveButton(R.string.save, null)
+            .setNeutralButton(R.string.use_default, null)
+            .setNegativeButton(R.string.cancel, null)
+            .create()
+        dialog.setOnShowListener {
+            dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val raw = edit.text.toString().trim()
+                if (raw.isNotEmpty() && !isValidPackageName(raw)) {
+                    edit.error = getString(R.string.custom_manager_pkg_invalid)
+                    return@setOnClickListener
+                }
+                saveCustomManagerPkg(raw)
+                dialog.dismiss()
+            }
+            dialog.getButton(android.app.AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+                saveCustomManagerPkg("")
+                dialog.dismiss()
+            }
+        }
+        dialog.show()
     }
 
     /**
@@ -2714,7 +2850,7 @@ class MainActivity : ComponentActivity() {
         if (hotSwitchBusy || kind == ManagerKind.DYNAMIC) return
         hotSwitchBusy = true
         lifecycleScope.launch(Dispatchers.IO) {
-            val pkg = kind.pkg
+            val pkg = effectiveManagerPkg(kind)
             val appInfo = runCatching {
                 packageManager.getPackageInfo(pkg, 0).applicationInfo
             }.getOrNull()
@@ -2817,9 +2953,10 @@ class MainActivity : ComponentActivity() {
     )
 
     private fun launchManager() {
-        val intent = packageManager.getLaunchIntentForPackage(manager.pkg)
+        val pkg = effectiveManagerPkg()
+        val intent = packageManager.getLaunchIntentForPackage(pkg)
         if (intent == null) {
-            addLog("Manager launch entry not found: ${manager.pkg}")
+            addLog("Manager launch entry not found: $pkg")
             return
         }
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
@@ -2831,16 +2968,19 @@ class MainActivity : ComponentActivity() {
      * The verified KernelSU path keeps its original runner.  The separate
      * manager-aware runner is used only for an untested manager choice, so
      * rebuilding those CVE61157 variants cannot change the verified path.
+     * A custom package override also needs the package-aware runner.
      */
-    private fun managerAwareRunner(nativeDir: String, verifiedLib: String, managerLib: String): String =
-        "$nativeDir/${if (manager == ManagerKind.KERNELSU) verifiedLib else managerLib}"
+    private fun managerAwareRunner(nativeDir: String, verifiedLib: String, managerLib: String): String {
+        val customPkg = customManagerPkgFor(manager).isNotBlank()
+        return "$nativeDir/${if (manager == ManagerKind.KERNELSU && !customPkg) verifiedLib else managerLib}"
+    }
 
     private fun runFlow() {
         busy = true
         val softReboot = softRebootAfter
         val startedAt = System.currentTimeMillis()
         HistoryStore.start(
-            applicationContext, manager.fullLabel, exploit.fullLabel, kernelVersion, deviceModel,
+            applicationContext, managerDisplayLabel(manager), exploit.fullLabel, kernelVersion, deviceModel,
             Build.MODEL, Build.DEVICE, Build.PRODUCT
         )
         lifecycleScope.launch(Dispatchers.IO) {
@@ -2862,15 +3002,17 @@ class MainActivity : ComponentActivity() {
                     return@launch
                 }
                 val (alreadyActive, _) = readDeviceState()
+                val managerPkg = effectiveManagerPkg()
                 val ksudPreflight = PrivService.newProcess(
                     arrayOf("sh", "-c",
-                        "[ -n \"$(pm path '${manager.pkg}' 2>/dev/null)\" ] || [ -x /data/adb/ksu/bin/ksud ] || [ -x /data/adb/ksud ]"),
+                        "[ -n \"$(pm path '$managerPkg' 2>/dev/null)\" ] || [ -x /data/adb/ksu/bin/ksud ] || [ -x /data/adb/ksud ]"),
                     shizukuEnv(), "/"
                 ).waitFor()
                 if (ksudPreflight != 0) {
-                    addLog("Manager not installed: ${manager.pkg}. Install the manager APK first; ksud is executed from its APK, no bundled copy.")
+                    addLog("Manager not installed: $managerPkg. Install the manager APK first; ksud is executed from its APK, no bundled copy.")
                     return@launch
                 }
+                addLog("Manager package: $managerPkg")
                 val nativeDir = applicationInfo.nativeLibraryDir
                 addLog("Starting ${exploit.fullLabel}")
                 val cmd = when (exploit) {
@@ -3018,10 +3160,11 @@ class MainActivity : ComponentActivity() {
         val susfsActive = susfsSupport && supportsSusfs()
         val universal = dynamicSwitching && supportsUniversal()
         val initialManager = if (manager == ManagerKind.DYNAMIC) ManagerKind.KERNELSU else manager
+        val initialManagerPkg = effectiveManagerPkg(initialManager)
         val env = shizukuEnv() + arrayOf(
             "PYB110_DIR=$dir",
             "PYB110_MANAGER=${initialManager.manager}",
-            "PYB110_MANAGER_PKG=${initialManager.pkg}",
+            "PYB110_MANAGER_PKG=$initialManagerPkg",
             "PYB110_LATE_LOAD=1",
             "PYB110_UNLOAD_GUARD=${if (unloadGuard) "1" else "0"}",
             "PYB110_GATE=${if (isGateKernel()) "1" else "0"}",
@@ -3034,7 +3177,7 @@ class MainActivity : ComponentActivity() {
             "PYB110_FILES_DIR=${filesDir.absolutePath}",
             "PYB110_SUSFS_KO=$susfsKo",
             "PYB110_VFS_KO=${applicationInfo.nativeLibraryDir}/libhybridmount.so",
-        ) + if (exploit == ExploitKind.CVE61157 || exploit == ExploitKind.CVE61118_OP12 || exploit == ExploitKind.CVE61157_K80 || exploit == ExploitKind.CVE61157_ACE5 || exploit == ExploitKind.CVE61157_FLOURITE || exploit == ExploitKind.CVE61157_FLOURITE_308 || exploit == ExploitKind.CVE61157_NOTE14PRO || exploit == ExploitKind.CVE61157_LAPIS || exploit == ExploitKind.CVE61157_PADGO2 || exploit == ExploitKind.CVE61157_XIAOMI14TPRO || exploit == ExploitKind.CVE61157_OP12G00D) arrayOf("PAYLOAD_CMD=sh /data/local/tmp/ksu_stage.sh ${initialManager.pkg}") else emptyArray()
+        ) + if (exploit == ExploitKind.CVE61157 || exploit == ExploitKind.CVE61118_OP12 || exploit == ExploitKind.CVE61157_K80 || exploit == ExploitKind.CVE61157_ACE5 || exploit == ExploitKind.CVE61157_FLOURITE || exploit == ExploitKind.CVE61157_FLOURITE_308 || exploit == ExploitKind.CVE61157_NOTE14PRO || exploit == ExploitKind.CVE61157_LAPIS || exploit == ExploitKind.CVE61157_PADGO2 || exploit == ExploitKind.CVE61157_XIAOMI14TPRO || exploit == ExploitKind.CVE61157_OP12G00D) arrayOf("PAYLOAD_CMD=sh /data/local/tmp/ksu_stage.sh $initialManagerPkg") else emptyArray()
         val p = PrivService.newProcess(cmd, env, dir)
         val out = p.getInputStream()
         val err = p.getErrorStream()
@@ -3273,10 +3416,11 @@ class MainActivity : ComponentActivity() {
         else -> verifiedManagerChoices()
     }
 
-    private fun isUntestedManagerSelection(): Boolean =
-        exploit != ExploitKind.UNSUPPORTED &&
-            manager != ManagerKind.DYNAMIC &&
-            manager !in verifiedManagerChoices()
+    private fun isUntestedManagerSelection(): Boolean {
+        val customPkg = customManagerPkgFor(manager).isNotBlank()
+        return exploit != ExploitKind.UNSUPPORTED &&
+            (customPkg || (manager != ManagerKind.DYNAMIC && manager !in verifiedManagerChoices()))
+    }
 
     private fun hotManagerChoices(): List<ManagerKind> =
         if (isCve61157Family())

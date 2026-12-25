@@ -1,0 +1,84 @@
+name: runner-custom-pkg-build
+
+# Builds every Rust runner that carries the PYB110_MANAGER_PKG override from
+# source and uploads the resulting libraries for manual verification and
+# commit.  This is separate from runner-build so the pinned stable artifacts
+# can be updated deliberately after the build is inspected.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install the pinned Rust toolchains
+        run: |
+          set -euo pipefail
+          for t in 1.98.1 1.99.1 1.100.0; do
+            rustup toolchain install "$t" --profile minimal --target aarch64-linux-android
+          done
+
+      - name: Install NDK 28.2.13676358
+        run: |
+          set -euo pipefail
+          NDK_ROOT="$RUNNER_TEMP/android-ndk-r28c"
+          if [ ! -d "$NDK_ROOT" ]; then
+            curl -fsSL -o "$RUNNER_TEMP/ndk.zip" \
+              https://dl.google.com/android/repository/android-ndk-r28c-linux.zip
+            unzip -q "$RUNNER_TEMP/ndk.zip" -d "$RUNNER_TEMP"
+          fi
+          echo "ANDROID_NDK_HOME=$NDK_ROOT" >> "$GITHUB_ENV"
+
+      - name: Build the Rust runners
+        run: |
+          set -euo pipefail
+          DIST="$RUNNER_TEMP/dist"
+          mkdir -p "$DIST"
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang"
+
+          cd exploit/rust-kplant
+          for f in k61238 k61258 k66118 v2502 v2502w; do
+            CARGO_TARGET_DIR="target/$f" cargo +1.98.1 build --release --target aarch64-linux-android \
+              --no-default-features --features "$f"
+            cp "target/$f/aarch64-linux-android/release/kplant" "$DIST/lib$f.so"
+          done
+          for f in v2562 cph2841; do
+            CARGO_TARGET_DIR="target/$f" cargo +1.99.1 build --release --target aarch64-linux-android \
+              --no-default-features --features "$f"
+            cp "target/$f/aarch64-linux-android/release/kplant" "$DIST/lib$f.so"
+          done
+
+          cd ../rust-kplant-legacy
+          CARGO_TARGET_DIR="target/k61269" cargo +1.100.0 build --release --target aarch64-linux-android \
+            --no-default-features --features k61269
+          cp "target/k61269/aarch64-linux-android/release/kplant" "$DIST/libk61269.so"
+
+          cd ../rust-k61821
+          build_61821() {
+            name="$1"
+            plant="$2"
+            CARGO_TARGET_DIR="target/$name" PLANT_SRC="$plant" \
+              cargo +1.100.0 build --release --target aarch64-linux-android
+            cp "target/$name/aarch64-linux-android/release/k61821" "$DIST/lib$name.so"
+          }
+          build_61821 k61821 ../src/K61821_plant.c
+          build_61821 k61821p ../src/K61821P_plant.c
+          build_61821 k61821p553 ../src/K61821P553_plant.c
+          build_61821 k61821g805 ../src/K61821G805_plant.c
+          build_61821 k61821g805b ../src/K61821G805B_plant.c
+
+          chmod 755 "$DIST"/lib*.so
+          sha256sum "$DIST"/lib*.so | tee "$DIST/SHA256SUMS.txt"
+
+      - name: Upload rebuilt runner libraries
+        uses: actions/upload-artifact@v4
+        with:
+          name: runner-custom-pkg-libs
+          path: ${{ runner.temp }}/dist/
+          if-no-files-found: error

@@ -71,6 +71,15 @@
 
     <!-- Home / settings -->
     <string name="root_manager">ROOT管理器</string>
+    <string name="manager_package">管理器包名</string>
+    <string name="manager_package_default_summary">默认：%1$s · 点击覆盖</string>
+    <string name="manager_package_custom_summary">自定义：%1$s · 点击修改</string>
+    <string name="custom_manager_pkg_title">自定义管理器包名</string>
+    <string name="custom_manager_pkg_help">为所选 ROOT 管理器设置可选的包名覆盖。当管理器 APK 被重命名或伪装时使用（例如使用不同包名的 YukiSU 构建）。请保持上方管理器类型与 APK 匹配。留空则使用默认包名。</string>
+    <string name="custom_manager_pkg_invalid">请输入有效的 Android 包名（字母、数字、点和下划线）</string>
+    <string name="save">保存</string>
+    <string name="use_default">使用默认</string>
+    <string name="cancel">取消</string>
     <string name="extras">拓展功能</string>
     <string name="manual">使用手册</string>
     <string name="manual_summary">首次使用、功能说明与异常处理</string>

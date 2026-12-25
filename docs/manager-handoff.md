@@ -53,11 +53,30 @@ assume that every manager uses `me.weishu.kernelsu`.
 
 ## Arbitrary / custom manager
 
-A custom manager is not auto-detected. Adding one requires its exact package,
-launcher activity, `libksud.so` (or ksud binary) path, version/UAPI, and
-confirmation that its late-load interface matches the loaded KernelSU driver.
-Without those, the manager opens with a dead driver handle and support cannot
-be claimed. Collect the APK/link and the details before changing the app.
+There are two different cases:
+
+1. **Same manager flavor, different package name** (renamed or spoofed APK,
+   such as a YukiSU build whose package is not `org.rouyashiki.yukisu`).
+   Keep the matching manager type selected in the Root manager dropdown, then
+   set its package on Home under **Manager package**. The app stores the
+   override per manager flavor and sends the flavor in `PYB110_MANAGER`
+   (`yukisu`, `next`, `bakasu`, `finasu`, ...) and the effective package in
+   `PYB110_MANAGER_PKG`. The native Rust wrappers read
+   `PYB110_MANAGER_PKG` (validated as a plain Android package token) and use
+   the flavor for manager-specific behavior: YukiSU `ksud` detection,
+   Next/YukiSU/FinaSU LKM selection, BakaSU module parameters, and
+   SukiSU-family crowning. The C plants already consume
+   `PYB110_MANAGER_PKG`. A custom package override always triggers the
+   **Untested manager** warning, confirmation before One-click root, and
+   skips auto-root-on-boot. The app declares `QUERY_ALL_PACKAGES` so Android
+   package visibility does not hide the custom manager package from
+   preflight, launch, or hot-switch.
+2. **A new manager flavor or a different manager implementation** is not
+   auto-detected. Adding one requires its exact package, launcher activity,
+   `libksud.so` (or ksud binary) path, version/UAPI, and confirmation that
+   its late-load interface matches the loaded KernelSU driver. Without those,
+   the manager opens with a dead driver handle and support cannot be claimed.
+   Collect the APK/link and the details before adding a new flavor.
 
 Provenance is mandatory. Do not adopt a manager from an unknown upload, a
 re-uploaded APK, or a link without a verifiable official source. Require the
@@ -65,6 +84,13 @@ official repository/release page, the source commit/tag, and the signing
 certificate; if those cannot be established, decline the request. A manager
 APK runs with root and can silently replace the payload, so an unverifiable
 APK is not a test candidate.
+
+The Android app passes the effective package:
+
+```kotlin
+"PYB110_MANAGER=${initialManager.manager}"
+"PYB110_MANAGER_PKG=${effectiveManagerPkg(initialManager)}"
+```
 
 ## CVE61157 OnePlus 12 validated manager options
 

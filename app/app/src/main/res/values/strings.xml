@@ -71,6 +71,15 @@
 
     <!-- Home / settings -->
     <string name="root_manager">Root manager</string>
+    <string name="manager_package">Manager package</string>
+    <string name="manager_package_default_summary">Default: %1$s · tap to override</string>
+    <string name="manager_package_custom_summary">Custom: %1$s · tap to change</string>
+    <string name="custom_manager_pkg_title">Custom manager package</string>
+    <string name="custom_manager_pkg_help">Optional package name override for the selected root manager. Use this when the manager APK is renamed or spoofed (for example, a YukiSU build with a different package name). Keep the root manager type above matching the APK. Leave blank to use the default package.</string>
+    <string name="custom_manager_pkg_invalid">Enter a valid Android package name (letters, digits, dots, underscores)</string>
+    <string name="save">Save</string>
+    <string name="use_default">Use default</string>
+    <string name="cancel">Cancel</string>
     <string name="extras">Extras</string>
     <string name="manual">Manual</string>
     <string name="manual_summary">First steps, features and troubleshooting</string>
