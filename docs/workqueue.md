@@ -6379,6 +6379,24 @@ No code change made pending a deliberate device-identity rule.
   No source/firmware/dump modified. Next: only new TA/TZ static research
   could move this forward; not safe to test on a locked device.
 
+### 09:00 JST Dec25 #246 independent "test build is working" report, evidence requested
+
+- New participant **pikatchu2k3** commented on #246 at23:45:38Z (08:45 JST):
+  only "I can confirm that the test build is working". Not original reporter.
+  No versionCode, device/build, backend, boot state or log.
+- Comment8050189036 at00:00:25Z thanks them and asks for exact evidence:
+  installed versionName/versionCode (20625 / preview?), model/fingerprint/
+  uname -r, manager/backend, full power-off-on clean-boot one-attempt and
+  complete log incl `[trace] buffer_size_kb=...`; whether prior attempts/
+  builds in that boot. Says one-line confirmation insufficient to change
+  3/3-pending status; needs-info remains.
+- #246 c4, labels needs-info. Last comment is ours at00:00:25Z so 48h clock
+  now runs to about2026-12-27 09:00 JST. It is a positive signal but not
+  verified 3/3 clean boot evidence; stable2.6.10 unchanged.
+- Other09:00 check: open1/PR0; gbl_root_hawi unchanged d9a0f4b4... behind0;
+  AwesomeHyper rotation CVE-2026-80521 unchanged769eb8d...; mainc319c60 CI
+  success. EFISP-independent assessment completed and saved earlier today.
+
 ### 06:30 JST Dec25 #83 deleted at original author's request
 
 - During own-side check, search for updated issues found previously closed
