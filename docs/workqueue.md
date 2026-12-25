@@ -6601,3 +6601,14 @@ No code change made pending a deliberate device-identity rule.
   comment8061685384. Open issues back to1 (#246); open PR0, open comments8.
   gbl_root_hawi d9a0f4b4 unchanged/behind0; Awesome rotation90329 unchanged.
   No device/code action.
+
+### 18:30 JST Dec25 #252 Google Pixel7 request closed not planned
+
+- New issue#252 by Honney757-coder created09:05:02Z: "Google pixle7 can be
+  added?"; body only ".."; no labels. Classified as new-device request, not
+  an existing supported bug. Posted short English README-policy notice (new
+  device requests closed; Pixel7 not supported/verified; no support/fix
+  promised), no research demands or labels, closed not_planned at09:30:13Z.
+  comment8062320677. Open issue returns to1 (#246), open PR0.
+- Main1bb651b CI success; #246 remains c8 needs-info with no new reply.
+  No device action/code change.
