@@ -9,6 +9,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   assemble-release:
     runs-on: ubuntu-latest
@@ -127,3 +130,44 @@ jobs:
             app/app/build/outputs/apk/release/*.apk
             release-apk.sha256.txt
           if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          VERSION_NAME="${SHARK_VERSION_NAME:-$(sed -n 's/.*?: "\([^"]*\)".*/\1/p' app/app/build.gradle.kts | head -n 1)}"
+          test -n "$VERSION_NAME"
+          TAG="v${VERSION_NAME}-dada"
+          APK=$(find app/app/build/outputs/apk/release -name '*.apk' | head -n 1)
+          test -n "$APK"
+          ASSET="Shark-en_${VERSION_NAME}-dada.apk"
+          cp "$APK" "$ASSET"
+          sha256sum "$ASSET" > "${ASSET}.sha256.txt"
+          APK_SHA=$(awk '{print $1}' "${ASSET}.sha256.txt")
+          NOTES="$RUNNER_TEMP/release-notes.md"
+          {
+            echo "Automated Shark-en build for Xiaomi 15 (dada)."
+            echo
+            echo "- Commit: \`${GITHUB_SHA}\`"
+            echo "- Workflow run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo "- APK SHA-256: \`${APK_SHA}\`"
+            echo "- Signed with an ephemeral CI key; uninstall an older differently-signed build before installing."
+          } > "$NOTES"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ASSET" "${ASSET}.sha256.txt" --clobber
+            gh release edit "$TAG" --title "Shark-en ${VERSION_NAME} (dada)" --notes-file "$NOTES"
+          else
+            gh release create "$TAG" "$ASSET" "${ASSET}.sha256.txt" \
+              --target "$GITHUB_SHA" \
+              --title "Shark-en ${VERSION_NAME} (dada)" \
+              --notes-file "$NOTES"
+          fi
+          {
+            echo "## GitHub Release"
+            echo
+            echo "Published ${ASSET} to ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/tag/${TAG}"
+            echo
+            echo "SHA-256: \`${APK_SHA}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
