@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  assemble-debug:
+  assemble-release:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -32,7 +32,41 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Assemble debug APK
+      - name: Prepare the release keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -n "${KEYSTORE_BASE64:-}" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/shark-release.p12"
+            alias="${KEY_ALIAS:-shark}"
+            password="${KEYSTORE_PASSWORD:?KEYSTORE_PASSWORD secret is missing}"
+            key_password="${KEY_PASSWORD:-$password}"
+            echo "Using the configured release keystore"
+          else
+            echo "::warning::KEYSTORE_BASE64 secret is not set; signing this artifact with an ephemeral CI key. Install over an older build may require uninstalling it first."
+            alias="shark-ci"
+            password="shark-ci-release"
+            key_password="$password"
+            keytool -genkeypair -noprompt \
+              -keystore "$RUNNER_TEMP/shark-release.p12" \
+              -storetype PKCS12 \
+              -alias "$alias" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$password" -keypass "$key_password" \
+              -dname "CN=Shark-en CI, O=Shark-en, C=US"
+          fi
+          {
+            echo "SHARK_KEYSTORE=$RUNNER_TEMP/shark-release.p12"
+            echo "SHARK_STORE_PASSWORD=$password"
+            echo "SHARK_KEY_ALIAS=$alias"
+            echo "SHARK_KEY_PASSWORD=$key_password"
+          } >> "$GITHUB_ENV"
+
+      - name: Assemble release APK
         working-directory: app
         run: |
           chmod +x gradlew
@@ -50,7 +84,7 @@ jobs:
             for attempt in 1 2; do
               echo "::group::try $url (attempt $attempt)"
               sed -i -E "s|^distributionUrl=.*|distributionUrl=${url}|" gradle/wrapper/gradle-wrapper.properties
-              if ./gradlew :app:assembleDebug --no-daemon --stacktrace \
+              if ./gradlew :app:assembleRelease --no-daemon --stacktrace \
                    -Dorg.gradle.internal.http.socketTimeout=180000 \
                    -Dorg.gradle.internal.http.connectionTimeout=180000; then
                 echo "::endgroup::"
@@ -63,10 +97,27 @@ jobs:
           echo "all Gradle distributions failed"
           exit 1
 
-      - name: Upload debug APK
+      - name: Checksum release APK
+        if: success()
+        run: |
+          set -euo pipefail
+          APK=$(find app/app/build/outputs/apk/release -name '*.apk' | head -n 1)
+          test -n "$APK"
+          sha256sum "$APK" | tee release-apk.sha256.txt
+          {
+            echo "## Release APK"
+            echo
+            echo '```'
+            cat release-apk.sha256.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload release APK
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: shark-debug-apk
-          path: app/app/build/outputs/apk/debug/*.apk
-          if-no-files-found: warn
+          name: shark-release-apk
+          path: |
+            app/app/build/outputs/apk/release/*.apk
+            release-apk.sha256.txt
+          if-no-files-found: error
