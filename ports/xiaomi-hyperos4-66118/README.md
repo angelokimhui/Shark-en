@@ -18,6 +18,21 @@ exploit exit=0 / DONE
 POCO X7 Pro and POCO F7 are separate devices with the same kernel string;
 both were verified independently.
 
+## Shared profile: Xiaomi 15 (dada)
+
+Xiaomi 15 on HyperOS 4 (for example `OS4.0.8.0.XOCEUXM.D02`) reports the same
+exact kernel string:
+
+```text
+6.6.118-android15-8-g0908354dac1b-ab16143355-4k
+```
+
+It uses the same profile constants listed below. The app tracks it as a
+separate device under `CVE66118_XIAOMI15` (matched by the `dada` device
+identity) and enables it in stable builds; it is not covered by the POCO
+X7 Pro/F7 verification. See
+[`ports/xiaomi15-66118/README.md`](../xiaomi15-66118/README.md).
+
 ## Verified result: POCO F7
 
 ```text
@@ -98,8 +113,9 @@ selinux_blob_off    0x8
 
 Implemented as the experimental `CVE66118_HYPEROS4` profile in
 `exploit/src/K66118_plant.c`; the F7 variant is `CVE66118_F7`. Both use
-`libk66118.so`. `CVE66118_F7` is enabled in stable 2.5.22; the X8 Pro Max and
-generic HyperOS 4 variants remain experimental.
+`libk66118.so`. `CVE66118_F7` is enabled in stable 2.5.22, and the
+Xiaomi 15 variant `CVE66118_XIAOMI15` is also enabled in stable; the
+X8 Pro Max and generic HyperOS 4 variants remain experimental.
 
 ## Tester build
 

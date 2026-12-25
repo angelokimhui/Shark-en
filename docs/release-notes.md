@@ -8,6 +8,18 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## Unreleased
+
+- **Xiaomi 15 (dada) HyperOS 4 is enabled in stable builds.** The
+  `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` kernel already uses the
+  same exact profile constants as the verified POCO X7 Pro/F7 HyperOS 4
+  port (`ports/xiaomi-hyperos4-66118/README.md`), but Xiaomi 15 fell through
+  to the experimental generic `CVE66118_HYPEROS4` route and was converted to
+  `UNSUPPORTED` when `ALLOW_EXPERIMENTAL_PROFILES=false`.
+- `resolveHyperOs4Variant()` now recognizes `dada` as its own
+  `CVE66118_XIAOMI15` variant, which runs `libk66118.so` without the
+  experimental gate. Generic HyperOS 4 remains experimental.
+
 ## What's new in 2.6.10
 
 Shark-en 2.6.10 is the current stable release. It adds the verified OnePlus

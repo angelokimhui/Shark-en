@@ -222,6 +222,7 @@ kernel releases remain unsupported.
 | Redmi | Redmi Turbo 5 Max (dash) | HyperOS 4 | `6.6.118-android15-8-gb9cc6ec16bc8-abogki536571621-4k` — **verified 3/3, stable** (OS4.0.4.0.XPLCNXM) |
 | Xiaomi | Xiaomi 14T Pro (rothko) | HyperOS 4 / Android 17 | `6.1.157-android14-11-g0baf70f2581d-ab15659624` — **verified 3/3, stable** |
 | Xiaomi | Xiaomi 15 (dada) | HyperOS 3 / Android 16 | `6.6.118-android15-8-ge56cf6b09cca-ab15511674-4k` — same kernel string as POCO C75, **separate device; verified 3/3, stable** ([notes](ports/xiaomi15-66118/README.md)) |
+| Xiaomi | Xiaomi 15 (dada) | HyperOS 4 / Android 17 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — same kernel and profile as POCO X7 Pro/F7, **separate device; supported, stable** ([notes](ports/xiaomi15-66118/README.md)) |
 | Xiaomi | Xiaomi 17T (chagall) | HyperOS 4 / Android 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — same kernel string as OnePlus 13, **separate device; user-reported 3/3 clean-boot logs, stable on OS4.0.6.0.XPTCNXM.D02** (Shark-en 2.6.1, KernelSU 3.3.2, Shizuku; [#162](https://github.com/kpgc10kai/Shark-en/issues/162)). The report also notes one earlier kernel-panic reboot and one in-boot retry; use one attempt per clean boot. |
 | Xiaomi | Xiaomi 18 Fold (lhasa) | HyperOS 4 / Android 17 | `6.18.21-android17-5-g805aa6adea19-abogki576585092-4k` |
 | Xiaomi | Xiaomi 18 Pro (M610BB) | HyperOS 4 / Android 17 | `6.18.21-android17-5-g1d099fcb35e0-abogki540753930-4k` |
