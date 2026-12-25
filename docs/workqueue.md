@@ -6485,6 +6485,25 @@ No code change made pending a deliberate device-identity rule.
 - Updated docs/k61269-trace-buffer-fix.md status/report. No code change,
   unstable build not promoted. No device action.
 
+### 15:00 JST Dec25 #246 original reporter gets one success on panic-origin boot
+
+- New comment8057345828 at05:38:05Z: "unreliable, this is a sucessful run
+  after another restart" + second log. Downloaded to
+  E:\rootsec_diag\issue246\shark-en-live-log-1798176997938.txt (6117B,106
+  lines, sha5056c1b4...43070).
+- Real success chain: trace buffer_size_kb8195, selinux+fake_uid hit,
+  PLANT_OK, LATE_LOAD_RC0, uid=0 root context=u:r:ksu:s0, Enforcing,
+  kernelsu Live, exploit exit0, KernelSU module loaded. So20625 can work.
+- But BOOT_REASON=kernel_panic,oops:_fatal_exception, after prior failed
+  attempts held zombies; previous reboot,userrequested boot had failures at
+  selinux then fake-uid. Not full poweroff clean boot; do not count in3/3.
+  Status remains experimental/unreliable/3/3 pending. User advised stop
+  attempts in same failure-contaminated boot, full poweroff one attempt later.
+- Replied English comment8057806892. #246 c8, labels needs-info. Last comment
+  by us06:00:27Z, clock to approx2026-12-27 15:00 JST. No code change.
+  Updated docs/k61269-trace-buffer-fix.md with both logs. Earlier one-line
+  pikatchu working report still lacks details. No device action.
+
 ### 06:30 JST Dec25 #83 deleted at original author's request
 
 - During own-side check, search for updated issues found previously closed

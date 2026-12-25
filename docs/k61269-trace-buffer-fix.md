@@ -1,10 +1,13 @@
 # K61269 trace-buffer fix candidate (OnePlus 15 g5fd report)
 
-Status: **experimental candidate with a reported on-device failure**.
-The 2026-12-25 log from the original #246 reporter confirms the trace-buffer
-change is active (the original page-discovery blocker moves), but the
-20625 preview still exits 13 with KernelSU not loaded at later stages.
-Do not present it as a working fix or stable support.
+Status: **experimental, unreliable on-device results**.  The first 2026-12-25
+log from the original #246 reporter confirms the trace-buffer change is
+active (the original page-discovery blocker moves), but two attempts in that
+boot exited 13 at selinux/fake-uid. A later log shows a full success
+(uid 0, KernelSU loaded, exit 0), but that boot reports
+`BOOT_REASON=kernel_panic,oops:_fatal_exception`, not a clean boot.
+These results show 20625 can work but is not validated or stable; do not
+present it as a working fix or supported build.
 
 ## Report and finding
 
@@ -101,3 +104,30 @@ contain `buffer_size_kb` or restore strings.
   experimental; no fix, support, or stable promotion is promised. An earlier
   one-line “test build is working” comment from another user had no
   versionCode/device/log evidence and cannot outweigh this detailed failure.
+
+## Later #246 log: one real success, but on a panic-origin boot
+
+- At 2026-12-25 05:38:05Z (14:38 JST) `Solar-cmd` posted a second log with
+  “It seems like it is rather unreliable, this is a sucessful run after
+  another restart”:
+  [comment 8057345828](https://github.com/kpgc10kai/Shark-en/issues/246#issuecomment-8057345828),
+  `shark-en-live-log-1798176997938.txt` (6,117 bytes, 106 lines,
+  SHA-256 `5056c1b4a0c7781b82296e3de80d6ffa651d06783cdfcdef62926bd27df43070`).
+- This run does reach **success**: `buffer_size_kb=8195`, selinux and
+  fake_uid hit, `PLANT_OK`, `LATE_LOAD_RC=0`, `uid=0(root)`,
+  `context=u:r:ksu:s0`, `Enforcing`, `kernelsu ... Live` and
+  `exploit exit=0`, `KernelSU module loaded`. The trace buffer restores to
+  1410. So 20625 demonstrably can complete under the right runtime state.
+- **It is not a clean-boot sample:** line 3 reports
+  `BOOT_REASON=kernel_panic,oops:_fatal_exception`. It occurred after earlier
+  failed attempts that held zombies. The previous `reboot,userrequested`
+  boot had two failures (selinux then fake-uid). The third logged run
+  succeeds on a panic-origin boot. This is evidence of success-capability
+  and unreliability, not 3/3 clean-boot validation.
+- Replied in English at
+  [comment 8057806892](https://github.com/kpgc10kai/Shark-en/issues/246#issuecomment-8057806892):
+  acknowledge the real success chain, do not count it toward3/3, ask to avoid
+  more attempts in a failure-contaminated boot and if testing further use a
+  full power-off/on with one attempt only. Exact versionCode/fingerprint
+  still useful. Status stays experimental/3/3 pending; no stable support or
+  fix promised. `needs-info` remains.
