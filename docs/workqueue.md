@@ -6425,6 +6425,44 @@ No code change made pending a deliberate device-identity rule.
 - Assessment saved docs/op16-unit2-edl-recovery-assessment.md. No device
   change, no flash, no code change.
 
+### 2026-12-25 13:38+ JST Attached sakura.exe + preloader_k6989v1_64.bin static RE
+
+- Owner attached two files for RE, thought EDL flashing tool, asks target
+  models. Hashes verified: sakura.exe43,750,400 sha b477ee6f...2b5195;
+  preloader881,812 sha aae657c3...65cf. Copied to E:\rootsec_diag\sakura-re;
+  never executed nor server-contacted.
+- sakura.exe is unsigned PE32 x86 .NET Framework4.8 VB.NET version1.8.452.0
+  comments AdaniChell Multi Tool/trademark RAMDANI; DIE: .NET Reactor6.x
+  anti-ILdasm/control flow, Costura.Fody. CLR metadata, 662 ILSpy classes,
+  74 managed resources. Manifest requireAdministrator.
+- Not EDL-only: MediaTek BROM/preloader/DA XML+XFlash/SLA exploits
+  (Carbonara, AllinoneSignature, Espresso, Px90, HeapBait, hakujoudai,
+  OplusAuth), Qualcomm Sahara/Firehose/EDL/OneplusAuth, Samsung Odin,
+  Spreadtrum/Unisoc, HiSilicon config, Fastboot. UI strings OnePlus auth,
+  OPPO AllowanceV2, vivo/Infinix/TCL SLA, Xiaomi EDL auth, Huawei/Samsung ID.
+- MTK bundled DA payload names 6989 (+vivo/v2),6991,6897,6878,6985,6983,
+  9500, mt6993-v46-allinone-signature; code strings MT6993 incomplete warning,
+  MT6878 DA response issue. Exact supported model list is remote server JSON
+  via Server.LoadModel(protocol), cached EDL/MTK/SPD dictionaries; fields
+  Model/Customda/Danofarse/AuthFile/DaFile/Prepatched/NoExploit/Espresso/
+  Px90/Carbonara/HeapBait/OplusMisc etc. No static model list recovered;
+  no network queried. Public MultiFlash/SakuraEDL README table not exact for
+  this newer build. embedded key-looking TCL resources/endpoints redacted.
+- Preloader: bare MTK GFH MMM01; six headers until content; FILE_INFO
+  file_ver1, file_type0101, flash_dev5,sig_type5,load02000f00,file_len881812,
+  max0x100000,content_offset0x100,sig_len1644,jump0x100,attr0xc2600001;
+  file end exact. Block1/2 magic e291f358 sizes1324/316; both RSA2048 PSS
+  SHA256 salt32 verify with embedded modulus/equal root+img hash89bb751b...;
+  content SHA256 match. Not public MTK test-key moduli. AND_ROMINFO_v@0x288
+  has legacy MT6752 text but code has41 MT6989 strings incl
+  platform/mt6989/src and MT6989W_ECID -> actual MT6989, k6989v1_64 shared
+  across vivoX100/X200FE/V2503/realmeRMX5060 etc, not one model.
+- Preloader not embedded bytewise in sakura.exe/resources; separate file,
+  same MTK chip family as bundled DA. Not for OnePlus16 SM8975 recovery.
+  Risk: unsigned admin Reactor tool network/self-update, vendor auth bypass;
+  recommend not running. Full note docs/sakura-edl-tool-analysis-20261225.md.
+  No device/code changes.
+
 ### 06:30 JST Dec25 #83 deleted at original author's request
 
 - During own-side check, search for updated issues found previously closed
