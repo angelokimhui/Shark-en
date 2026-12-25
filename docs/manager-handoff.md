@@ -66,7 +66,8 @@ There are two different cases:
    the flavor for manager-specific behavior: YukiSU `ksud` detection,
    Next/YukiSU/FinaSU LKM selection, BakaSU module parameters, and
    SukiSU-family crowning. The C plants already consume
-   `PYB110_MANAGER_PKG`. A custom package override always triggers the
+   `PYB110_MANAGER_PKG`. All Rust runners were rebuilt from the updated
+   wrappers. A custom package override always triggers the
    **Untested manager** warning, confirmation before One-click root, and
    skips auto-root-on-boot. The app declares `QUERY_ALL_PACKAGES` so Android
    package visibility does not hide the custom manager package from

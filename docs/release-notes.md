@@ -28,8 +28,11 @@ one of the versions below **exactly**; anything else is rejected.
   preflight, launch, hot-switch, the CVE61157 stage script, and the Rust
   runner handoff, and triggers the **Untested manager** warning and
   confirmation. `QUERY_ALL_PACKAGES` was added so Android package visibility
-  does not hide the custom package from the app. `libk66118.so` was rebuilt
-  from the updated wrapper; the other Rust wrappers were updated in source.
+  does not hide the custom package from the app. The Rust wrappers
+  (`libk66118.so`, `libk61238.so`, `libk61258.so`, `libk61269.so`,
+  `libv2502.so`, `libv2502w.so`, `libv2562.so`, `libcph2841.so`, and the
+  `libk61821*.so` runners) were rebuilt from the updated source; the
+  `libk66118.so` build is the one used by Xiaomi 15.
 
 ## What's new in 2.6.10
 

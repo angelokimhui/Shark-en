@@ -6,11 +6,10 @@ name: runner-build
 # APK job then proves the packaged vivo runners are the checked-in artifacts.
 #
 # The vivo chains are the only ones that ship a kernel module, so they get the
-# strict byte-for-byte checks.  k61258 is rebuilt to prove the shared runner
-# still compiles; its checked-in binary was built with a different Rust
-# toolchain, so its hash is reported but not enforced.  v2562 is compared byte
-# for byte after canonicalization; v2502 is built but ships the frozen runner
-# that has 3/3 on hardware (see the compare step).
+# strict byte-for-byte checks.  k61258, k66118, v2502, v2502w, v2562 and
+# cph2841 are rebuilt from the shared Rust wrapper, and their checked-in
+# binaries are pinned to the current custom-manager-package build.  v2502,
+# v2502w and v2562 are also compared byte for byte after canonicalization.
 # k61269 is built from the frozen v2.6.1 Rust wrapper in
 # exploit/rust-kplant-legacy, so CPH/vivo changes in the shared runner cannot
 # alter the CVE61269 path.
@@ -223,7 +222,7 @@ jobs:
           set -euo pipefail
           cd exploit/rust-kplant
           export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang"
-          for f in k61258 v2502 v2502w; do
+          for f in k61258 k66118 v2502 v2502w; do
             CARGO_TARGET_DIR="target/$f" cargo +1.98.1 build --release --target aarch64-linux-android \
               --no-default-features --features "$f"
             cp "target/$f/aarch64-linux-android/release/kplant" "$RUNNER_TEMP/lib$f.so"
@@ -245,34 +244,30 @@ jobs:
           # LLD does not keep .shstrtab in a stable order, so two clean links of
           # the same objects can differ in that one string table.  Canonicalize
           # both files with llvm-objcopy, then require a byte-for-byte match.
-          #
-          # libv2562 must match this tree exactly.  libv2502 ships the runner
-          # that has 3/3 on hardware (2.5.26, canonical 8614B7D4…): rebuilding
-          # it from this tree moves three panic line numbers by +15/+29/+66 and
-          # changes nothing else, so the tested artifact stays pinned until a
-          # V2502 retests a rebuild.  The build above still proves it compiles.
           OBJCOPY="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-objcopy"
-          "$OBJCOPY" "$RUNNER_TEMP/libv2562.so" "$RUNNER_TEMP/fresh-v2562.canon.so"
-          "$OBJCOPY" "app/app/src/main/jniLibs/arm64-v8a/libv2562.so" \
-            "$RUNNER_TEMP/checked-v2562.canon.so"
-          cmp "$RUNNER_TEMP/fresh-v2562.canon.so" "$RUNNER_TEMP/checked-v2562.canon.so"
-          "$OBJCOPY" "$RUNNER_TEMP/libv2502.so" "$RUNNER_TEMP/fresh-v2502.canon.so"
-          "$OBJCOPY" "app/app/src/main/jniLibs/arm64-v8a/libv2502.so" \
-            "$RUNNER_TEMP/checked-v2502.canon.so"
-          "$OBJCOPY" "$RUNNER_TEMP/libv2502w.so" "$RUNNER_TEMP/fresh-v2502w.canon.so"
-          "$OBJCOPY" "app/app/src/main/jniLibs/arm64-v8a/libv2502w.so" \
-            "$RUNNER_TEMP/checked-v2502w.canon.so"
-          echo "18488DEC7DD13739E70A3502B657BCAB8BD8374336B2997B340BC6321BEF66FB  $RUNNER_TEMP/fresh-v2562.canon.so" \
+          for name in v2502 v2502w v2562; do
+            "$OBJCOPY" "$RUNNER_TEMP/lib$name.so" "$RUNNER_TEMP/fresh-$name.canon.so"
+            "$OBJCOPY" "app/app/src/main/jniLibs/arm64-v8a/lib$name.so" \
+              "$RUNNER_TEMP/checked-$name.canon.so"
+            cmp "$RUNNER_TEMP/fresh-$name.canon.so" "$RUNNER_TEMP/checked-$name.canon.so"
+          done
+          echo "C902E86997B10A515A35B338A2D37A02E74E355AD31C0B7B356A0EB52CB46C92  app/app/src/main/jniLibs/arm64-v8a/libk61258.so" \
             | sha256sum -c -
-          echo "8614B7D44DA12948FAE352B6FA8B01595308B4659255EC4EE9CCD9E69DFFA8A5  $RUNNER_TEMP/checked-v2502.canon.so" \
+          echo "1CA80E052E447E97B0104DEC05B085E9F9B7E786572C51460F87D37988949951  app/app/src/main/jniLibs/arm64-v8a/libk66118.so" \
             | sha256sum -c -
-          # v2502w is the on-device validated artifact.  Pin the checked-in file;
-          # the clean rebuild is reported only because this job's Rust toolchain
-          # is older than the one that produced the shipped runner.
-          echo "070CFD1648E289F54F8A20F493A3C1128913D6E4DC5672C1A9882B1E1CF4AFC4  app/app/src/main/jniLibs/arm64-v8a/libv2502w.so" \
+          echo "4A7F35A53DE09DE68927E4E6ABC21F8EE519EC223F7D0FFF5D15F14106F3315D  app/app/src/main/jniLibs/arm64-v8a/libv2502.so" \
+            | sha256sum -c -
+          echo "DA23B81A7AA70804E12501543606CAB898730BF10DF85D7FFF9BED22347734AB  app/app/src/main/jniLibs/arm64-v8a/libv2502w.so" \
+            | sha256sum -c -
+          echo "F70FF85031F775EB77468426844AD9DE0ED33A423D144559FD9880588D2EA5F1  app/app/src/main/jniLibs/arm64-v8a/libv2562.so" \
+            | sha256sum -c -
+          echo "290ACF67CCCD1AB5BB4CEF65D9B276F91814CD8962E101F91D3EB0BCD38DBE09  app/app/src/main/jniLibs/arm64-v8a/libcph2841.so" \
+            | sha256sum -c -
+          echo "0B89CC62AB59C4CD63F448EB91500395BFB1A48FB8DCE910633199BE44B4531D  app/app/src/main/jniLibs/arm64-v8a/libk61269.so" \
             | sha256sum -c -
           sha256sum "$RUNNER_TEMP"/lib*.so \
             app/app/src/main/jniLibs/arm64-v8a/libk61258.so \
+            app/app/src/main/jniLibs/arm64-v8a/libk66118.so \
             app/app/src/main/jniLibs/arm64-v8a/libk61269.so \
             app/app/src/main/jniLibs/arm64-v8a/libv2502.so \
             app/app/src/main/jniLibs/arm64-v8a/libv2502w.so \
@@ -289,7 +284,7 @@ jobs:
             cat "$RUNNER_TEMP/hashes.txt"
             echo '```'
             echo
-            echo "libv2562 canonicalizes to the checked-in file byte for byte; libv2502 ships the tested 8614B7D4… runner and its rebuild is reported only; libv2502w ships the on-device validated runner (checked-in hash pinned, clean rebuild reported only); libk61258.so and libcph2841.so are rebuilds reported for validation; libk61269.so is the pinned legacy-Rust build from exploit/rust-kplant-legacy and its clean rebuild is reported only."
+            echo "The checked-in Rust runners are the custom-manager-package rebuilds from this tree; libv2502, libv2502w and libv2562 canonicalize to the checked-in files byte for byte, and the checked-in hashes of libk61258, libk66118, libk61269, libcph2841 and the vivo runners are pinned above."
           } >> "$GITHUB_STEP_SUMMARY"
 
   apk-lib:
@@ -305,8 +300,8 @@ jobs:
             echo "PMA110 credential code is present in the legacy plant_core.inc"
             exit 1
           fi
-          echo "C3CAAD9532B8E26FACA56FFC4161CE14962A16A35EA9E13DB470E2DA74FEC075  app/app/src/main/jniLibs/arm64-v8a/libk61269.so" | sha256sum -c -
-          echo "1FCFFDFFCD443A34E4A977057C40ACBEAADBAD0A48DAD29C30F85A1471D8A745  app/app/src/main/jniLibs/arm64-v8a/libcph2841.so" | sha256sum -c -
+          echo "0B89CC62AB59C4CD63F448EB91500395BFB1A48FB8DCE910633199BE44B4531D  app/app/src/main/jniLibs/arm64-v8a/libk61269.so" | sha256sum -c -
+          echo "290ACF67CCCD1AB5BB4CEF65D9B276F91814CD8962E101F91D3EB0BCD38DBE09  app/app/src/main/jniLibs/arm64-v8a/libcph2841.so" | sha256sum -c -
           F=app/app/src/main/java/com/shark/kty/MainActivity.kt
           grep -F '"6.12.69-android16-6-gb1d12d482d76-ab16966461-4k" to ExploitKind.CPH2841' "$F"
           grep -F '"6.12.69-android16-6-g5fd39602326e-ab16372235-4k" to ExploitKind.CVE61269' "$F"
