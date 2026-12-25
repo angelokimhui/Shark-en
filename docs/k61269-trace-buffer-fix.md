@@ -131,3 +131,36 @@ contain `buffer_size_kb` or restore strings.
   full power-off/on with one attempt only. Exact versionCode/fingerprint
   still useful. Status stays experimental/3/3 pending; no stable support or
   fix promised. `needs-info` remains.
+
+## Offline interpretation after the two logs (15:30 JST own-side)
+
+No device test or code change was made from this comparison.
+
+- The original deterministic blocker is removed: both logs show the larger
+  trace buffer and usable page-event votes (1029 pairs/1026 votes).
+- `fake_cred` succeeded in every logged attempt (first-boot attempt 1,
+  same-boot retry, and the panic-origin boot). The failures are not a wrong
+  fake-cred target or a consistently invalid profile offset.
+- In the first boot, attempt 1 then fails at `selinux`: `free_seen=1` but
+  `burst hit=0 after 3006ms`; attempt 2 gets through selinux and fails at
+  `fake_uid`: `burst hit=0 after 3015ms`. The panic-origin success log hits
+  at those stages after 674/281/272ms respectively. This is consistent with
+  nondeterministic victim-page reclamation/spray timing, not a deterministic
+  stage-logic or address error. The exact cause is unproven.
+- In `plant_core.inc`, K61269 enables the trace grow/restore calls through
+  `PLANT_TRACE_BUFFER_FIX`, but not the other `PLANT_RELIABILITY()` branches.
+  Those disabled branches include more detailed page-free detection
+  (`scan_page_free` order check at ~line 624), split-window page discovery
+  (only relevant when the original discovery still fails), PID/theft
+  diagnostics, post-free re-free handling, and continuous small allocations
+  while waiting for a hit. This makes them plausible follow-up diagnosis
+  points, but the logs do not prove any one would fix the burst misses.
+- A narrow next investigation (not implemented, not built) would be to add
+  K61269-only diagnostics around the post-`free_seen` wait to see whether
+  the victim page is taken by another allocator or merged out of reach,
+  before enabling extra churn/allocation policy. Do not enable the whole
+  HONOR/iGreen `PLANT_RELIABILITY` path on speculation; its policies were
+  deliberately left off for K61269 and may have separate crash/reboot risk.
+- Further device attempts should wait for a new reviewed build and follow
+  the full power-off/on, one-attempt-per-boot protocol. The current result
+  remains a real success capability plus mixed reliability, not 3/3.

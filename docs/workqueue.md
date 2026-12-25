@@ -6504,6 +6504,24 @@ No code change made pending a deliberate device-identity rule.
   Updated docs/k61269-trace-buffer-fix.md with both logs. Earlier one-line
   pikatchu working report still lacks details. No device action.
 
+### 15:30 JST Dec25 own-side offline triage of20625 burst misses
+
+- Checked mainb6dd6de CI success; no new #246 comment (c8). No new code or
+  device action. Because fresh failure/success data existed, reviewed
+  plant_core.inc flags and metrics offline.
+- All attempts fake_cred success; failures after free_seen=1 burst hit0
+  selinux3006ms/fake-uid3015ms; panic-origin success hit all stages
+  674/281/272ms. Supports nondeterministic victim-page reclamation timing
+  after the original discovery blocker was fixed, not consistent offset/
+  stage-logic error. Exact cause unproven.
+- K61269 only enables trace grow/restore; other PLANT_RELIABILITY branches
+  remain disabled (page-free order check ~624, split-window, theft/PID logs,
+  post-free re-free handling, continuous small alloc in spray wait). Possible
+  diagnostic targets, not proven fix. Whole HONOR/iGreen reliability path
+  should not be enabled speculatively due separate crash risk. Next code work
+  would be K61269-only post-free diagnostics before policy changes; no build
+  created and no device tests. Added interpretation to trace-buffer-fix doc.
+
 ### 06:30 JST Dec25 #83 deleted at original author's request
 
 - During own-side check, search for updated issues found previously closed
